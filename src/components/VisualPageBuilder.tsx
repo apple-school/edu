@@ -31,7 +31,7 @@ export default function VisualPageBuilder(){
  async function savePage(publish=false){
   if(!sb||!page)return;
   if(!page.title.trim()||!page.slug.trim()){setStatus("Enter a page title and URL slug.");return;}
-  const slug=page.slug.toLowerCase().trim().replace(/\\s+/g,"-");
+  const slug=page.slug.toLowerCase().trim().replaceAll(" ","-");
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)){setStatus("Use lowercase letters, numbers and hyphens in the URL slug.");return;}
   setBusy(true);setStatus(publish?"Publishing page…":"Saving a private draft…");
   const content={slug,title:page.title.trim(),blocks:page.blocks,replace_home_content:slug==="home"&&page.replace_home_content,show_in_navigation:page.show_in_navigation,sort_order:page.sort_order};

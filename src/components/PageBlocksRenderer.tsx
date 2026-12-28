@@ -12,7 +12,8 @@ export type PageBlock = {
 };
 export function pageHref(value?:string){
  const href=value||"#";
- if(href.startsWith("/")&&!href.startsWith("//"))return sitePath(href);\n return /^(https?:|mailto:|tel:|#)/i.test(href)?href:"#";
+ if(href.startsWith("/")&&!href.startsWith("//"))return sitePath(href);
+ return /^(https?:|mailto:|tel:|#)/i.test(href)?href:"#";
 }
 export default function PageBlocksRenderer({blocks=[]}:{blocks:PageBlock[]}){
  return <div className="page-blocks">{blocks.filter(b=>b.visible!==false).map(block=>{

@@ -1,0 +1,7 @@
+project_id = "vayxmyffbvkmbuttauld"
+
+[functions.manage-school-users]
+verify_jwt = true
+
+[functions.submit-school-admission]
+verify_jwt = false

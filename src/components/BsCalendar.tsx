@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Plus, X, Pencil, Trash2, Settings2, ArrowUp, ArrowDown } from "lucide-react";
 import { NepaliDate } from "nepdate-core";
 import { createClient } from "@/lib/supabase/client";
@@ -325,7 +326,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       </div>
     </div>
 
-    {showForm&&<div className="modal-backdrop calendar-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowForm(false);}}>
+    {showForm&&createPortal(<div className="modal-backdrop calendar-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowForm(false);}}>
       <form ref={formRef} className="calendar-form calendar-modal" onSubmit={saveEntry} role="dialog" aria-modal="true" aria-labelledby="calendar-form-title">
         <div className="calendar-modal-head">
           <div>
@@ -386,9 +387,9 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
           <button className="primary-btn" disabled={busy}>{busy?"Saving…":editingEntry?"Save Changes":"Save Calendar Entry"}</button>
         </div>
       </form>
-    </div>}
+    </div>,document.body)}
 
-    {showTypes&&<div className="modal-backdrop calendar-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowTypes(false);}}>
+    {showTypes&&createPortal(<div className="modal-backdrop calendar-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowTypes(false);}}>
       <div ref={typesRef} className="calendar-form calendar-modal calendar-types-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-types-title">
         <div className="calendar-modal-head">
           <div>
@@ -403,9 +404,9 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
             {draftTypes.map((t,i)=><div className="calendar-type-row" key={t.id}>
               <input type="color" aria-label={`Colour For ${t.label_en}`} value={t.colour}
                 onChange={e=>setDraftTypes(draftTypes.map((x,j)=>j===i?{...x,colour:e.target.value}:x))}/>
-              <input aria-label="Name In English" value={t.label_en} placeholder="Name In English"
+              <input aria-label="Name In English" title={t.label_en} value={t.label_en} placeholder="Name In English"
                 onChange={e=>setDraftTypes(draftTypes.map((x,j)=>j===i?{...x,label_en:e.target.value}:x))}/>
-              <input aria-label="Name In Nepali" value={t.label_ne} placeholder="नेपाली नाम"
+              <input aria-label="Name In Nepali" title={t.label_ne} value={t.label_ne} placeholder="नेपाली नाम"
                 onChange={e=>setDraftTypes(draftTypes.map((x,j)=>j===i?{...x,label_ne:e.target.value}:x))}/>
               <span className="calendar-type-count">{`${typeUsage[t.id]??0} This Month`}</span>
               <span className="calendar-type-row-actions">
@@ -433,6 +434,6 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
           <button type="button" className="primary-btn" disabled={busy} onClick={()=>void saveTypes()}>{busy?"Saving…":"Save Entry Types"}</button>
         </div>
       </div>
-    </div>}
+    </div>,document.body)}
   </section>;
 }

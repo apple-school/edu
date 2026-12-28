@@ -1,6 +1,7 @@
 "use client";
 import PublicShell from "@/components/PublicShell";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { createClient } from "@/lib/supabase/client";
 import { GALLERY_CATEGORIES } from "@/lib/photoPresets";
 import { ChevronLeft, ChevronRight, Download, Images, Share2, X } from "lucide-react";
@@ -139,7 +140,7 @@ export default function Gallery() {
             </div>
           </section>
         )}
-        {current && lightbox !== null && (
+        {current && lightbox !== null && createPortal(
           <div className="lightbox" role="dialog" aria-modal="true" aria-label={current.caption || active?.title || "Photo"}
             onClick={() => setLightbox(null)}
             onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
@@ -164,8 +165,7 @@ export default function Gallery() {
               </div>
             </figure>
             <button type="button" className="lightbox-btn lightbox-next" aria-label="Next Photo" onClick={(e) => { e.stopPropagation(); step(1); }}><ChevronRight /></button>
-          </div>
-        )}
+          </div>, document.body)}
       </main>
     </PublicShell>
   );

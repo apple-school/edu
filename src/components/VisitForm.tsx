@@ -89,8 +89,8 @@ export default function VisitForm() {
         <span className="eyebrow feat-eyebrow">Come And See Apple</span>
         <h2 id="feat-visit-heading">Book A School Visit</h2>
         <p>
-          Visit Our Campus, Meet Our Teachers, And See Our Classes. Fill This
-          Short Form And The School Office Will Call You To Confirm Your Visit.
+          Visit our campus, meet our teachers, and see our classes. Fill in this
+          short form and the school office will call you to confirm your visit.
         </p>
       </div>
 
@@ -98,7 +98,7 @@ export default function VisitForm() {
         <div className="feat-visit-success feat-alert feat-alert-success success-card" role="status">
           <h3>Thank You, {done.name}!</h3>
           <p>
-            Your Visit Request Has Been Sent
+            Your visit request has been sent
             {done.date ? (
               <>
                 {" "}
@@ -106,13 +106,13 @@ export default function VisitForm() {
                 {done.time ? (
                   <>
                     {" "}
-                    In The <b>{done.time}</b>
+                    in the <b>{done.time}</b>
                   </>
                 ) : null}
               </>
             ) : null}
-            . The School Office Will Phone You On <b>{done.phone}</b> To
-            Confirm. School Hours Are Monday To Friday, 9:20 AM To 3:20 PM.
+            . The school office will phone you on <b>{done.phone}</b> to
+            confirm. School hours are Monday to Friday, 9:20 AM to 3:20 PM.
           </p>
           <p>
             <button
@@ -190,7 +190,7 @@ export default function VisitForm() {
             </p>
           ) : null}
           <p className="feat-form-note feat-hint">
-            We Will Use Your Phone Number Only To Confirm Your Visit.
+            We will use your phone number only to confirm your visit.
           </p>
         </form>
       )}

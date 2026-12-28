@@ -14,8 +14,8 @@ export default function SeatAvailability() {
         <span className="eyebrow feat-eyebrow">New Admission</span>
         <h2 id="feat-seats-heading">Seat Availability</h2>
         <p>
-          Seats Are Limited In Every Class. Please Apply Early, Or Contact The
-          School Office To Confirm The Latest Position.
+          Seats are limited in every class. Please apply early, or contact the
+          school office to confirm the latest position.
         </p>
       </div>
 
@@ -48,12 +48,12 @@ export default function SeatAvailability() {
       ) : (
         <div className="feat-seats-empty feat-empty public-article" role="status">
           <p>
-            <b>Admission Is Open For The New Session.</b> Some Classes Are
-            Already Full, And There Are Few Seats Left In Other Classes.
+            <b>Admission is open for the new session.</b> Some classes are
+            already full, and there are few seats left in other classes.
           </p>
           <p>
-            Please Contact The School Office To Ask About Your Child&apos;s
-            Class Before You Apply.
+            Please contact the school office to ask about your child&apos;s
+            class before you apply.
           </p>
         </div>
       )}

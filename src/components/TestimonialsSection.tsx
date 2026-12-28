@@ -63,7 +63,7 @@ export default function TestimonialsSection() {
       <div className="section-heading feat-section-head">
         <span className="eyebrow feat-eyebrow">Voices Of Our Community</span>
         <h2 id="feat-testimonials-heading">What Our Parents Say</h2>
-        <p>Real Stories From The Families Who Learn And Grow With Apple.</p>
+        <p>Real stories from the families who learn and grow with Apple.</p>
       </div>
 
       <div className="feat-testimonials-grid feat-grid public-cards">

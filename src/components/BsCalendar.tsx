@@ -417,7 +417,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
         {selectedEntries.length?selectedEntries.map(entry=><article className="calendar-entry" key={entry.source+entry.id}>
           <span className="event-pill" style={{backgroundColor:entry.color,color:"#fff"}}>{resolveCalendarType(entryTypes,entry.day_type).label_en}</span>
           <h4>{entry.title}</h4>{entry.description&&<p>{entry.description}</p>}{entry.location&&<p>{`📍 ${entry.location}`}</p>}
-          {canManage&&entry.is_published===false&&<p className="unpublished-note">Not Published — Visitors Cannot See This Yet.</p>}
+          {canManage&&entry.is_published===false&&<p className="unpublished-note">Not published — visitors cannot see this yet.</p>}
           {canManage&&<div className="entry-actions">{entry.is_published===false&&<button disabled={busy} onClick={()=>void publishEntries([entry])}>Publish</button>}<button disabled={busy} onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit Entry</button><button disabled={busy} onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
         </article>):<p className="muted">No school event or holiday has been scheduled for this day.</p>}
         {new Date(selected+"T12:00:00Z").getUTCDay()===6&&<p className="saturday-note">शनिबार — नियमित साप्ताहिक बिदा / Weekly Holiday</p>}

@@ -27,11 +27,11 @@ export default function NoticeSubscribe() {
       return;
     }
     if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      setError("Please Write A Correct Email Address.");
+      setError("Please write a correct email address.");
       return;
     }
     if (cleanPhone && cleanPhone.replace(/\D/g, "").length < 7) {
-      setError("Please Write A Correct Phone Number.");
+      setError("Please write a correct phone number.");
       return;
     }
     const supabase = createClient();
@@ -77,8 +77,8 @@ export default function NoticeSubscribe() {
         <span className="eyebrow feat-eyebrow">Stay Informed</span>
         <h2 id="feat-alerts-heading">Get School Notice Alerts</h2>
         <p>
-          Holidays, Exam Dates, Parent Meetings And Other Important Notices —
-          Sent Straight To You, So You Never Miss Anything.
+          Holidays, exam dates, parent meetings and other important notices —
+          sent straight to you, so you never miss anything.
         </p>
       </div>
 
@@ -86,8 +86,8 @@ export default function NoticeSubscribe() {
         <div className="feat-alerts-success feat-alert feat-alert-success success-card" role="status">
           <h3>Thank You!</h3>
           <p>
-            You Are On The Notice Alerts List. The School Office Will Send
-            Important Notices To The Email Or Phone Number You Gave Us.
+            You are on the notice alerts list. The school office will send
+            important notices to the email or phone number you gave us.
           </p>
           <button
             type="button"
@@ -122,8 +122,8 @@ export default function NoticeSubscribe() {
             />
           </label>
           <p className="feat-form-note feat-hint">
-            Give Us Your Email, Your Phone Number, Or Both — Whichever Is Easy
-            For You.
+            Give us your email, your phone number, or both — whichever is easy
+            for you.
           </p>
           <button type="submit" className="primary-btn feat-btn feat-btn-primary" disabled={busy}>
             {busy ? "Saving…" : "Subscribe To Notice Alerts"}

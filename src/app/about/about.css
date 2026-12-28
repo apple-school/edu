@@ -73,3 +73,20 @@ html[data-theme="dark"] .about-page .about-motto{color:#ffd98a}
 }
 html[data-theme="dark"] .about-page .about-leader-role{background:#20262d;color:#ffd98a;border-color:#343c45}
 html[data-theme="dark"] .about-page .about-value-chips li{background:#26202a;color:#ffb3a7;border-color:#343c45}
+
+/* UIUX audit: responsive */
+.about-top a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+.about-page .about-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font-size:13.5px}
+@media(max-width:700px){
+  .about-page .about-hero h1{font-size:clamp(34px,10vw,44px)}
+  .about-page .about-hero p{font-size:15.5px}
+  .about-page .about-values p,.about-page .about-bottom-grid p{font-size:15px;line-height:1.75}
+  .about-page .leadership-grid article{padding:24px 20px}
+  .about-visual{min-height:200px}
+  .about-orbit{font-size:72px}
+}
+@media(max-width:400px){
+  .about-page .about-hero{padding:26px 18px}
+  .about-page .about-actions a{flex:1 1 100%}
+  .about-page .about-leader-photo{width:72px;height:72px}
+}

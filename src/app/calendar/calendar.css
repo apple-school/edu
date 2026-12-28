@@ -507,3 +507,40 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
 /* Hero pill hugs its text instead of stretching with empty space */
 .public-calendar-page .calendar-intro>div{width:fit-content;max-width:100%}
 .public-calendar-page .calendar-sources{line-height:1.75}
+
+/* UIUX audit: public pages */
+.public-calendar-page .calendar-day.today:before{content:"Today"}
+
+/* UIUX audit: responsive */
+/* Month-bar controls 42px -> 44px; legend labels may wrap
+   (custom entry-type names overflowed with nowrap at 320px) */
+.public-calendar-page .bs-calendar .bs-controls button{width:44px;height:44px;min-width:44px;min-height:44px}
+.public-calendar-page .bs-calendar .bs-controls .today-btn{width:auto;min-height:44px}
+.public-calendar-page .bs-calendar .calendar-legend span{
+  white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.4}
+.public-calendar-page .bs-calendar .calendar-month-summary button{min-height:44px}
+.public-calendar-page .bs-calendar .entry-actions button{min-height:44px}
+.public-calendar-page .bs-calendar .calendar-grid-wrap{touch-action:pan-y}
+@media(max-width:680px){
+  .public-calendar-page .calendar-intro{padding:26px 20px}
+  .public-calendar-page .calendar-intro p{font-size:15px}
+  .public-calendar-page .bs-calendar .calendar-month-bar{gap:6px;padding:4px}
+  .public-calendar-page .bs-calendar .calendar-month-bar .today-btn{padding:0 12px}
+}
+@media(max-width:420px){
+  /* Prev + month + next + Today cannot share one row at 320px
+     (month title squeezed to ~70px); Today wraps to its own
+     full-width row, still directly above the grid */
+  .public-calendar-page .bs-calendar .calendar-month-bar{flex-wrap:wrap}
+  .public-calendar-page .bs-calendar .calendar-month-bar b{flex:1 1 110px;font-size:16px}
+  .public-calendar-page .bs-calendar .calendar-month-bar .today-btn{
+    flex:1 1 100%;justify-content:center;min-height:44px}
+  /* Reclaim width for the 7 day columns (33px -> ~37px at 320px) */
+  .public-calendar-page{padding-left:12px;padding-right:12px}
+  .public-calendar-page .bs-calendar{padding:14px 8px}
+  .public-calendar-page .bs-calendar .calendar-grid{gap:4px}
+  .public-calendar-page .bs-calendar .calendar-day,
+  .public-calendar-page .bs-calendar .calendar-empty{min-height:56px;padding:5px 3px}
+  .public-calendar-page .bs-calendar .weekday{font-size:10px;padding:8px 0}
+  .public-calendar-page .calendar-sources{font-size:13px}
+}

@@ -52,7 +52,7 @@ export default function WhatsAppButton() {
 
   const message = txt(
     "whatsapp.message",
-    "Namaste! I Want To Know About Admission At Apple International School.",
+    "Namaste! I want to know about admission at Apple International School.",
   );
   const href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 
@@ -82,7 +82,7 @@ export default function WhatsAppButton() {
           padding: "0 18px 0 15px",
           borderRadius: 999,
           background: "#25d366",
-          color: "#ffffff",
+          color: "#052e16",
           fontWeight: 800,
           fontSize: 14,
           textDecoration: "none",

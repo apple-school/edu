@@ -937,3 +937,80 @@ footer .footer-bottom-motto{
 @media(prefers-reduced-motion:reduce){
   footer .footer-links a::after{transition:none}
 }
+
+/* UIUX audit: responsive */
+/* Header row at phone widths: brand (~150px) + Updates pill +
+   language pill + hamburger totalled ~455px, so at 320-414px the
+   hamburger was pushed off-screen (masked by overflow-x:clip).
+   Updates becomes icon-only (it has an aria-label), brand and
+   pills compact; the language toggle stays visible. */
+@media(max-width:680px){
+  .header{gap:7px;padding-left:10px;padding-right:10px}
+  .brand{gap:7px;margin-right:auto}
+  .brand-logo{width:40px;height:40px;border-radius:12px}
+  .brand b{font-size:14.5px;letter-spacing:1px}
+  .brand small{font-size:7px;letter-spacing:.3px}
+  .header .notification-center{gap:6px}
+  .header .notification-trigger{width:46px;padding:0;justify-content:center;position:relative}
+  .header .notification-trigger>span{display:none}
+  .header .notification-trigger i{position:absolute;top:-5px;right:-5px}
+  .header .language-switch-desktop .language-switch{padding:0 9px;font-size:12px}
+  .nav{max-height:calc(100dvh - 84px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .nav-home,.nav-group>summary{min-height:48px}
+  .nav-dropdown a{display:flex;align-items:center;min-height:44px}
+  .topline{padding-left:12px;padding-right:12px}
+  .topline a{min-height:44px;max-width:100%;overflow-wrap:anywhere;text-align:center}
+}
+@media(max-width:359px){
+  /* 320px: drop the brand subtitle line rather than clip controls */
+  .brand small{display:none}
+  .brand-logo{width:36px;height:36px}
+  .header .language-switch-desktop .language-switch{padding:0 8px}
+}
+/* Landscape phones: keep header/footer clear of the notch */
+@media(max-height:500px) and (orientation:landscape){
+  .header,.topline,footer{
+    padding-left:max(16px,env(safe-area-inset-left));
+    padding-right:max(16px,env(safe-area-inset-right))}
+  .nav{max-height:calc(100dvh - 70px)}
+}
+/* Hero / sections: tap targets + no squeezed columns */
+.hero-slide-controls button{width:44px;height:44px;display:grid;place-items:center}
+.hero-slide-caption a{display:inline-flex;align-items:center;min-height:44px}
+.campus-chips a,.hostel-chip,.all-link{min-height:44px;align-items:center}
+.all-link{display:inline-flex}
+.notice{min-width:0}
+.notice b{min-width:0;overflow-wrap:break-word}
+@media(max-width:680px){
+  .hero-proof span{flex:1 1 0;min-width:0;max-width:none}
+  .hero-proof small{font-size:11px;line-height:1.35}
+  .notice-list{padding:6px 16px 16px}
+  .wing-panel{padding:24px 18px}
+  .admissions-cta-actions .primary-btn,.admissions-cta-actions .outline-btn,
+  .admissions-cta-actions a{flex:1 1 100%;justify-content:center;min-height:48px}
+}
+@media(max-width:480px){
+  /* Values were 2-col with 28px card padding (~84px of text at
+     320px); stack logically on phones */
+  .values{grid-template-columns:1fr}
+  .values>div{padding:22px}
+  .values p{font-size:15px}
+}
+/* Footer: every link a 44px target; bottom bar wraps instead of
+   nowrap-clipping beside the WhatsApp float */
+footer .footer-links a{min-height:44px}
+footer .footer-contact,footer .social-links a,footer .footer-hostel-chip,
+footer .footer-apply-link{min-height:44px}
+footer .footer-apply-link{display:inline-flex;align-items:center}
+footer .footer-bottom a{display:inline-flex;align-items:center;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+footer .footer-contact-list a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:640px){
+  footer .footer-links a{font-size:13.5px}
+  footer .footer-about{font-size:14px}
+}
+@media(max-width:400px){
+  /* Visit actions stack; bottom bar clears WhatsApp by padding
+     below instead of squeezing content into 88px of dead space */
+  footer .footer-visit-actions{grid-template-columns:1fr}
+  footer .footer-bottom{padding-right:0;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}

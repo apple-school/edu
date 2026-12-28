@@ -241,13 +241,14 @@ const GROUP_GUIDES: Record<string, { title: string; body: string }> = {
 export function QuickGuide({ group, moduleKey, moduleTitle }: { group: string; moduleKey: string; moduleTitle?: string }) {
   const groupGuide = GROUP_GUIDES[group];
   const body =
-    (moduleKey && MODULE_GUIDES[moduleKey]) ||
     groupGuide?.body ||
+    (moduleKey && MODULE_GUIDES[moduleKey]) ||
     "Choose an area from the left menu. Use the search above to find a page or setting using an everyday word.";
-  const title =
-    moduleKey === "website_editor" ? "Website Editor (Easy)"
+  const title = groupGuide
+    ? groupGuide.title
+    : moduleKey === "website_editor" ? "Website Editor (Easy)"
     : moduleKey === "page_builder" ? "Visual Page Builder"
-    : moduleTitle || groupGuide?.title || group;
+    : moduleTitle || group;
   return (
     <section className="dashboard-guide">
       <div>

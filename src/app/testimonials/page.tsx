@@ -38,7 +38,7 @@ export default function Testimonials() {
           <section className="feat-card" aria-label="Review Summary" style={{ marginBottom: 24 }}>
             <h2>{`Average Rating ${average.toFixed(1)} Out Of 5`}</h2>
             <StarRating rating={Math.round(average * 2) / 2} />
-            <p>{`Based On ${rated.length} Parent Reviews`}</p>
+            <p>{`Based on ${rated.length} parent reviews`}</p>
             <div>{distribution.map(({ star, count }) => (
               <div key={star} style={{ display: "flex", gap: 10, alignItems: "center" }}>
                 <span>{`${star} Stars`}</span>
@@ -71,6 +71,7 @@ export default function Testimonials() {
             </article>
           ))}
         </div>
+        {loaded && !all.length && (<div className="feat-empty" role="status"><b>Parent Reviews Coming Soon</b><p>Approved parent reviews will appear here. Please check back soon.</p></div>)}
         {!loaded && <ListSkeleton />}
         <ReviewForm />
       </main>

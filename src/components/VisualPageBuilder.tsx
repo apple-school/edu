@@ -2,7 +2,7 @@
 import {useEffect,useMemo,useState} from "react";
 import {createClient} from "@/lib/supabase/client";
 import PageBlocksRenderer,{type PageBlock} from "@/components/PageBlocksRenderer";
-import {ArrowDown,ArrowUp,Copy,Eye,GripVertical,Plus,Save,Trash2,Upload} from "lucide-react";
+import {ArrowDown,ArrowUp,Copy,Eye,GripVertical,Plus,Save,Trash2} from "lucide-react";
 import {sitePath} from "@/lib/paths";
 import PhotoUploadField from "@/components/PhotoUploadField";
 import {PHOTO_PRESETS,type PhotoCategoryId,type ProcessedPhoto} from "@/lib/photoPresets";

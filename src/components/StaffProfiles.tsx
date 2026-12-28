@@ -63,7 +63,7 @@ export default function StaffProfiles({ preview = false }: { preview?: boolean }
   const card = (p: StaffProfile, i: number) => (
     <article className="staff-card" key={`${p.name}-${p.role}`}>
       {p.photo
-        ? <img className="staff-photo" src={p.photo} alt={p.name} width={800} height={800} loading="lazy" decoding="async" />
+        ? <img className="staff-photo" src={p.photo} alt="" width={800} height={800} loading="lazy" decoding="async" />
         : <span className="staff-photo staff-initials" style={{ background: AVATAR_HUES[i % AVATAR_HUES.length] }} aria-hidden="true">{staffInitials(p.name)}</span>}
       <h3>{p.name}</h3>
       <p className="staff-role">{p.role}</p>
@@ -100,7 +100,7 @@ export default function StaffProfiles({ preview = false }: { preview?: boolean }
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search By Name Or Role…" />
         </label>
       </div>
-      <p className="staff-count" role="status">{`Showing ${visible.length} Of ${profiles.length} Staff Members`}</p>
+      <p className="staff-count" role="status">{`Showing ${visible.length} of ${profiles.length} staff members`}</p>
       {visible.length
         ? <div className="staff-grid-new">{visible.map(card)}</div>
         : <p className="staff-empty">No staff members match your search. Please try another name or group.</p>}

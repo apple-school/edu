@@ -43,7 +43,7 @@ export default function CampusLifePage() {
           <b>Explore Our Facilities</b>
           <span>Classrooms, play spaces and learning corners.</span>
           <em>
-            Visit facilities <ArrowRight size={14} />
+            Visit Facilities <ArrowRight size={14} />
           </em>
         </a>
         <a href={sitePath("/gallery")}>
@@ -51,7 +51,7 @@ export default function CampusLifePage() {
           <b>View School Gallery</b>
           <span>Moments from events, activities and celebrations.</span>
           <em>
-            Open gallery <ArrowRight size={14} />
+            Open Gallery <ArrowRight size={14} />
           </em>
         </a>
       </div>

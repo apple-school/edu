@@ -131,7 +131,7 @@ export default function SiteFooter({
               {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={14} aria-hidden="true" />
             </a>
           </div>
-          <div className="social-links" aria-label="Social Media Links">
+          <div className="social-links" role="group" aria-label="Social Media Links">
             <a className="social-facebook" href={safeHref(String(facebookUrl))} target="_blank" rel="noopener noreferrer">
               <Facebook size={13} aria-hidden="true" /> Facebook
             </a>

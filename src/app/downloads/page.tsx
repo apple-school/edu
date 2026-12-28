@@ -123,7 +123,7 @@ export default function Downloads() {
                     View / Download {item.file_type || "File"} ↗
                   </a>
                 ) : (
-                  <p>Please Ask The School Office For This Document.</p>
+                  <p>Please ask the school office for this document.</p>
                 )}
               </article>
             ))}
@@ -132,8 +132,8 @@ export default function Downloads() {
 
         {loaded && items.length && !visible.length ? (
           <p className="feat-downloads-empty feat-empty" role="status">
-            No Documents In This Group Yet. Please Choose Another Group Above,
-            Or Ask The School Office.
+            No documents in this group yet. Please choose another group above,
+            or ask the school office.
           </p>
         ) : null}
 

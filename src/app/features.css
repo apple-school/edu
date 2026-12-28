@@ -754,3 +754,143 @@ button.feat-chip.active {
 .staff-preview-more{text-align:center;margin-top:8px}
 @media(max-width:1020px){.staff-grid-new{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.staff-grid-new{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.staff-photo{width:84px;height:84px}.staff-card{padding:18px 10px}}
+
+/* UIUX audit: components */
+/* One card spec: same radius, border, padding rhythm and shadow for
+   every public card type (was 12–28px radii, 18–34px padding). */
+.feat-card,.feat-link-card,.feat-form,.feat-empty,.staff-card,
+.public-cards article,.public-article,.staff-grid article,
+.leadership-grid article,.album-card,.public-form{
+  border-radius:20px;border:2px solid #f6e7cf;
+  box-shadow:0 10px 26px rgba(96,0,0,.06);
+}
+.feat-card,.feat-link-card,.public-cards article,.public-article,
+.staff-grid article,.leadership-grid article,.album-card{padding:24px}
+.feat-form,.public-form{padding:clamp(22px,4vw,32px)}
+.feat-seat-chip{border-radius:20px}
+/* One input spec: 48px tall, 14px radius, same border/background in
+   public-form (incl. Careers styled select) and feat-field alike. */
+.public-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+.public-form select,.feat-field input,.feat-field select{
+  min-height:48px;border:2px solid #ecdcc0;border-radius:14px;
+  padding:12px 15px;background:#fffdf8;box-sizing:border-box;
+}
+.public-form textarea,.feat-field textarea{
+  border:2px solid #ecdcc0;border-radius:14px;padding:12px 15px;background:#fffdf8;
+}
+/* Focus ring must clear 3:1 on cream: gold #e69a00 is only ~2.2:1,
+   so the focused border/outline uses dark gold #8a5a00 (~5.7:1). */
+.public-form input:focus,.public-form textarea:focus,.public-form select:focus,
+.feat-field input:focus,.feat-field select:focus,.feat-field textarea:focus{
+  border-color:#8a5a00;box-shadow:0 0 0 4px rgba(230,154,0,.22);outline:none;
+}
+summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid #8a5a00;outline-offset:3px;border-radius:6px;
+}
+/* On burgundy the dark-gold ring vanishes (~2.4:1); use pale gold. */
+footer a:focus-visible,footer button:focus-visible,
+.admissions-cta a:focus-visible{
+  outline:3px solid #ffd98a;outline-offset:3px;
+}
+.feat-whatsapp:focus-visible{outline:3px solid #0e7a3e;outline-offset:3px}
+@media(max-width:1100px){.feat-whatsapp{justify-content:center;min-width:56px}}
+/* Muted text: #777/#8a7a63 sat at ~4.2–4.5:1 on cream/white. */
+.public-content>p,.public-cards p,.public-article p,.staff-grid p,
+.leadership-grid p,.album-card p,.gallery-grid figcaption{color:#5f5a52}
+.feat-hint,.chip-picker-hint,.feat-seat-chip small,
+.gallery-page .gallery-tile figcaption,.gallery-empty{color:#6f6046}
+::placeholder{color:#6b7280;opacity:1}
+/* Stars: filled/unfilled glyphs need 3:1 as essential graphics. */
+.star-rating-input-glyph{color:#a68a5b}
+.star-rating-input-half.is-filled .star-rating-input-glyph{color:#b97a00}
+/* Selected state must not rely on colour alone. */
+.chip-option-selected .chip-option-label::before{content:"✓ "}
+.staff-filter.active::before,.feat-chip.active::before,
+.gallery-page .gallery-filters button.active::before,
+.filter-row button.active::before{content:"✓ "}
+/* Badge/pill text sizes unified. */
+.feat-pill,.chip-option-badge,.staff-group-chip,.staff-exp-chip{font-size:12px}
+@media(prefers-reduced-motion:reduce){
+  .feat-card:hover,.feat-link-card:hover,button.feat-chip:hover{transform:none}
+}
+.feat-empty{border-style:dashed}
+.feat-alert-success{border-color:#cfe8c6}
+.feat-alert-error{border-color:#f3c6b8}
+
+/* UIUX audit: public pages */
+/* One container for every public page: feature pages (Hostel,
+   Parent Corner, Track Admission, Testimonials) match the
+   1280px --container used by the other public pages. */
+.public-content.feat-page {
+  width: min(var(--container, 1280px), calc(100% - 2 * var(--gutter, 24px)));
+  max-width: var(--container, 1280px);
+}
+/* Button / chip rows share one 12px gap everywhere. */
+main .hero-actions,
+.public-content .lightbox-actions,
+.public-content .contact-social-links,
+.public-content .filter-row,
+.public-content .session-chips,
+.public-content .eca-tabs,
+.public-content .eca-clubs,
+.feat-chip-row,
+.feat-tabs { gap: 12px; }
+/* Eyebrows render Title Case as written: no forced uppercase
+   and no wide letter-spacing making them look ALL CAPS. */
+main .eyebrow,
+.public-content .eyebrow,
+.section-heading .eyebrow {
+  text-transform: none;
+  letter-spacing: .02em;
+}
+.about-page .about-values span { letter-spacing: .02em; }
+.public-calendar-page .calendar-intro > span,
+.public-calendar-page .calendar-head .eyebrow,
+.public-calendar-page .calendar-detail .eyebrow { letter-spacing: .02em; }
+/* Elegant empty states sit on the same section rhythm. */
+.public-content > .feat-empty { margin-top: 32px; }
+.public-content .gallery-empty { margin-top: 32px; }
+
+/* UIUX audit: responsive */
+/* iOS zoom: .feat-field inputs were 15px at higher specificity
+   than the global 16px rule, so phones/tablets zoomed on focus */
+@media(max-width:1024px),(pointer:coarse){
+  .feat-field input,.feat-field select,.feat-field textarea,
+  .staff-search input{font-size:16px}
+}
+.feat-field input,.feat-field select{min-height:48px}
+/* Tap targets: small buttons/chips/tabs/pagination/FAQ */
+.feat-btn-sm{min-height:44px}
+button.feat-chip,.feat-tab{min-height:44px}
+.feat-pagination button,.feat-pagination a{min-width:44px;min-height:44px}
+.feat-faq summary{display:flex;align-items:center;min-height:44px}
+.star-rating-input-clear{min-height:44px}
+.feat-check{min-height:44px;align-items:center}
+.feat-check input{width:22px;height:22px}
+/* WhatsApp float: keep clear of notch/home indicator, 56px target */
+.feat-whatsapp{min-width:56px;min-height:56px;justify-content:center;
+  right:max(18px,env(safe-area-inset-right))}
+@media(max-width:640px){
+  .feat-whatsapp{right:max(14px,env(safe-area-inset-right));
+    bottom:calc(14px + env(safe-area-inset-bottom))}
+  /* Readable body text on phones */
+  .feat-card p,.feat-list li,.feat-alert,.feat-faq details p,
+  .feat-empty p{font-size:15px}
+  .feat-hero{padding:26px 20px}
+  .feat-hero h1{font-size:clamp(30px,9vw,40px)}
+  .feat-form{padding:22px 18px}
+  .feat-actions .feat-btn{flex:1 1 100%}
+  .feat-seat-chip{flex:1 1 100px;min-width:0}
+  .feat-table-wrap{max-width:100%}
+  .staff-tools{align-items:stretch}
+  .staff-search{flex:1 1 220px;min-width:0}
+  .staff-search input{width:100%;min-width:0}
+  .staff-card h3{font-size:16px;overflow-wrap:break-word}
+}
+@media(max-width:400px){
+  /* Admission steps: 4-5 across at 320px; shrink labels, keep dots */
+  .feat-step{font-size:10.5px;line-height:1.35}
+  .chip-picker-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+  .staff-grid-new{gap:10px}
+  .staff-photo{width:72px;height:72px}
+}

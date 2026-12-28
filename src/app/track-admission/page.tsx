@@ -183,7 +183,7 @@ export default function TrackAdmissionPage() {
                   aria-describedby="track-code-hint"
                 />
                 <span className="feat-hint" id="track-code-hint">
-                  {text("track.code_hint", "Shown On The Confirmation Screen And In Our Email After You Applied.")}
+                  {text("track.code_hint", "Shown on the confirmation screen and in our email after you applied.")}
                 </span>
               </label>
               <label className="feat-field">
@@ -198,7 +198,7 @@ export default function TrackAdmissionPage() {
                   aria-describedby="track-contact-hint"
                 />
                 <span className="feat-hint" id="track-contact-hint">
-                  {text("track.contact_hint", "Must Match The Guardian Contact Given On The Application.")}
+                  {text("track.contact_hint", "Must match the guardian contact given on the application.")}
                 </span>
               </label>
             </div>

@@ -919,3 +919,52 @@ html[data-theme="dark"] .contact-social-links a{background:#171d24;border-color:
 /* Contact page Get Directions button above the embedded map */
 .contact-directions{margin:0 0 14px}
 .contact-directions .primary-btn{display:inline-flex;align-items:center;gap:8px}
+
+/* UIUX audit: responsive */
+/* Tap targets on inner pages */
+.back-home-pill,.login-home{min-height:44px}
+.crumb-trail a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.gallery-page .gallery-filters button,.eca-tab{min-height:44px}
+.public-content .public-cards a,.public-content .public-article a{
+  display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.public-content>a:first-child{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+/* Card flex rows: basis 320px in a ~252px column at 320px viewport
+   relied on shrink + min-content; cap basis and allow shrink */
+.public-content .public-cards>*{flex:1 1 min(320px,100%);min-width:0}
+.public-content .staff-grid>*{flex:1 1 min(270px,100%);min-width:0}
+.public-content .gallery-grid>*{flex:1 1 min(300px,100%);min-width:0}
+.public-content :where(p,li){overflow-wrap:break-word}
+/* Generic CMS tables: scroll inside their own box on phones
+   instead of widening the page */
+@media(max-width:760px){
+  .public-content table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .public-content th,.public-content td{padding:11px 12px;font-size:14px;overflow-wrap:break-word}
+  .public-content h1{font-size:clamp(32px,9vw,44px)}
+  .public-content>h1+p{font-size:15.5px}
+  .contact-layout iframe{height:240px}
+  .dynamic-page-message{padding:32px 20px}
+}
+/* Hostel stat tiles: minmax(0,..) so labels wrap inside the tile */
+.hostel-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hostel-stats>div{min-width:0}
+@media(max-width:400px){
+  .hostel-stats{gap:8px}
+  .hostel-stats>div{padding:14px 6px}
+  .hostel-stats small{font-size:10.5px;letter-spacing:.2px;line-height:1.4}
+  .session-band,.hostel-card{padding-left:18px;padding-right:18px}
+}
+/* Lightbox: centre column could not shrink below the figure's
+   92vw at tablet widths (48+48+92vw > 100vw); allow shrink,
+   cap height in dvh, 44px actions that wrap */
+.lightbox{grid-template-columns:auto minmax(0,1fr) auto}
+.lightbox-figure{min-width:0;width:100%;max-height:calc(100dvh - 44px);overflow-y:auto;overscroll-behavior:contain}
+.lightbox-figure img{max-height:calc(100dvh - 190px)}
+.lightbox-figure figcaption{flex-wrap:wrap}
+.lightbox-actions{flex-wrap:wrap}
+.lightbox-actions a,.lightbox-actions button{min-height:44px}
+.lightbox-close{top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right))}
+@media(max-width:680px){
+  .lightbox{padding:12px}
+  .lightbox-figure img{max-height:calc(100dvh - 210px)}
+  .lightbox-prev{left:6px}.lightbox-next{right:6px}
+}

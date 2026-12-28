@@ -46,7 +46,7 @@ export function ChipPicker({
   return (
     <fieldset className="chip-picker">
       <legend>{legend}</legend>
-      <div className={`chip-picker-options${grid ? " chip-picker-grid" : ""}`} role="radiogroup" aria-label={legend}>
+      <div className={`chip-picker-options${grid ? " chip-picker-grid" : ""}`}>
         {options.map((option, index) => {
           const selected = value === option.value;
           return (

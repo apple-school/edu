@@ -20,15 +20,15 @@ export default function ReviewForm(){
  }
  if(done)return <section id="share-review" className="feat-section"><div className="feat-card feat-alert-success"><h2>Thank You For Sharing</h2><p>Your review has been received. It will appear on the website after the school office approves it.</p></div></section>;
  return <section id="share-review" className="feat-section" aria-labelledby="share-review-heading">
-  <div className="section-heading feat-section-head"><span className="eyebrow">Parent Reviews</span><h2 id="share-review-heading">Share Your Experience</h2><p>Tell Other Families About Apple. Reviews Are Checked By The School Office Before Publishing.</p></div>
+  <div className="section-heading feat-section-head"><span className="eyebrow">Parent Reviews</span><h2 id="share-review-heading">Share Your Experience</h2><p>Tell other families about Apple. Reviews are checked by the school office before publishing.</p></div>
   <form className="public-form feat-form" onSubmit={send}>
    <label>Your Name<input required maxLength={80} autoComplete="name" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/></label>
    <ChipPicker legend="Relationship" name="review-relationship" value={f.relationship} onChange={relationship=>setF({...f,relationship})} options={["Parent","Guardian","Visitor","Student"].map(label=>({value:label,label}))}/>
    <ClassPicker legend="Class (Optional)" name="review-class" value={f.className} showSeatStatus={false} onChange={className=>setF({...f,className})} extraOption={{value:"",label:"Not Applicable"}}/>
    <StarRatingInput label="Your Rating" name="review-rating" value={f.rating} required onChange={rating=>setF(current=>({...current,rating}))}/>
-   <label>Your Review<textarea required minLength={20} maxLength={800} rows={5} value={f.review} onChange={e=>setF({...f,review:e.target.value})}/><small>{`${f.review.length} / 800 Characters`}</small></label>
-   <label>Phone Or Email (Optional, Private)<input maxLength={80} autoComplete="email" value={f.contact} onChange={e=>setF({...f,contact:e.target.value})}/><small>Only For The School Office. Never Shown Publicly.</small></label>
-   <label aria-hidden="true" style={{position:"absolute",left:-9999}}>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={e=>setF({...f,website:e.target.value})}/></label>
+   <label>Your Review<textarea required minLength={20} maxLength={800} rows={5} value={f.review} onChange={e=>setF({...f,review:e.target.value})}/><small className="no-titlecase">{`${f.review.length} / 800 characters`}</small></label>
+   <label>Phone Or Email (Optional, Private)<input maxLength={80} autoComplete="email" value={f.contact} onChange={e=>setF({...f,contact:e.target.value})}/><small className="no-titlecase">Only for the school office. Never shown publicly.</small></label>
+   <label aria-hidden="true" style={{position:"absolute",left:-9999}}>Website<input aria-hidden="true" tabIndex={-1} autoComplete="off" value={f.website} onChange={e=>setF({...f,website:e.target.value})}/></label>
    <button className="primary-btn feat-btn feat-btn-primary" disabled={busy}>{busy?"Sending…":"Submit Review For Approval"}</button>
    {msg&&<p role="alert">{msg}</p>}
   </form></section>;

@@ -951,3 +951,178 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
 .bs-calendar .calendar-swipe-hint{margin:8px 0 0;text-align:center;font-size:11.5px;color:#969aa4}
 @media(max-width:950px){.bs-calendar .calendar-main{order:1}.bs-calendar .calendar-detail{order:2}}
 @media(prefers-reduced-motion:reduce){.bs-calendar .calendar-grid.slide-next,.bs-calendar .calendar-grid.slide-prev{animation:none}}
+
+/* UIUX audit: dashboard */
+/* Editor email/url/tel/colour inputs were unstyled: the base rule only
+   covered type=text/number, so social links, phone, email and maps
+   fields rendered as small browser-default boxes. */
+.website-editor .editor-field input[type=email],.website-editor .editor-field input[type=url],.website-editor .editor-field input[type=tel]{width:100%;box-sizing:border-box;border:2px solid #ecdcc0;border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;background:#fff;color:#2b2118;min-height:46px}
+.website-editor .editor-field input[type=color]{width:100%;box-sizing:border-box;border:2px solid #ecdcc0;border-radius:12px;padding:5px;background:#fff;min-height:46px;cursor:pointer}
+.website-editor .editor-field input[type=email]:focus,.website-editor .editor-field input[type=url]:focus,.website-editor .editor-field input[type=tel]:focus{border-color:#e69a00;box-shadow:0 0 0 4px rgba(230,154,0,.2);outline:none}
+/* Login inputs: full-size touch targets, no iOS zoom */
+.staff-login .login-card input{font-size:16px;min-height:48px;padding:12px 14px;border:2px solid #ecdcc0;border-radius:14px;background:#fffdf8;color:#2b2118}
+/* Tap targets >=44px (later compact rules had shrunk several below) */
+.workspace-sidebar nav button,.sidebar-bottom button,.sidebar-bottom a{min-height:44px}
+.module-tabs button{min-height:44px}
+.start-here-actions button{min-height:44px;padding:9px 14px}
+.start-here-tick{min-width:44px;min-height:44px;display:grid;place-items:center;margin:-8px 0 0 -8px}
+.start-here-reset,.start-here-help-link{min-height:44px}
+.help-guide-toc a{display:inline-flex;align-items:center;min-height:44px}
+.workspace .dashboard-global-search button,.website-editor .editor-search button{min-height:44px;padding:8px 14px}
+.website-editor .editor-notice-dismiss{width:44px;height:44px;margin:-8px -8px -8px 0}
+.notification-panel-head>button{width:44px;height:44px}
+.photo-upload-focal button{min-height:44px}
+.record-modal .json-details summary,.calendar-colour-custom summary{display:flex;align-items:center;min-height:44px}
+.calendar-modal .color-presets button{width:44px;height:44px}
+.calendar-type-row-actions button{width:44px;height:44px}
+.workspace-toast button{width:44px;height:44px;margin:-8px -8px -8px 0}
+.workspace .notice-dismiss{flex:0 0 auto;border:0;background:rgba(96,0,0,.08);color:inherit;border-radius:50%;width:44px;height:44px;margin:-10px -10px -10px 0;display:grid;place-items:center;cursor:pointer}
+.workspace .inline-message{display:flex;align-items:center;gap:12px}
+.workspace .inline-message>span{flex:1;min-width:0}
+/* Uniform 12px button gaps */
+.workspace .table-tool-actions,.workspace .inbox-filters,.module-tab-group>div,.start-here-actions,.quick-edit-grid,.pending-review>div{gap:12px}
+.pending-review>div{display:flex;flex-wrap:wrap;margin-top:12px}
+/* Record modal is portalled to <body>, outside .workspace, so the older
+   .workspace-scoped modal rules never applied: it was not a bottom sheet
+   on phones and Save/Cancel scrolled away on long forms. Unscoped fix: */
+.modal-backdrop{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:1000;display:grid;place-items:center;padding:16px;box-sizing:border-box;overflow:hidden}
+.modal-backdrop>.record-modal{display:flex;flex-direction:column;overflow:hidden;width:min(760px,100%);max-height:min(92dvh,920px)}
+.modal-backdrop>.record-modal>h2,.modal-backdrop>.record-modal>.inline-error{flex:0 0 auto}
+.modal-backdrop>.record-modal .record-fields{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:4px}
+.modal-backdrop>.record-modal .form-error{flex:0 0 auto}
+.modal-backdrop>.record-modal .modal-actions{flex:0 0 auto;position:sticky;bottom:0;gap:12px;background:#fffdf8;padding-bottom:max(2px,env(safe-area-inset-bottom))}
+.modal-backdrop>.record-modal .modal-actions .primary-btn{flex:1 1 200px}
+@media(max-width:640px){
+ .modal-backdrop{padding:0;align-items:end}
+ .modal-backdrop>.record-modal{width:100%;max-height:96dvh;border-radius:26px 26px 0 0;padding:22px 18px calc(16px + env(safe-area-inset-bottom))}
+ .modal-backdrop>.record-modal .modal-actions .outline-btn{flex:1}
+}
+/* Save bar + toast stay reachable above phone browser chrome */
+.website-editor .editor-save-bar{bottom:max(10px,env(safe-area-inset-bottom));gap:12px}
+.workspace-toast{bottom:max(16px,env(safe-area-inset-bottom));max-width:min(94vw,560px);box-sizing:border-box}
+/* Tables scroll inside their wrapper, never widening the page */
+.workspace .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+/* Anchored panels clear the sticky topbar */
+.workspace .module-head,.workspace .data-panel,.workspace .people-panel,.workspace .help-guide-section{scroll-margin-top:140px}
+@media(max-width:820px){.workspace .module-head,.workspace .data-panel,.workspace .people-panel,.workspace .help-guide-section{scroll-margin-top:205px}}
+/* Phone/tablet: module tabs become one horizontal chip row instead of a
+   tall wrapped block pushing the records far down the page */
+@media(max-width:820px){
+ .module-tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:12px}
+ .module-tab-group{flex:0 0 auto}
+ .module-tab-group>div{flex-wrap:nowrap}
+ .module-tabs button{white-space:nowrap}
+ .website-editor .editor-group-nav{scroll-padding-left:12px}
+ .start-here-list{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+}
+@media(max-width:380px){.workspace .needs-attention-grid{grid-template-columns:1fr}}
+/* Loading skeletons (never a false empty state) */
+.loading-skeleton{display:flex;flex-direction:column;gap:12px;padding:18px 4px}
+.loading-skeleton span{display:block;height:22px;border-radius:8px;background:linear-gradient(90deg,#f3e7cf 25%,#fff8ec 50%,#f3e7cf 75%);background-size:200% 100%;animation:dashboard-skeleton 1.2s ease-in-out infinite}
+.loading-skeleton span:nth-child(2){width:82%}
+.loading-skeleton span:nth-child(3){width:64%}
+@keyframes dashboard-skeleton{from{background-position:180% 0}to{background-position:-20% 0}}
+@media(prefers-reduced-motion:reduce){.loading-skeleton span{animation:none}}
+/* Inputs >=16px on touch devices so iOS Safari does not zoom on focus */
+@media(pointer:coarse),(max-width:820px){
+ .workspace input:not([type=checkbox]):not([type=radio]):not([type=color]),
+ .workspace select,.workspace textarea,
+ .modal-backdrop input:not([type=checkbox]):not([type=radio]):not([type=color]),
+ .modal-backdrop select,.modal-backdrop textarea,
+ .calendar-modal input:not([type=checkbox]):not([type=radio]):not([type=color]),
+ .calendar-modal select,.calendar-modal textarea,
+ .staff-login input{font-size:16px}
+ .workspace .search-box input,.workspace .dashboard-global-search input,.website-editor .editor-search input{min-height:44px}
+}
+
+/* UIUX audit: responsive */
+/* iOS zoom: dashboard/editor/modal inputs were 11-14px at higher
+   specificity than globals, so iPhone/iPad zoomed on every field */
+@media(max-width:1024px),(pointer:coarse){
+  .workspace input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),
+  .workspace select,.workspace textarea,
+  .modal-backdrop>.record-modal .record-fields input,
+  .modal-backdrop>.record-modal .record-fields select,
+  .modal-backdrop>.record-modal .record-fields textarea,
+  .calendar-modal-body input,.calendar-modal-body select,.calendar-modal-body textarea,
+  .staff-login input,.staff-login select{font-size:16px}
+  .workspace .search-box input,.editor-search input,
+  .workspace .dashboard-global-search input{font-size:16px}
+}
+/* Tap targets across the dashboard */
+.workspace-sidebar nav button,.sidebar-bottom button,.sidebar-bottom a{min-height:44px}
+.module-tabs button{min-height:44px}
+.status-active,.status-inactive{min-height:44px;padding:10px 14px}
+.editor-search button,.photo-upload-focal button{min-height:44px;padding:10px 14px}
+.start-here-actions button,.help-guide-toc a{min-height:44px}
+.start-here-tick{min-width:44px;min-height:44px}
+.start-here-reset,.start-here-help-link{min-height:44px;padding:10px 4px}
+.record-modal .json-details summary{display:flex;align-items:center;min-height:44px}
+.bs-calendar .bs-controls button{width:44px;height:44px;min-width:44px;min-height:44px}
+.bs-calendar .bs-controls .today-btn{width:auto;min-height:44px}
+.bs-calendar .entry-actions button,.bs-calendar .calendar-month-summary button{min-height:44px}
+.bs-calendar .calendar-legend span{white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.4}
+.calendar-modal .color-presets button{width:44px;height:44px}
+/* Grids whose minmax floor exceeded the phone column width */
+.start-here-list{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.website-editor .editor-fields{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.workspace .stats-grid{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+.owner-highlight{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.workspace .quick-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.help-photo-table{min-width:480px}
+.workspace .table-wrap{max-width:100%;-webkit-overflow-scrolling:touch}
+.workspace .table-wrap td{overflow-wrap:break-word}
+/* CMS builder blocks (public dynamic pages use these classes):
+   3-col until 650px squeezed 768/680px; stack hero earlier */
+@media(max-width:900px){
+  .builder-hero-inner{grid-template-columns:1fr}
+  .builder-features,.builder-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .builder-features,.builder-gallery{grid-template-columns:1fr}
+}
+/* Portalled record modal (outside .workspace): flex column with
+   internally scrolling fields at every width, bottom sheet phone */
+.modal-backdrop>.record-modal{display:flex;flex-direction:column;overflow:hidden;
+  width:min(760px,94vw);max-height:calc(100dvh - 32px)}
+.modal-backdrop>.record-modal>h2{flex:0 0 auto}
+.modal-backdrop>.record-modal .record-fields{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+.modal-backdrop>.record-modal .modal-actions{flex:0 0 auto;flex-wrap:wrap}
+@media(max-width:640px){
+  .modal-backdrop>.record-modal{width:100%;max-height:94dvh;border-radius:24px 24px 0 0}
+  .modal-backdrop>.record-modal .modal-actions .primary-btn,
+  .modal-backdrop>.record-modal .modal-actions .outline-btn{flex:1 1 140px;justify-content:center;min-height:48px}
+  .calendar-modal-footer .primary-btn,.calendar-modal-footer .outline-btn{min-height:48px}
+}
+/* Phone/tablet dashboard shell */
+@media(max-width:820px){
+  .workspace{font-size:15px}
+  .workspace-sidebar nav{scroll-padding-inline:12px;-webkit-overflow-scrolling:touch}
+  .workspace-sidebar nav button{font-size:13px}
+  .workspace-top-actions{flex-wrap:wrap}
+  .workspace .stats-grid{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
+  .editor-panel{padding:18px 14px}
+  .website-editor .editor-group-nav{scroll-padding-inline:12px}
+  .website-editor .editor-group-nav button{min-height:48px}
+  .editor-save-bar span{min-width:0;flex:1 1 160px}
+  .staff-login .login-brand-text b{font-size:24px}
+}
+@media(max-width:420px){
+  /* Same month-bar wrap as the public calendar */
+  .bs-calendar .calendar-month-bar{flex-wrap:wrap}
+  .bs-calendar .calendar-month-bar b{flex:1 1 110px}
+  .bs-calendar .calendar-month-bar .today-btn{flex:1 1 100%;justify-content:center}
+  .bs-calendar{padding:14px 8px}
+  .bs-calendar .calendar-grid{gap:4px}
+  .bs-calendar .calendar-day,.bs-calendar .calendar-empty{min-height:56px;padding:5px 3px}
+  .workspace-main{padding-left:10px;padding-right:10px}
+  .workspace .needs-attention-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo-upload-drop{flex-wrap:wrap}
+  .photo-upload-drop input{max-width:100%}
+}
+
+/* UIUX audit: responsive (correction: editor fields stay 1-col on phones) */
+@media(max-width:680px){
+  .website-editor .editor-fields{grid-template-columns:1fr}
+  .website-editor .editor-field.span-two{grid-column:auto}
+}

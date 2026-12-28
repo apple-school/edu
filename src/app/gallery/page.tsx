@@ -58,18 +58,35 @@ export default function Gallery() {
     setLightbox((i) => (i === null || !photos.length ? i : (i + dir + photos.length) % photos.length));
   }, [photos.length]);
 
+  const lightboxOpen = lightbox !== null;
   useEffect(() => {
-    if (lightbox === null) return;
+    if (!lightboxOpen) return;
+    // Focus the dialog once on open (not on every prev/next step) and
+    // return focus to the tile that opened it on close.
+    const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightbox(null);
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "Tab") {
+        const box = closeRef.current?.closest(".lightbox");
+        const focusables = box ? Array.from(box.querySelectorAll<HTMLElement>("button, a[href]")) : [];
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [lightbox, step]);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      opener?.focus?.();
+    };
+  }, [lightboxOpen, step]);
 
   async function share(url: string, title: string) {
     try {
@@ -98,7 +115,7 @@ export default function Gallery() {
             </div>
             {!loaded && <div className="gallery-shimmer" aria-label="Loading Albums"><i /><i /><i /></div>}
             {loaded && !visibleAlbums.length && (
-              <div className="gallery-empty"><Images size={34} aria-hidden="true" /><h2>No Albums Here Yet</h2><p>Photo Albums Will Be Published Here Soon.</p></div>
+              <div className="gallery-empty"><Images size={34} aria-hidden="true" /><h2>No Albums Here Yet</h2><p>Photo albums will be published here soon.</p></div>
             )}
             <div className="public-cards gallery-albums">
               {visibleAlbums.map((a) => (
@@ -120,7 +137,7 @@ export default function Gallery() {
             <span className="notice-tag gallery-album-tag">{categoryLabel(active.category)}</span>
             <h2 className="gallery-album-title">{active.title}</h2>
             {active.description && <p>{active.description}</p>}
-            {!media.length && <div className="gallery-empty"><Images size={34} aria-hidden="true" /><h2>Photos Coming Soon</h2><p>Photos For This Album Will Be Published Here.</p></div>}
+            {!media.length && <div className="gallery-empty"><Images size={34} aria-hidden="true" /><h2>Photos Coming Soon</h2><p>Photos for this album will be published here.</p></div>}
             <div className="gallery-grid">
               {media.map((m) => m.media_type === "video" ? (
                 <figure key={m.id} className="gallery-tile">

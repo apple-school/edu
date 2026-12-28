@@ -105,7 +105,7 @@ export default function StarRatingInput({
           </button>
         ) : null}
       </div>
-      <small className="star-rating-input-hint">Tap A Star, Or Use The Arrow Keys. Half Stars Are Allowed.</small>
+      <small className="star-rating-input-hint">Tap a star, or use the arrow keys. Half stars are allowed.</small>
     </fieldset>
   );
 }

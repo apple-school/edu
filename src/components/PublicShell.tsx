@@ -136,7 +136,7 @@ export default function PublicShell({
       <div className="topline">
         <a href={mapsHref(copy("school.maps_link", brand.mapsUrl))} target="_blank" rel="noopener noreferrer">{settings?.address ?? brand.location}</a>
         <a href={`tel:${String(settings?.phone_secondary ?? brand.phones[1]).replace(/[^+\d]/g,"")}`}>
-          <Phone size={13} /> {settings?.phone_secondary ?? brand.phones[1]}
+          <Phone size={13} aria-hidden="true" /> {settings?.phone_secondary ?? brand.phones[1]}
         </a>
         <a href={`mailto:${settings?.email ?? brand.email}`}>{settings?.email ?? brand.email}</a>
       </div>
@@ -152,11 +152,11 @@ export default function PublicShell({
           type="button"
           className="mobile-menu"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
+          aria-label={menuOpen ? "Close Menu" : "Open Menu"}
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
         >
-          <Menu />
+          <Menu aria-hidden="true" />
         </button>
         <NotificationCenter />
         <nav id="main-navigation" aria-label="Main navigation" className={menuOpen ? "nav open" : "nav"}>
@@ -211,7 +211,7 @@ export default function PublicShell({
             </div>
           </details>
           <a className="nav-cta" onClick={close} href={contentHref("home.admission.button", "/admissions")}>
-            {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={15} />
+            {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={15} aria-hidden="true" />
           </a>
         </nav>
       </header>
@@ -241,13 +241,13 @@ export default function PublicShell({
           </div>
           <div className="admissions-cta-actions">
             <a className="primary-btn" href={contentHref("home.admission.button", "/admissions")}>
-              {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={16} />
+              {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={16} aria-hidden="true" />
             </a>
             <a className="cta-call" href={`tel:${String(settings?.phone_secondary ?? brand.phones[1]).replace(/[^+\d]/g,"")}`}>
-              <Phone size={15} /> {settings?.phone_secondary ?? brand.phones[1]}
+              <Phone size={15} aria-hidden="true" /> {settings?.phone_secondary ?? brand.phones[1]}
             </a>
             <a className="cta-call" href={mapsHref(copy("school.maps_link", brand.mapsUrl))} target="_blank" rel="noopener noreferrer">
-              <MapPin size={15} /> {copy("school.get_directions", "Get Directions")}
+              <MapPin size={15} aria-hidden="true" /> {copy("school.get_directions", "Get Directions")}
             </a>
           </div>
         </section>

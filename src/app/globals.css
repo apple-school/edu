@@ -225,3 +225,51 @@ input[type=checkbox],input[type=radio]{accent-color:var(--apple-red,#c00000)}
 .workspace-top.header--hidden{transform:translateY(calc(-100% - 24px))}
 .header:focus-within,.workspace-top:focus-within{transform:none;visibility:visible;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.header,.workspace-top,.header--hidden{transition:none}}
+
+/* UIUX audit: responsive */
+/* 320px floor: body min-width:320px forced overflow on narrower
+   viewports / with classic scrollbars; let layout shrink instead. */
+body{min-width:0}
+:where(p,li,td,th,dd,figcaption){overflow-wrap:break-word}
+:where(h1,h2,h3){overflow-wrap:break-word;hyphens:auto}
+a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
+pre,code{max-width:100%}
+pre{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* iOS zoom: 16px inputs on every touch width (incl. 768/820/1024
+   tablets, where the old rule reverted to inherit at >=761px).
+   Component files repeat this at their own specificity. */
+@media(max-width:1024px),(pointer:coarse){
+  input,select,textarea{font-size:16px}
+  input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]):not([type=range]),
+  select{min-height:44px}
+}
+/* Tap targets: icon/colour/close controls were 40px (25-28px in
+   places); bring every small control to the 44px floor. */
+.bs-controls button,.color-presets button,.modal-close,
+.notification-panel-head>button,.vb-block-actions button,
+.workspace-toast button,.website-editor .editor-notice-dismiss,
+.calendar-type-row-actions button{min-width:44px;min-height:44px}
+.notification-enable button{min-height:44px;padding:10px 14px}
+.notification-all{display:flex;align-items:center;justify-content:center;min-height:44px}
+.notification-list>a{min-height:44px}
+.language-switch{min-height:44px}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:0 0 auto}
+/* Notification panel must never run past the bottom of a short
+   phone screen; scroll inside instead. */
+.notification-panel{max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}
+.notification-list{max-height:min(330px,50dvh)}
+/* Modals: bottom sheet on phones (the centred-grid rule above
+   overrode the earlier align-items:end), internal scroll. */
+@media(max-width:640px){
+  .modal-backdrop,.calendar-modal-backdrop{align-items:end;padding:0}
+  .modal-backdrop>.record-modal,.calendar-modal-backdrop>.calendar-modal{
+    width:100%;max-width:100%;max-height:94dvh;
+    border-radius:24px 24px 0 0;
+    padding-bottom:calc(20px + env(safe-area-inset-bottom));
+    overflow-y:auto;overscroll-behavior:contain}
+  .modal-actions{flex-wrap:wrap}
+  .modal-actions .primary-btn,.modal-actions .outline-btn{flex:1 1 140px;justify-content:center;min-height:48px}
+}
+/* Language fallback pill (pages without a header portal target)
+   sits above the WhatsApp float instead of underneath it. */
+.language-switch-fallback{bottom:calc(96px + env(safe-area-inset-bottom));right:calc(18px + env(safe-area-inset-right))}

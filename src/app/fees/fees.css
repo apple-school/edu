@@ -1,1 +1,11 @@
 .fees-page{max-width:1180px}.fees-hero{padding:35px 38px;border-radius:22px;background:linear-gradient(120deg,#f7f2e9,#eef6ed);margin-bottom:28px}.fees-hero h1{font-size:clamp(38px,5vw,54px)}.fees-hero p{max-width:700px;line-height:1.8;color:#667064}.fee-note{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:9px;background:#fff;color:#426a45;font-size:11px}.fee-grade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.fee-grade-card{border:1px solid #e9ece5;border-radius:16px;padding:20px;background:white;box-shadow:0 8px 25px #1c32100a;display:flex;flex-direction:column;min-height:220px}.fee-grade-top{display:flex;align-items:center;justify-content:space-between}.fee-grade-top>span{font-size:11px;font-weight:800;color:#a20c0c;background:#fbeeed;border-radius:7px;padding:6px 8px}.fee-grade-top small{font-size:8px;letter-spacing:.1em;color:#8b9487}.fee-grade-card h2{font:normal 24px Georgia,serif;margin:14px 0;color:#242a23}.fee-lines{display:flex;flex-direction:column;gap:9px;margin-bottom:15px}.fee-lines>div{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#6e756b;border-bottom:1px solid #f0f1ed;padding-bottom:8px}.fee-lines b{color:#283b29;white-space:nowrap}.fee-empty{background:#f7f8f4;border-radius:10px;padding:15px;display:flex;flex-direction:column;gap:6px;color:#7b8278;font-size:11px;margin-bottom:15px}.fee-empty b{color:#a20c0c}.fee-grade-card>a{margin-top:auto;color:#a20c0c;font-size:10px;font-weight:800}.fees-footnote{font-size:11px;color:#838a80;margin-top:25px}@media(max-width:850px){.fee-grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fee-grade-grid{grid-template-columns:1fr}.fees-hero{padding:25px 20px}}
+/* UIUX audit: responsive */
+.fee-grade-card>a{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
+.fee-lines>div{font-size:13px}
+.fee-empty,.fees-footnote{font-size:13px;line-height:1.65}
+.fee-note{font-size:12.5px;line-height:1.6}
+@media(max-width:560px){
+  .fees-hero h1{font-size:clamp(32px,9.5vw,42px)}
+  .fees-hero p{font-size:15px}
+  .fee-grade-card{padding:20px 18px;min-height:0}
+}

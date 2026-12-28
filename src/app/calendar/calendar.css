@@ -446,3 +446,64 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
   .public-calendar-page .bs-calendar .calendar-detail{grid-column:1;grid-row:1;position:static}
   .public-calendar-page .bs-calendar .calendar-grid{grid-column:1;grid-row:2}
 }
+
+/* ===== Calendar UX rework (2026-12-29, owner request) =====
+   Month + year directly above the grid, colour legend directly below
+   it, swipe left/right to change month. Mobile order: month bar,
+   grid, legend, then Selected Date / At A Glance panel. Desktop keeps
+   the panel on the left. This block is last so it wins over the
+   earlier layout attempts above. */
+.public-calendar-page .bs-calendar .calendar-head{margin:0 0 18px}
+.public-calendar-page .bs-calendar .calendar-layout{
+  display:grid;grid-template-areas:none;
+  grid-template-columns:minmax(270px,340px) minmax(0,1fr);
+  gap:22px;align-items:start}
+.public-calendar-page .bs-calendar .calendar-detail{grid-column:1;grid-row:1;min-width:0}
+.public-calendar-page .bs-calendar .calendar-main{grid-column:2;grid-row:1;min-width:0}
+.public-calendar-page .bs-calendar .calendar-month-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;margin:0 0 14px;padding:6px}
+.public-calendar-page .bs-calendar .calendar-month-bar b{
+  flex:1;min-width:0;text-align:center;font-size:clamp(17px,2.4vw,21px);
+  color:#600000;line-height:1.3}
+.public-calendar-page .bs-calendar .calendar-grid-wrap{
+  touch-action:pan-y;overflow:hidden;border-radius:18px;outline:none}
+.public-calendar-page .bs-calendar .calendar-grid-wrap:focus-visible{
+  outline:3px solid #e69a00;outline-offset:3px}
+.public-calendar-page .bs-calendar .calendar-main .calendar-grid{
+  grid-column:auto;grid-row:auto;will-change:transform}
+.public-calendar-page .bs-calendar .calendar-grid.slide-next{animation:cal-slide-next .32s ease}
+.public-calendar-page .bs-calendar .calendar-grid.slide-prev{animation:cal-slide-prev .32s ease}
+@keyframes cal-slide-next{from{transform:translateX(34px);opacity:.25}to{transform:translateX(0);opacity:1}}
+@keyframes cal-slide-prev{from{transform:translateX(-34px);opacity:.25}to{transform:translateX(0);opacity:1}}
+.public-calendar-page .bs-calendar .calendar-main .calendar-legend{margin:14px 0 0}
+.public-calendar-page .bs-calendar .calendar-swipe-hint{
+  margin:10px 0 0;text-align:center;font-size:12px;color:#9a8d7c}
+@media(max-width:1080px){
+  .public-calendar-page .bs-calendar .calendar-layout{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}
+}
+@media(max-width:900px){
+  .public-calendar-page .bs-calendar .calendar-layout{grid-template-columns:minmax(0,1fr)}
+  .public-calendar-page .bs-calendar .calendar-main{grid-column:1;grid-row:1}
+  .public-calendar-page .bs-calendar .calendar-detail{grid-column:1;grid-row:2;position:static;margin-top:4px}
+}
+@media(max-width:680px){
+  .public-calendar-page .bs-calendar .calendar-month-bar b{font-size:16.5px}
+  .public-calendar-page .bs-calendar .calendar-month-bar .today-btn{padding:0 14px}
+  /* Today badge stacks under the date number so it never truncates */
+  .public-calendar-page .bs-calendar .day-top{flex-direction:column;align-items:flex-start;gap:3px}
+  .public-calendar-page .bs-calendar .today-tag{font-size:7.5px;padding:2px 6px;letter-spacing:.02em}
+}
+@media(prefers-reduced-motion:reduce){
+  .public-calendar-page .bs-calendar .calendar-grid.slide-next,
+  .public-calendar-page .bs-calendar .calendar-grid.slide-prev{animation:none}
+}
+@media print{
+  .public-calendar-page .bs-calendar .calendar-swipe-hint{display:none}
+  .public-calendar-page .bs-calendar .calendar-layout{grid-template-columns:1fr}
+  .public-calendar-page .bs-calendar .calendar-main{grid-column:1;grid-row:1}
+  .public-calendar-page .bs-calendar .calendar-detail{grid-column:1;grid-row:2}
+}
+/* Hero pill hugs its text instead of stretching with empty space */
+.public-calendar-page .calendar-intro>div{width:fit-content;max-width:100%}
+.public-calendar-page .calendar-sources{line-height:1.75}

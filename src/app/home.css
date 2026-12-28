@@ -834,3 +834,19 @@ footer .social-links a.social-youtube:hover{background:#ff0000;color:#fff}
 
 /* Footer Visit Us actions: Get Directions + Send An Inquiry, uniform gap */
 footer .footer-visit-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Admissions CTA: keep burgundy/red/green visible on tall mobile layout
+   (the 120deg gradient left most of a tall band in near-black burgundy) */
+.admissions-cta{
+  background-color:#7a0000;
+  background-image:
+    radial-gradient(420px 220px at 95% -40px,rgba(230,154,0,.5),transparent 65%),
+    linear-gradient(135deg,#8e0000 0%,#c00000 52%,#307030 125%);
+}
+@media(max-width:680px){
+  .admissions-cta{
+    background-image:
+      radial-gradient(300px 180px at 100% -30px,rgba(230,154,0,.55),transparent 65%),
+      linear-gradient(165deg,#9c0000 0%,#c00000 55%,#2e6b2e 130%);
+  }
+}

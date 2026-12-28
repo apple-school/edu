@@ -936,3 +936,18 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
 @media(prefers-reduced-motion:reduce){
  .website-editor .editor-group-nav{scroll-behavior:auto}
 }
+
+/* Calendar month bar above grid, legend below, swipe (shared component) */
+.bs-calendar .calendar-main{min-width:0}
+.bs-calendar .calendar-month-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.bs-calendar .calendar-month-bar b{flex:1;min-width:0;text-align:center}
+.bs-calendar .calendar-grid-wrap{touch-action:pan-y;overflow:hidden;outline:none}
+.bs-calendar .calendar-grid-wrap:focus-visible{outline:3px solid #e69a00;outline-offset:3px}
+.bs-calendar .calendar-grid.slide-next{animation:cal-slide-next .32s ease}
+.bs-calendar .calendar-grid.slide-prev{animation:cal-slide-prev .32s ease}
+@keyframes cal-slide-next{from{transform:translateX(34px);opacity:.25}to{transform:translateX(0);opacity:1}}
+@keyframes cal-slide-prev{from{transform:translateX(-34px);opacity:.25}to{transform:translateX(0);opacity:1}}
+.bs-calendar .calendar-main .calendar-legend{margin:12px 0 0}
+.bs-calendar .calendar-swipe-hint{margin:8px 0 0;text-align:center;font-size:11.5px;color:#969aa4}
+@media(max-width:950px){.bs-calendar .calendar-main{order:1}.bs-calendar .calendar-detail{order:2}}
+@media(prefers-reduced-motion:reduce){.bs-calendar .calendar-grid.slide-next,.bs-calendar .calendar-grid.slide-prev{animation:none}}

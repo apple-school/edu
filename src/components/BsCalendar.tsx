@@ -79,6 +79,10 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   const formStateRef = useRef("");
   const typesStateRef = useRef("");
   const loadSeq = useRef(0);
+  const [slideDir,setSlideDir] = useState(0);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const touchRef = useRef<{x:number;y:number;t:number;dragging:boolean}|null>(null);
+  const suppressClickRef = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const typesRef = useRef<HTMLDivElement>(null);
   const recordType:EntrySource = kind === "holiday" ? "holiday" : "event";
@@ -144,7 +148,44 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   useEffect(()=>{void load();},[year,month]);
   function shift(delta:number) {
     const next=first.addMonths(delta);
+    setSlideDir(delta>0?1:-1);
     setYear(next.year); setMonth(next.month);
+  }
+  /* Swipe left/right on the grid changes month. touch-action:pan-y keeps
+     vertical page scrolling native; only clearly-horizontal, quick swipes
+     past the threshold count, and the tap that ends a swipe is swallowed
+     so it cannot also select a day. */
+  function onGridTouchStart(e:React.TouchEvent) {
+    const t=e.touches[0];
+    touchRef.current={x:t.clientX,y:t.clientY,t:Date.now(),dragging:false};
+  }
+  function onGridTouchMove(e:React.TouchEvent) {
+    const start=touchRef.current; if(!start) return;
+    const t=e.touches[0], dx=t.clientX-start.x, dy=t.clientY-start.y;
+    if(!start.dragging&&Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.4) start.dragging=true;
+    if(start.dragging&&gridRef.current) {
+      const eased=Math.max(-72,Math.min(72,dx*0.55));
+      gridRef.current.style.transform=`translateX(${eased}px)`;
+      gridRef.current.style.transition="none";
+    }
+  }
+  function onGridTouchEnd(e:React.TouchEvent) {
+    const start=touchRef.current; touchRef.current=null;
+    if(gridRef.current){gridRef.current.style.transform="";gridRef.current.style.transition="";}
+    if(!start) return;
+    const t=e.changedTouches[0], dx=t.clientX-start.x, dy=t.clientY-start.y;
+    if(Date.now()-start.t<650&&Math.abs(dx)>=48&&Math.abs(dx)>Math.abs(dy)*1.4) {
+      suppressClickRef.current=true;
+      window.setTimeout(()=>{suppressClickRef.current=false;},350);
+      shift(dx<0?1:-1);
+    }
+  }
+  function onGridClickCapture(e:React.MouseEvent) {
+    if(suppressClickRef.current){e.preventDefault();e.stopPropagation();suppressClickRef.current=false;}
+  }
+  function onGridKeyDown(e:React.KeyboardEvent) {
+    if(e.key==="ArrowRight"){e.preventDefault();shift(1);}
+    else if(e.key==="ArrowLeft"){e.preventDefault();shift(-1);}
   }
   function goToday() {
     const now=NepaliDate.today("Asia/Kathmandu");
@@ -362,11 +403,6 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   return <section className="bs-calendar">
     <div className="calendar-head">
       <div className="calendar-title"><span className="eyebrow">Apple International School · School Year</span><h2>{`Apple Calendar ${year}`}</h2><p>National festivals, public holidays, school events, examinations and parent meetings.</p></div>
-      <div className="bs-controls"><button onClick={()=>shift(-1)} aria-label="Previous Month"><ChevronLeft/></button><b aria-live="polite">{`${months[month-1]} ${year}`}</b><button onClick={()=>shift(1)} aria-label="Next Month"><ChevronRight/></button><button type="button" className="today-btn" onClick={goToday}>Today</button></div>
-    </div>
-    <div className="calendar-legend" aria-label="Calendar Legend">
-      {entryTypes.map(t=><span key={t.id}><i className="dot" style={{background:t.colour}}/> {t.label_en}</span>)}
-      <span><i className="dot weekend"/> Saturday</span>
     </div>
     {typesNotice&&<p className="calendar-types-notice" role="status">{typesNotice}</p>}
     {loadingEntries&&<p className="calendar-types-notice" role="status">Loading calendar entries…</p>}{loadError&&<p className="calendar-error" role="alert">{loadError} <button type="button" className="text-action" onClick={()=>void load()}>Retry</button></p>}{actionNotice&&<p className="calendar-types-notice" role="status">{actionNotice}</p>}
@@ -390,7 +426,12 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
         <p className="calendar-types-help">Need a new choice such as “Field Trip” or “Result Day”? Open Manage Entry Types, add its name and colour, then Save — it appears here, in the legend and in Add Entry straight away.</p></>}
         <div className="calendar-month-summary"><h4>{`${months[month-1]} ${year} — At A Glance`}</h4>{monthEntries.length?<ul>{monthEntries.map(entry=><li key={entry.source+entry.id}><button type="button" className={selected===entry.day?"active":""} onClick={()=>setSelected(entry.day)}><span className="summary-day">{(()=>{const [yy,mm,dd]=entry.day.split("-").map(Number);try{return NepaliDate.fromGregorian({year:yy,month:mm,day:dd}).day;}catch{return dd;}})()}</span><span className="summary-dot" style={{backgroundColor:entry.color}}/><span className="summary-title">{entry.title}{canManage&&entry.is_published===false?<small className="summary-unpublished">Not Published</small>:null}</span></button></li>)}</ul>:<p className="muted">No holidays or events listed for this month yet.</p>}</div>
       </aside>
-      <div className="calendar-grid" role="grid" aria-label={`${months[month-1]} ${year}`}>
+      <div className="calendar-main">
+        <div className="bs-controls calendar-month-bar"><button type="button" onClick={()=>shift(-1)} aria-label="Previous Month"><ChevronLeft/></button><b aria-live="polite">{`${months[month-1]} ${year}`}</b><button type="button" onClick={()=>shift(1)} aria-label="Next Month"><ChevronRight/></button><button type="button" className="today-btn" onClick={goToday}>Today</button></div>
+        <div className="calendar-grid-wrap" tabIndex={0} role="group" aria-label={`${months[month-1]} ${year}. Swipe, or press the left and right arrow keys, to change month.`}
+          onTouchStart={onGridTouchStart} onTouchMove={onGridTouchMove} onTouchEnd={onGridTouchEnd} onTouchCancel={onGridTouchEnd}
+          onClickCapture={onGridClickCapture} onKeyDown={onGridKeyDown}>
+      <div ref={gridRef} key={`${year}-${month}`} className={"calendar-grid"+(slideDir>0?" slide-next":slideDir<0?" slide-prev":"")} role="grid" aria-label={`${months[month-1]} ${year}`}>
         {weekdays.map((d,i)=><div className={"weekday "+(i===6?"saturday":"")} key={d}>{d}</div>)}
         {cells.map((d,i)=>d===null?<div className="calendar-empty" key={"e"+i}/>:(()=>{
           const date=dateForDay(d);const dayEntries=byDay.get(date)??[];const isSaturday=new Date(date+"T12:00:00Z").getUTCDay()===6;
@@ -401,6 +442,13 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
             {dayEntries.length>2&&<span className="more-events">{`+${dayEntries.length-2} More`}</span>}
           </button>;
         })())}
+      </div>
+        </div>
+        <div className="calendar-legend" aria-label="Calendar Legend">
+          {entryTypes.map(t=><span key={t.id}><i className="dot" style={{background:t.colour}}/> {t.label_en}</span>)}
+          <span><i className="dot weekend"/> Saturday</span>
+        </div>
+        <p className="calendar-swipe-hint">Swipe left or right on the calendar to change month.</p>
       </div>
     </div>
 

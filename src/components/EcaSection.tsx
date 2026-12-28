@@ -169,7 +169,7 @@ export default function EcaSection({ compact = false }: { compact?: boolean }) {
         <span className="eyebrow">
           <Sparkles size={14} /> Extra-Curricular Activities
         </span>
-        <h2 id="eca-heading">Discover your spark.</h2>
+        <h2 id="eca-heading">Discover Your Spark.</h2>
         <p>
           Seven ECA pathways, dozens of clubs — every Apple learner finds a
           place to shine beyond the classroom.

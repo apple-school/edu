@@ -20,12 +20,13 @@ export default function HostelSection({ compact = false }: { compact?: boolean }
   const pct = total > 0 ? Math.round((settled / total) * 100) : 0;
 
   return (
-    <section className={`hostel-section${compact ? " hostel-compact" : ""}`} aria-labelledby="hostel-heading">
+    <section id="hostel" className={`hostel-section${compact ? " hostel-compact" : " hostel-feature"}`} aria-labelledby="hostel-heading">
       <div className="hostel-card">
         <span className="eyebrow">
-          <BedDouble size={14} aria-hidden="true" /> {text("hostel.eyebrow", "APPLE HOSTEL")}
+          <BedDouble size={14} aria-hidden="true" /> {text("hostel.eyebrow", "A Main Part Of Our School")}
         </span>
-        <h2 id="hostel-heading">{text("hostel.title", "Limited hostel seats")}</h2>
+        <h2 id="hostel-heading">{text("hostel.title", "Apple Hostel — Limited Seats")}</h2>
+        <span className="hostel-badge">{remaining} {text("hostel.badge", "Seats Left")}</span>
         <p>
           {text(
             "hostel.description",
@@ -35,15 +36,15 @@ export default function HostelSection({ compact = false }: { compact?: boolean }
         <div className="hostel-stats">
           <div>
             <b>{total}</b>
-            <small>{text("hostel.total_label", "Total hostel seats")}</small>
+            <small>{text("hostel.total_label", "Total Hostel Seats")}</small>
           </div>
           <div>
             <b>{settled}</b>
-            <small>{text("hostel.settled_label", "Already settled")}</small>
+            <small>{text("hostel.settled_label", "Already Settled")}</small>
           </div>
           <div className="hostel-remaining">
             <b>{remaining}</b>
-            <small>{text("hostel.remaining_label", "Seats remaining")}</small>
+            <small>{text("hostel.remaining_label", "Seats Remaining")}</small>
           </div>
         </div>
         <div
@@ -57,13 +58,13 @@ export default function HostelSection({ compact = false }: { compact?: boolean }
           <span style={{ width: `${pct}%` }} />
         </div>
         <p className="hostel-progress-text">
-          <span>{text("hostel.progress_label", "Hostel seats settled")}</span>
+          <span>{text("hostel.progress_label", "Hostel Seats Settled")}</span>
           <b>
             {settled} / {total}
           </b>
         </p>
         <a className="primary-btn hostel-call" href={`tel:${brand.phones[1]}`}>
-          <Phone size={15} aria-hidden="true" /> {text("hostel.cta", "Call the office to reserve")} · {brand.phones[1]}
+          <Phone size={15} aria-hidden="true" /> {text("hostel.cta", "Call The Office To Reserve")} · {brand.phones[1]}
         </a>
       </div>
     </section>

@@ -36,7 +36,7 @@ export default function PublicShell({
   hideCta = false,
   children,
 }: {
-  /** Current page name shown in the breadcrumb, e.g. "About us". */
+  /** Current page name shown in the breadcrumb, e.g. "About Us". */
   crumb?: string;
   /** Hide the admissions CTA band (e.g. on the admissions page). */
   hideCta?: boolean;
@@ -138,7 +138,7 @@ export default function PublicShell({
           <Image className="brand-logo" src={logo} alt="Apple International School logo" width={512} height={512} />
           <span>
             <b>{schoolShort}</b>
-            <small>INTERNATIONAL SCHOOL</small>
+            <small>International School</small>
           </span>
         </a>
         <button
@@ -166,6 +166,7 @@ export default function PublicShell({
               <a onClick={close} href={contentHref("home.nav.stories", "/testimonials")}>{copy("home.nav.stories", "Stories")}</a>
               <a onClick={close} href={contentHref("home.nav.campus", "/campus-life")}>{copy("home.nav.campus", "Campus Life")}</a>
               <a onClick={close} href={sitePath("/#eca")}>{copy("home.nav.eca", "ECA Clubs")}</a>
+              <a className="nav-hostel" onClick={close} href={sitePath("/#hostel")}>{copy("home.nav.hostel", "Apple Hostel")} <span className="nav-badge">{copy("home.nav.hostel_badge", "5 Seats Left")}</span></a>
             </div>
           </details>
           <details className="nav-group">
@@ -191,14 +192,14 @@ export default function PublicShell({
             </div>
           </details>
           <a className="nav-cta" onClick={close} href={contentHref("home.admission.button", "/admissions")}>
-            {copy("home.admission.button", "Apply for Admission")} <ArrowRight size={15} />
+            {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={15} />
           </a>
         </nav>
       </header>
 
       <nav className="page-crumb" aria-label="Breadcrumb">
         <a className="back-home-pill" href={sitePath("/")}>
-          ←{" "}{copy("home.back", "Back to home")}
+          ←{" "}{copy("home.back", "Back To Home")}
         </a>
         {crumb && (
           <span className="crumb-trail">
@@ -215,13 +216,13 @@ export default function PublicShell({
         <section className="admissions-cta" aria-labelledby="admissions-cta-heading">
           <Image src={logo} alt="" width={512} height={512} loading="lazy" decoding="async" />
           <div>
-            <span className="eyebrow">{copy("home.cta.eyebrow", "Admissions open — Session 2084")}</span>
-            <h2 id="admissions-cta-heading">Ready to join the Apple family?</h2>
+            <span className="eyebrow">{copy("home.cta.eyebrow", "Admissions Open — Session 2084")}</span>
+            <h2 id="admissions-cta-heading">Ready To Join The Apple Family?</h2>
             <p>{copy("home.cta.description", "Session 2084 admissions are open — 36 seats per class, some classes already closed and only a few seats left in others. Visit us at Gairigaun, Tinkune, or start your admission inquiry online.")}</p>
           </div>
           <div className="admissions-cta-actions">
             <a className="primary-btn" href={contentHref("home.admission.button", "/admissions")}>
-              {copy("home.admission.button", "Apply for Admission")} <ArrowRight size={16} />
+              {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={16} />
             </a>
             <a className="cta-call" href={`tel:${settings?.phone_secondary ?? brand.phones[1]}`}>
               <Phone size={15} /> {settings?.phone_secondary ?? brand.phones[1]}
@@ -237,13 +238,13 @@ export default function PublicShell({
               <Image className="brand-logo" src={logo} alt="Apple International School logo" width={512} height={512} />
               <span>
                 <b>{schoolShort}</b>
-                <small>INTERNATIONAL SCHOOL</small>
+                <small>International School</small>
               </span>
             </a>
             <p>{settings?.footer_text ?? "A joyful place to learn, grow and discover."}</p>
           </div>
           <div>
-            <b>{copy("home.footer.visit", "Visit us")}</b>
+            <b>{copy("home.footer.visit", "Visit Us")}</b>
             <p>{settings?.address ?? brand.location}</p>
             <p>
               <a href={`tel:${settings?.phone_primary ?? brand.phones[0]}`}>{settings?.phone_primary ?? brand.phones[0]}</a>
@@ -251,7 +252,7 @@ export default function PublicShell({
               <a href={`tel:${settings?.phone_secondary ?? brand.phones[1]}`}>{settings?.phone_secondary ?? brand.phones[1]}</a>
             </p>
             <p className="footer-hours">
-              <span>{copy("school.hours_label", "School hours")}</span>
+              <span>{copy("school.hours_label", "School Hours")}</span>
               <br />
               {copy("school.hours", "Monday–Friday · 9:20 AM – 3:20 PM")}
             </p>
@@ -262,12 +263,13 @@ export default function PublicShell({
             <p><a href={sitePath("/wings/montessori")}>Apple Montessori</a></p>
             <p><a href={sitePath("/wings/international")}>Apple International</a></p>
             <p><a href={sitePath("/admissions")}>Admissions</a></p>
+            <p><a href={sitePath("/#hostel")}>{copy("home.nav.hostel", "Apple Hostel")}</a></p>
           </div>
           <div>
-            <b>{copy("home.footer.contact", "Get in touch")}</b>
+            <b>{copy("home.footer.contact", "Get In Touch")}</b>
             <p><a href={`mailto:${settings?.email ?? brand.email}`}>{settings?.email ?? brand.email}</a></p>
             <a className="footer-contact" href={contentHref("home.footer.contact_button", "/contact")}>
-              {copy("home.footer.contact_button", "Send an inquiry")} <ArrowRight size={15} />
+              {copy("home.footer.contact_button", "Send An Inquiry")} <ArrowRight size={15} />
             </a>
             <div className="social-links">
               {!Object.keys(settings?.social_links ?? {}).some((label) => label.toLowerCase().includes("facebook")) && (
@@ -285,7 +287,7 @@ export default function PublicShell({
         </div>
         <div className="footer-bottom">
           <span>©{" "}{new Date().getFullYear()}{" "}Apple International School. All rights reserved.</span>
-          <a href={contentHref("home.footer.admin", "/admin")}>{copy("home.footer.admin", "Admin access")}</a>
+          <a href={contentHref("home.footer.admin", "/admin")}>{copy("home.footer.admin", "Admin Access")}</a>
         </div>
       </footer>
     </div>

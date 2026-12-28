@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Admissions",
-  description: "Apply for admission from PlayGroup to Apple 10 at Apple International School, Gairigaun, Tinkune, Kathmandu.",
+  description: "Apply For Admission from PlayGroup to Apple 10 at Apple International School, Gairigaun, Tinkune, Kathmandu.",
   alternates: { canonical: "./" },
 };
 

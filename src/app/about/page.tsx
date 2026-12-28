@@ -47,12 +47,12 @@ export default function About() {
   );
 
   return (
-    <PublicShell crumb="About us">
+    <PublicShell crumb="About Us">
       <main id="main-content" className="public-content about-page">
         <section className="about-hero">
           <div>
             <span className="eyebrow">
-              <Sparkles size={14} aria-hidden="true" /> {txt("about.hero.eyebrow", "ABOUT OUR SCHOOL")}
+              <Sparkles size={14} aria-hidden="true" /> {txt("about.hero.eyebrow", "About Our School")}
             </span>
             <h1>{s?.school_name ?? "Apple International School"}</h1>
             <p>
@@ -68,9 +68,9 @@ export default function About() {
               </a>
             </div>
             <div className="hero-proof about-proof">
-              <span><b>Two</b><small>learning pathways</small></span>
-              <span><b>PG–10</b><small>learning journey</small></span>
-              <span><b>One</b><small>Apple family</small></span>
+              <span><b>Two</b><small>Learning Pathways</small></span>
+              <span><b>PG–10</b><small>Learning Journey</small></span>
+              <span><b>One</b><small>Apple Family</small></span>
             </div>
           </div>
           <figure className="about-visual">
@@ -82,7 +82,7 @@ export default function About() {
               fetchPriority="high"
               decoding="async"
             />
-            <figcaption>One Apple family · Two learning pathways</figcaption>
+            <figcaption>One Apple Family · Two Learning Pathways</figcaption>
           </figure>
         </section>
 
@@ -90,69 +90,69 @@ export default function About() {
           <div>
             <BookOpen aria-hidden="true" />
             <span>01 / PURPOSE</span>
-            <h2>{txt("about.values.purpose_title", "Learning with meaning.")}</h2>
+            <h2>{txt("about.values.purpose_title", "Learning With Meaning.")}</h2>
             <p>{txt("about.values.purpose_text", "Strong foundations, curiosity and confidence at every stage.")}</p>
           </div>
           <div>
             <HeartHandshake aria-hidden="true" />
             <span>02 / BELONGING</span>
-            <h2>{txt("about.values.belonging_title", "Every child matters.")}</h2>
+            <h2>{txt("about.values.belonging_title", "Every Child Matters.")}</h2>
             <p>{txt("about.values.belonging_text", "A caring partnership between students, families and educators.")}</p>
           </div>
           <div>
             <GraduationCap aria-hidden="true" />
             <span>03 / POSSIBILITY</span>
-            <h2>{txt("about.values.future_title", "Ready for tomorrow.")}</h2>
+            <h2>{txt("about.values.future_title", "Ready For Tomorrow.")}</h2>
             <p>{txt("about.values.future_text", "Character, creativity and practical skills for life.")}</p>
           </div>
         </section>
 
         <div className="about-section-heading">
-          <span className="eyebrow">{txt("about.foundation.eyebrow", "OUR FOUNDATION")}</span>
-          <h2>{txt("about.foundation.title", "What guides us every day")}</h2>
+          <span className="eyebrow">{txt("about.foundation.eyebrow", "Our Foundation")}</span>
+          <h2>{txt("about.foundation.title", "What Guides Us Every Day")}</h2>
         </div>
         <div className="public-cards">
           <article>
-            <h2>{txt("about.mission.title", "Our mission")}</h2>
+            <h2>{txt("about.mission.title", "Our Mission")}</h2>
             <p>{s?.mission ?? "To provide meaningful learning that develops knowledge, character and confidence."}</p>
           </article>
           <article>
-            <h2>{txt("about.vision.title", "Our vision")}</h2>
+            <h2>{txt("about.vision.title", "Our Vision")}</h2>
             <p>{s?.vision ?? "To inspire lifelong learners who contribute positively to their communities."}</p>
           </article>
         </div>
 
         <div className="about-section-heading">
-          <span className="eyebrow">{txt("about.wings.eyebrow", "OUR LEARNING PATHWAYS")}</span>
-          <h2>{txt("about.wings.title", "One family. Two unique wings.")}</h2>
+          <span className="eyebrow">{txt("about.wings.eyebrow", "Our Learning Pathways")}</span>
+          <h2>{txt("about.wings.title", "One Family. Two Unique Wings.")}</h2>
         </div>
         <div className="public-cards about-wings">
           <article>
             <Sprout aria-hidden="true" />
             <h2>Apple Montessori School</h2>
             <p>A warm, playful and nurturing environment where young children build confidence through exploration, purposeful play and hands-on discovery.</p>
-            <a href={sitePath("/wings/montessori")}>Discover this wing <ArrowRight size={15} aria-hidden="true" /></a>
+            <a href={sitePath("/wings/montessori")}>Discover This Wing <ArrowRight size={15} aria-hidden="true" /></a>
           </article>
           <article>
             <GraduationCap aria-hidden="true" />
             <h2>Apple International School</h2>
             <p>A structured, inspiring academic environment that develops knowledge, critical thinking, creativity, leadership and future-ready skills.</p>
-            <a href={sitePath("/wings/international")}>Discover this wing <ArrowRight size={15} aria-hidden="true" /></a>
+            <a href={sitePath("/wings/international")}>Discover This Wing <ArrowRight size={15} aria-hidden="true" /></a>
           </article>
         </div>
 
         <div className="about-section-heading">
-          <span className="eyebrow">{txt("about.leadership.eyebrow", "A MESSAGE TO OUR COMMUNITY")}</span>
-          <h2>{txt("about.leadership.title", "Leadership that puts learners first")}</h2>
+          <span className="eyebrow">{txt("about.leadership.eyebrow", "A Message To Our Community")}</span>
+          <h2>{txt("about.leadership.title", "Leadership That Puts Learners First")}</h2>
         </div>
         <div className="leadership-grid">
           <article>
-            <span className="eyebrow">{txt("about.principal.label", "PRINCIPAL'S MESSAGE")}</span>
+            <span className="eyebrow">{txt("about.principal.label", "Principal's Message")}</span>
             {principalName && <h2>{principalName}</h2>}
             <p>{s?.principal_message ?? "We work in partnership with families to make learning purposeful, safe and inspiring."}</p>
           </article>
           <article>
-            <span className="eyebrow">{txt("about.coordinator.label", "COORDINATOR'S MESSAGE")}</span>
+            <span className="eyebrow">{txt("about.coordinator.label", "Coordinator's Message")}</span>
             {coordinatorName && <h2>{coordinatorName}</h2>}
             <p>{coordinatorMessage}</p>
           </article>
@@ -160,13 +160,13 @@ export default function About() {
 
         <section className="about-bottom-grid">
           <article>
-            <span className="eyebrow">{txt("about.values.label", "OUR CORE VALUES")}</span>
-            <h2>{txt("about.values.heading", "Values that shape character")}</h2>
+            <span className="eyebrow">{txt("about.values.label", "Our Core Values")}</span>
+            <h2>{txt("about.values.heading", "Values That Shape Character")}</h2>
             <p>{s?.core_values ?? "Respect · Responsibility · Curiosity · Creativity · Compassion · Excellence"}</p>
           </article>
           <article>
-            <span className="eyebrow">{txt("about.affiliations.label", "AFFILIATIONS")}</span>
-            <h2>{txt("about.affiliations.heading", "Our school community")}</h2>
+            <span className="eyebrow">{txt("about.affiliations.label", "Affiliations")}</span>
+            <h2>{txt("about.affiliations.heading", "Our School Community")}</h2>
             <p>{s?.accreditations ?? "Please contact the school office for current affiliation and accreditation information."}</p>
           </article>
         </section>

@@ -10,8 +10,8 @@ export default function CampusLifePage() {
   const { text: txt } = useSiteContent();
   return (
     <PublicShell crumb="Campus Life"><main id="main-content" className="public-content campus-life-page">
-      <span className="eyebrow">Life at Apple</span>
-      <h1>{txt("campus.title", "Campus Life at Apple")}</h1>
+      <span className="eyebrow">Life At Apple</span>
+      <h1>{txt("campus.title", "Campus Life At Apple")}</h1>
       <p>
         {txt(
           "campus.intro",
@@ -40,7 +40,7 @@ export default function CampusLifePage() {
       <div className="campus-cta-cards">
         <a href={sitePath("/facilities")}>
           <Landmark size={22} aria-hidden="true" />
-          <b>Explore our facilities</b>
+          <b>Explore Our Facilities</b>
           <span>Classrooms, play spaces and learning corners.</span>
           <em>
             Visit facilities <ArrowRight size={14} />
@@ -48,7 +48,7 @@ export default function CampusLifePage() {
         </a>
         <a href={sitePath("/gallery")}>
           <Images size={22} aria-hidden="true" />
-          <b>View school gallery</b>
+          <b>View School Gallery</b>
           <span>Moments from events, activities and celebrations.</span>
           <em>
             Open gallery <ArrowRight size={14} />

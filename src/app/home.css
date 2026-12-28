@@ -473,3 +473,12 @@ html[data-theme="dark"] .mobile-menu{background:#20262d;border-color:#343c45;col
   .hero-art .floating-note{width:auto;justify-content:center}
   .hero-art .hero-eca-chip{flex:none;width:100%}
 }
+
+/* Hostel nav badge + hero chip; Title Case footer/grade labels */
+.nav-badge{display:inline-block;margin-left:6px;background:linear-gradient(135deg,#ffb400,#e69a00);color:#4a1c00;font-size:10px;font-weight:850;padding:2px 8px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.nav-dropdown a.nav-hostel{font-weight:800;color:#8f0000}
+.hostel-chip{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:linear-gradient(135deg,#600000,#a30000);color:#fff;font-weight:800;font-size:13px;padding:10px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(96,0,0,.28);transition:transform .18s ease,box-shadow .18s ease}
+.hostel-chip:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(96,0,0,.34)}
+.hostel-chip:focus-visible{outline:3px solid #e69a00;outline-offset:2px}
+.grade-pill,.footer-main>div>b,.footer-hours span{text-transform:none}
+@media(prefers-reduced-motion:reduce){.hostel-chip{transition:none}.hostel-chip:hover{transform:none}}

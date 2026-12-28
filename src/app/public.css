@@ -734,3 +734,22 @@ html[data-theme="dark"] .hostel-stats b{color:#ffb3a7}
 html[data-theme="dark"] .hostel-stats .hostel-remaining b{color:#fff}
 @media(max-width:560px){.hostel-stats{gap:10px}.hostel-stats b{font-size:26px}.hostel-card{padding:30px 18px}}
 @media(prefers-reduced-motion:reduce){.hostel-progress>span{transition:none}}
+
+/* Apple Hostel as a main feature + Title Case labels (no forced uppercase) */
+#hostel{scroll-margin-top:110px}
+.hostel-badge{display:inline-block;margin:2px 0 14px;background:linear-gradient(135deg,#e69a00,#c00000);color:#fff;font-weight:850;font-size:13px;letter-spacing:.4px;padding:7px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(192,0,0,.28)}
+.hostel-feature .hostel-card{max-width:1040px;background:linear-gradient(135deg,#600000 0%,#8f0000 48%,#1e4d1e 130%);border:0;color:#fff;box-shadow:0 26px 60px rgba(96,0,0,.30);padding:52px clamp(22px,5vw,64px)}
+.hostel-feature .eyebrow{background:rgba(255,255,255,.16);color:#ffe9b8!important}
+.hostel-feature .hostel-card h2{color:#fff;font-size:clamp(34px,4.6vw,50px)}
+.hostel-feature .hostel-card>p{color:#f7e8d8;font-size:16px}
+.hostel-feature .hostel-badge{background:linear-gradient(135deg,#ffb400,#e69a00);color:#4a1c00;font-size:15px;padding:9px 20px}
+.hostel-feature .hostel-stats>div{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.25)}
+.hostel-feature .hostel-stats b{color:#fff}
+.hostel-feature .hostel-stats small{color:#ffe9b8}
+.hostel-feature .hostel-stats .hostel-remaining{background:linear-gradient(135deg,#ffb400,#e69a00)}
+.hostel-feature .hostel-stats .hostel-remaining b,.hostel-feature .hostel-stats .hostel-remaining small{color:#4a1c00}
+.hostel-feature .hostel-progress{background:rgba(255,255,255,.22)}
+.hostel-feature .hostel-progress-text{color:#ffe9b8!important}
+.hostel-feature .hostel-call{background:#fff;color:#8f0000}
+.public-content>.eyebrow,.hostel-stats small,.school-hours-card h3{text-transform:none}
+html[data-theme="dark"] .hostel-feature .hostel-card{background:linear-gradient(135deg,#3d0000,#5c0000 48%,#143314 130%)}

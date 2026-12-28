@@ -41,8 +41,12 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     const sb=createClient(); if(!sb) return;
     const start=iso(NepaliDate.of(year,month,1));
     const end=iso(NepaliDate.of(year,month,1).addMonths(1).addDays(-1));
-    const {data}=await sb.from("school_calendar_days").select("day,title,description,day_type,is_holiday,wing_id,is_published").gte("day",start).lte("day",end).order("day");
-    if(data) setEntries(data as CalendarEntry[]);
+    const [calendarRows,eventRows]=await Promise.all([
+      sb.from("school_calendar_days").select("day,title,description,day_type,is_holiday,wing_id,is_published").gte("day",start).lte("day",end).order("day"),
+      sb.from("events").select("title,description,category,starts_at,wing_id,is_published").eq("is_published",true).gte("starts_at",start+"T00:00:00").lte("starts_at",end+"T23:59:59")
+    ]);
+    const eventEntries=(eventRows.data??[]).map((e:any)=>({day:String(e.starts_at).slice(0,10),title:e.title,description:e.description,day_type:String(e.category??"event").toLowerCase().includes("exam")?"exam":String(e.category??"").toLowerCase().includes("holiday")?"holiday":String(e.category??"").toLowerCase().includes("ptm")?"ptm":"event",is_holiday:String(e.category??"").toLowerCase().includes("holiday"),wing_id:e.wing_id,is_published:true}));
+    if(calendarRows.data) setEntries([...eventEntries,...calendarRows.data] as CalendarEntry[]);
   }
   useEffect(()=>{void load();},[year,month]);
   function shift(delta:number) {

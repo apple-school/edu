@@ -1,0 +1,2 @@
+import { brand } from "@/lib/branding";
+export default function ContactPage() { return <main style={{maxWidth:800,margin:"4rem auto",padding:"1.5rem"}}><a href="/">← Home</a><h1>Contact Apple</h1><p>{brand.location}</p><p><a href="tel:014112415">01-4112415</a> · <a href="tel:+9779861371371">+977 9861371371</a></p><p><a href={`mailto:${brand.email}`}>{brand.email}</a></p><p>Online inquiry form is planned for the next phase.</p></main>; }

@@ -204,3 +204,86 @@ html[data-theme="dark"] .header{background:rgba(32,38,45,.94)}
   .hero-actions .primary-btn,.hero-actions .text-btn{justify-content:center;width:100%}
   .floating-note{position:static;margin-top:14px;width:fit-content}
 }
+
+/* ============================================================
+   Hero rebalance (2026-12-28, owner screenshot feedback):
+   composed, centred, fits the first viewport; banner is a
+   card, not full-bleed; no duplicated grade pills (HTML pills
+   only render with CMS slides, whose images lack them); the
+   floating note sits below the banner instead of covering it.
+   ============================================================ */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+section[id]{scroll-margin-top:100px}
+.hero{
+  padding:42px max(clamp(18px,4vw,48px),calc((100vw - 1184px)/2)) 46px;
+  text-align:center;
+}
+.hero-copy{max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(42px,4.6vw,66px);line-height:1.06;margin:18px auto 14px;max-width:840px}
+.hero-copy>p{margin:0 auto;max-width:640px;font-size:17px;line-height:1.65}
+.hero-actions{justify-content:center;margin-top:24px;gap:14px;flex-wrap:wrap}
+.hero-proof{justify-content:center;margin-top:26px;gap:10px}
+.hero-proof span{display:inline-flex;align-items:baseline;gap:7px;padding:10px 16px}
+.hero-proof b{font-size:16px;color:var(--apple-burgundy,#600000)}
+.hero-proof small{font-size:12px;font-weight:650;color:#6b6259}
+.grade-pills{justify-content:center;margin-top:18px;gap:6px}
+.grade-pill{font-size:10px;padding:6px 10px}
+.hero-art{max-width:1060px;margin:32px auto 0;display:flex;flex-direction:column;align-items:center}
+.hero-image{width:100%;border-radius:24px}
+.hero--banner .hero-image>img{aspect-ratio:4/1;object-fit:contain}
+.hero--slide .hero-image>img,.hero--slide .hero-image>video{aspect-ratio:16/7;object-fit:cover}
+.floating-note{position:static;margin-top:16px;animation:none;text-align:left}
+.orb-one{right:-14px;top:-22px}
+.orb-two{left:-14px;bottom:36px}
+
+/* Rest-of-homepage spacing sanity at wide widths: keep section
+   content on the same measure as the hero instead of stretching
+   edge to edge on very wide screens. */
+@media(min-width:1500px){
+  .wing-section,.values,.notices,.campus,.home-events,.eca-section{
+    padding-left:max(7vw,calc((100vw - 1280px)/2));
+    padding-right:max(7vw,calc((100vw - 1280px)/2));
+  }
+  .campus-poster{max-width:860px;justify-self:end;width:100%}
+}
+@media(max-width:900px){
+  .hero{padding-top:38px;padding-bottom:42px}
+  .hero-art{margin-top:28px}
+}
+@media(max-width:680px){
+  .hero{padding:34px 18px 40px}
+  .hero h1{font-size:clamp(36px,10.5vw,50px)}
+  .hero-copy>p{font-size:15.5px}
+  .hero-proof{gap:8px}
+  .hero-proof span{flex:1 1 96px;max-width:150px;flex-direction:column;align-items:center;gap:2px;padding:10px 8px}
+  .hero-art{margin:26px 0 0}
+  .hero-image{border-radius:18px;border-width:3px}
+  .hero--slide .hero-image>img,.hero--slide .hero-image>video{aspect-ratio:4/3}
+  .floating-note{margin-top:14px}
+  .orb-one,.orb-two{display:none}
+}
+.hero-eca-chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#fff;border:2px solid #cfe3c8;color:var(--apple-green,#307030);font-size:13px;font-weight:800;padding:11px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(48,112,48,.10);transition:transform .18s ease,border-color .18s ease}
+.hero-eca-chip:hover{transform:translateY(-2px);border-color:var(--apple-green,#307030);text-decoration:none}
+/* Desktop: composed two-column hero so eyebrow, headline, CTAs,
+   proof strip and banner all fit the first laptop viewport. */
+@media(min-width:1200px){
+  .hero{
+    display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+    gap:clamp(36px,4vw,56px);align-items:center;text-align:left;
+    padding:48px max(48px,calc((100vw - 1280px)/2)) 52px;
+  }
+  .hero-copy{margin:0;max-width:580px}
+  .hero h1{font-size:clamp(52px,4.2vw,64px);margin-left:0;margin-right:0}
+  .hero-copy>p{margin:0;max-width:520px}
+  .hero-actions,.hero-proof,.grade-pills{justify-content:flex-start}
+  .hero-proof{flex-wrap:nowrap}
+  .hero-proof span{flex:1 1 0;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px}
+  .hero-art{
+    margin:0;max-width:none;padding:22px;border-radius:32px;
+    background:linear-gradient(150deg,#fff8ea,#ffeedd 55%,#eef7e8);
+    border:2px solid #f3e2c7;box-shadow:var(--shadow-soft);
+  }
+  .floating-note{align-self:flex-start}
+  .hero-eca-chip{align-self:flex-start}
+}
+@media(max-width:680px){.hero-eca-chip{font-size:12px;text-align:center}}

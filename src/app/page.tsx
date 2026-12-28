@@ -87,17 +87,18 @@ export default function Home() {
     </header>
 
     {customHome?.replace_home_content?<PageBlocksRenderer blocks={customHome.blocks??[]}/>:<>
-    <section className="hero">
+    <section className={activeSlide ? "hero hero--slide" : "hero hero--banner"}>
       <div className="hero-copy">
         <span className="eyebrow"><Sparkles size={14}/> {copy("home.hero.eyebrow","LEARN • GROW • DISCOVER")}</span>
         <h1>{copy("home.hero.title",section("welcome")?.title??"A brighter future begins at Apple.")}</h1>
         <p>{copy("home.hero.description",section("welcome")?.content?.description??"Where curiosity is nurtured, confidence grows, and every learner finds room to shine.")}</p>
         <div className="hero-actions"><a className="primary-btn" href={contentHref("home.hero.primary_button","/admissions")}>{copy("home.hero.primary_button","Apply for Admission")} <ArrowRight size={17}/></a><a className="text-btn" href={contentHref("home.hero.secondary_button","#wings")}>{copy("home.hero.secondary_button","Explore our wings")} <ChevronRight size={17}/></a></div>
-        <div className="hero-proof"><span><b>Two</b> learning pathways</span><i/><span><b>PG–10</b> learning journey</span><i/><span><b>One</b> Apple family</span></div><ul className="grade-pills" aria-label="Grades from Playgroup to Ten">{["Playgroup","Nursery","L.K.G","U.K.G","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"].map((grade,index)=><li key={grade} className={`grade-pill tone-${index%5}`}>{grade}</li>)}</ul>
+        <div className="hero-proof"><span><b>Two</b><small>learning pathways</small></span><span><b>PG–10</b><small>learning journey</small></span><span><b>One</b><small>Apple family</small></span></div>{activeSlide ? <ul className="grade-pills" aria-label="Grades from Playgroup to Ten">{["Playgroup","Nursery","L.K.G","U.K.G","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"].map((grade,index)=><li key={grade} className={`grade-pill tone-${index%5}`}>{grade}</li>)}</ul> : <p className="sr-only">Grades from Playgroup to Ten.</p>}
       </div>
       <div className="hero-art">
         <div className="hero-image">{activeSlide?.media_type === "video" ? <video src={activeSlide.media_url} autoPlay muted loop playsInline preload="metadata" aria-label={activeSlide.title}/> : activeSlide?.media_url ? <img src={activeSlide.media_url} alt={activeSlide.title} fetchPriority="high" decoding="async"/> : <img src={sitePath("/images/welcome-banner.webp")} alt="Welcome to Apple — apple mascots in school uniform with grades from Playgroup to Ten" fetchPriority="high" decoding="async" width={1920} height={480}/>}<div className="hero-slide-caption">{activeSlide&&<><b>{activeSlide.title}</b><span>{activeSlide.subtitle}</span>{activeSlide.cta_label&&activeSlide.cta_url&&<a href={safeHref(activeSlide.cta_url)}>{activeSlide.cta_label} →</a>}</>}</div>{slides.length>1&&<div className="hero-slide-controls"><button onClick={()=>setSlideIndex((slideIndex-1+slides.length)%slides.length)} aria-label="Previous banner">‹</button><span>{slideIndex+1} / {slides.length}</span><button onClick={()=>setSlideIndex((slideIndex+1)%slides.length)} aria-label="Next banner">›</button></div>}</div>
         <div className="floating-note"><span className="note-icon"><HeartHandshake size={19}/></span><span><b>Learning with care</b><small>Every child matters</small></span></div>
+        <a className="hero-eca-chip" href={sitePath("/#eca")}><Sparkles size={15}/> 7 ECA pathways — sports, arts, coding, dance &amp; more <ArrowRight size={15}/></a>
         <div className="leaf-orb orb-one"/><div className="leaf-orb orb-two"/>
       </div>
       

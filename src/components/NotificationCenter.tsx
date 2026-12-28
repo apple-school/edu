@@ -25,7 +25,7 @@ export default function NotificationCenter() {
       ]);
       if(!active)return;
       const next:AlertItem[]=[
-        ...(notices.data??[]).map((x:any)=>({id:"n-"+x.id,title:x.title,detail:x.category||"School notice",href:x.slug?"/notices/"+x.slug:"/notices",type:"notice" as const,created:x.created_at})),
+        ...(notices.data??[]).map((x:any)=>({id:"n-"+x.id,title:x.title,detail:x.category||"School notice",href:"/notices",type:"notice" as const,created:x.created_at})),
         ...(events.data??[]).map((x:any)=>({id:"e-"+x.id,title:x.title,detail:x.category||"Upcoming school event",href:"/calendar",type:"event" as const,created:x.starts_at}))
       ].sort((a,b)=>new Date(b.created).getTime()-new Date(a.created).getTime()).slice(0,8);
       setItems(next);
@@ -37,7 +37,7 @@ export default function NotificationCenter() {
     };
     const channel=sb.channel("apple-school-live-alerts")
       .on("postgres_changes",{event:"INSERT",schema:"public",table:"notices"},payload=>{
-        const row=payload.new as any;if(row?.is_published)announce(row.title||"New school notice",row.category||"A new notice has been published.","/notices"+(row.slug?"/"+row.slug:""));
+        const row=payload.new as any;if(row?.is_published)announce(row.title||"New school notice",row.category||"A new notice has been published.","/notices");
       })
       .on("postgres_changes",{event:"INSERT",schema:"public",table:"events"},payload=>{
         const row=payload.new as any;if(row?.is_published)announce(row.title||"New school event",row.category||"A new event has been added.","/calendar");

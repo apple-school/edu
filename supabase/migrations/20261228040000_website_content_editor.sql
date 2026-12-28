@@ -20,10 +20,16 @@ drop policy if exists "public read active site content" on public.site_content;
 create policy "public read active site content" on public.site_content
   for select to anon, authenticated using (is_active or (select private.has_role(ARRAY['owner'::app_role, 'admin'::app_role])));
 drop policy if exists "owners and admins manage site content" on public.site_content;
-create policy "owners and admins manage site content" on public.site_content
-  for all to authenticated
-  using ((select private.has_role(ARRAY['owner'::app_role, 'admin'::app_role])))
+drop policy if exists "owners and admins insert site content" on public.site_content;
+drop policy if exists "owners and admins update site content" on public.site_content;
+drop policy if exists "owners and admins delete site content" on public.site_content;
+create policy "owners and admins insert site content" on public.site_content
+  for insert to authenticated with check ((select private.has_role(ARRAY['owner'::app_role, 'admin'::app_role])));
+create policy "owners and admins update site content" on public.site_content
+  for update to authenticated using ((select private.has_role(ARRAY['owner'::app_role, 'admin'::app_role])))
   with check ((select private.has_role(ARRAY['owner'::app_role, 'admin'::app_role])));
+create policy "owners and admins delete site content" on public.site_content
+  for delete to authenticated using ((select private.has_role(ARRAY['owner'::app_role, 'admin'::app_role])));
 alter table public.site_settings add column if not exists font_family text not null default 'modern';
 alter table public.site_settings add column if not exists button_style text not null default 'rounded';
 alter table public.site_settings add column if not exists header_style text not null default 'classic';

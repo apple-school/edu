@@ -152,3 +152,13 @@ where content_key like 'home.nav.%' or content_key in ('home.footer.contact_butt
 alter table public.site_settings add column if not exists primary_color text not null default '#C00000';
 alter table public.site_settings add column if not exists secondary_color text not null default '#307030';
 alter table public.site_settings add column if not exists accent_color text not null default '#600000';
+
+do $$
+begin
+ if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='site_content') then
+  alter publication supabase_realtime add table public.site_content;
+ end if;
+ if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='site_settings') then
+  alter publication supabase_realtime add table public.site_settings;
+ end if;
+end $$;

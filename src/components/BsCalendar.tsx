@@ -149,7 +149,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
 
   return <section className="bs-calendar">
     <div className="calendar-head">
-      <div><span className="eyebrow">APPLE INTERNATIONAL SCHOOL · SCHOOL YEAR</span><h2>Apple Calendar {year.toLocaleString("ne-NP")} / {year}</h2><p>National festivals, public holidays, school events, examinations and parent meetings.</p></div>
+      <div><span className="eyebrow">APPLE INTERNATIONAL SCHOOL · SCHOOL YEAR</span><h2>{`Apple Calendar ${year}`}</h2><p>National festivals, public holidays, school events, examinations and parent meetings.</p></div>
       <div className="bs-controls"><button onClick={()=>shift(-1)} aria-label="Previous month"><ChevronLeft/></button><b aria-live="polite">{months[month-1]} {year}</b><button onClick={()=>shift(1)} aria-label="Next month"><ChevronRight/></button><button type="button" className="today-btn" onClick={goToday}>Today</button></div>
     </div>
     <div className="calendar-legend">

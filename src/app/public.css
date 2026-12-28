@@ -688,3 +688,49 @@ html[data-theme="dark"] .public-content tbody tr:hover td{background:#2e3742}
   .campus-life-page .campus-banner:hover img,
   .builder-gallery figure:hover img{transform:none}
 }
+
+/* ============================================================
+   School facts (2026-12-28): Session 2084 admissions band,
+   Apple Hostel seats, school hours. Brand colours + spacing
+   tokens; centred, balanced, uniform gaps.
+   ============================================================ */
+.session-band{margin:28px 0;padding:36px clamp(22px,4vw,44px);text-align:center;background:linear-gradient(135deg,#fff7e8,#ffe9e4);border:2px solid #f3dfba;border-radius:26px;box-shadow:0 16px 38px rgba(96,0,0,.10)}
+.session-band h2{font:normal clamp(26px,3.4vw,36px) Georgia,serif;color:var(--apple-burgundy,#600000);margin:14px 0 10px}
+.session-band p{max-width:680px;margin:0 auto;color:#5b4a3a;line-height:1.75;font-size:15px}
+.session-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:20px 0 0;padding:0}
+.session-chips li{background:#fff;border:2px solid #f0dfc4;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;color:#8a1c1c}
+.session-note{margin-top:16px!important;font-weight:700;color:#7a5a12!important}
+.session-hours{margin-top:10px!important;font-size:14px!important}
+.session-hours span{font-weight:800;color:var(--apple-green,#307030)}
+
+.hostel-section{padding:var(--space-section) var(--page-x)}
+.hostel-card{max-width:860px;margin:0 auto;text-align:center;background:linear-gradient(160deg,#ffffff,#fff6ea);border:2px solid #f3e2c7;border-radius:28px;padding:40px clamp(22px,4vw,48px);box-shadow:0 18px 42px rgba(96,0,0,.10)}
+.hostel-card h2{font:normal clamp(28px,3.6vw,38px) Georgia,serif;color:var(--apple-burgundy,#600000);margin:14px 0 10px}
+.hostel-card>p{max-width:620px;margin:0 auto;color:#5b4a3a;line-height:1.75;font-size:15px}
+.hostel-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:620px;margin:26px auto 0}
+.hostel-stats>div{background:#fff;border:2px solid #f6e7cf;border-radius:18px;padding:18px 10px}
+.hostel-stats b{display:block;font:normal 34px Georgia,serif;color:var(--apple-burgundy,#600000)}
+.hostel-stats small{display:block;margin-top:4px;font-size:12px;font-weight:800;letter-spacing:.4px;color:#7a6a55;text-transform:uppercase}
+.hostel-stats .hostel-remaining{background:linear-gradient(135deg,#d90404,var(--apple-red,#c00000));border-color:transparent}
+.hostel-stats .hostel-remaining b,.hostel-stats .hostel-remaining small{color:#fff}
+.hostel-progress{max-width:620px;height:16px;margin:22px auto 0;background:#f3e2c7;border-radius:999px;overflow:hidden}
+.hostel-progress>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--apple-green,#307030),#d99b32 70%,var(--apple-red,#c00000))}
+.hostel-progress-text{display:flex;justify-content:space-between;max-width:620px;margin:10px auto 0!important;font-size:13px!important;font-weight:700;color:#7a6a55!important}
+.hostel-call{margin-top:24px}
+/* Compact variant inside inner pages (admissions/facilities) */
+.hostel-compact{padding:0;margin:28px 0}
+.hostel-compact .hostel-card{max-width:none;padding:32px clamp(20px,4vw,40px)}
+.public-content .hostel-section{padding-left:0;padding-right:0}
+
+.school-hours-card{background:linear-gradient(135deg,#fff7e8,#ffe9e4);border:2px solid #f3dfba;border-radius:18px;padding:18px 20px;margin:18px 0}
+.school-hours-card h3{margin:0 0 6px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--apple-green,#307030)}
+.school-hours-card p{margin:0!important;font-size:16px!important;font-weight:800;color:var(--apple-burgundy,#600000)}
+
+html[data-theme="dark"] .session-band,html[data-theme="dark"] .hostel-card,html[data-theme="dark"] .school-hours-card{background:linear-gradient(150deg,#232a33,#1d232b);border-color:#3a424d}
+html[data-theme="dark"] .session-band h2,html[data-theme="dark"] .hostel-card h2,html[data-theme="dark"] .school-hours-card p{color:#ffb3a7}
+html[data-theme="dark"] .session-band p,html[data-theme="dark"] .hostel-card>p{color:#c3c9d1}
+html[data-theme="dark"] .hostel-stats>div{background:#20262d;border-color:#343c45}
+html[data-theme="dark"] .hostel-stats b{color:#ffb3a7}
+html[data-theme="dark"] .hostel-stats .hostel-remaining b{color:#fff}
+@media(max-width:560px){.hostel-stats{gap:10px}.hostel-stats b{font-size:26px}.hostel-card{padding:30px 18px}}
+@media(prefers-reduced-motion:reduce){.hostel-progress>span{transition:none}}

@@ -198,7 +198,7 @@ export default function PublicShell({
 
       <nav className="page-crumb" aria-label="Breadcrumb">
         <a className="back-home-pill" href={sitePath("/")}>
-          ← {copy("home.back", "Back to home")}
+          ←{" "}{copy("home.back", "Back to home")}
         </a>
         {crumb && (
           <span className="crumb-trail">
@@ -215,9 +215,9 @@ export default function PublicShell({
         <section className="admissions-cta" aria-labelledby="admissions-cta-heading">
           <Image src={logo} alt="" width={512} height={512} loading="lazy" decoding="async" />
           <div>
-            <span className="eyebrow">Admissions open</span>
+            <span className="eyebrow">{copy("home.cta.eyebrow", "Admissions open — Session 2084")}</span>
             <h2 id="admissions-cta-heading">Ready to join the Apple family?</h2>
-            <p>From Playgroup to Apple 10 — visit us at Gairigaun, Tinkune, or start your admission inquiry online in a few minutes.</p>
+            <p>{copy("home.cta.description", "Session 2084 admissions are open — 36 seats per class, some classes already closed and only a few seats left in others. Visit us at Gairigaun, Tinkune, or start your admission inquiry online.")}</p>
           </div>
           <div className="admissions-cta-actions">
             <a className="primary-btn" href={contentHref("home.admission.button", "/admissions")}>
@@ -250,6 +250,11 @@ export default function PublicShell({
               <br />
               <a href={`tel:${settings?.phone_secondary ?? brand.phones[1]}`}>{settings?.phone_secondary ?? brand.phones[1]}</a>
             </p>
+            <p className="footer-hours">
+              <span>{copy("school.hours_label", "School hours")}</span>
+              <br />
+              {copy("school.hours", "Monday–Friday · 9:20 AM – 3:20 PM")}
+            </p>
           </div>
           <div>
             <b>{copy("home.footer.explore", "Explore")}</b>
@@ -279,7 +284,7 @@ export default function PublicShell({
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()}{" "}Apple International School. All rights reserved.</span>
+          <span>©{" "}{new Date().getFullYear()}{" "}Apple International School. All rights reserved.</span>
           <a href={contentHref("home.footer.admin", "/admin")}>{copy("home.footer.admin", "Admin access")}</a>
         </div>
       </footer>

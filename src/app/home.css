@@ -390,3 +390,54 @@ footer{padding:56px var(--page-x) 0}
 .nav-home:focus-visible{outline:3px solid #d99b32;outline-offset:2px}
 @media(max-width:680px){.nav-home{justify-content:flex-start;padding:12px 6px;font-size:15px}}
 html[data-theme="dark"] .nav-home{color:#ffb3a7}
+
+/* Footer school hours */
+.footer-hours span{color:#ffd98a;font-weight:800;letter-spacing:.6px;text-transform:uppercase;font-size:11px}
+
+/* ============================================================
+   Header tablet fix (browser check ~845px): brand truncated,
+   Updates/language overlapping brand, Apply cut off. Collapse
+   to the mobile menu at <=1100px; tighten 1101-1280px.
+   Applies to homepage + PublicShell (both use home.css).
+   ============================================================ */
+.header{gap:16px}
+.brand{flex:0 0 auto;min-width:0}
+.brand b,.brand small{white-space:nowrap}
+.notification-center{flex:0 0 auto}
+.nav{flex:0 1 auto}
+@media(max-width:1280px) and (min-width:1101px){
+  .nav{gap:12px}
+  .nav-group>summary,.nav-home{padding:9px 9px}
+  .nav-cta{padding:12px 15px}
+  .brand b{font-size:17px;letter-spacing:2px}
+  .brand small{letter-spacing:1.4px}
+}
+@media(max-width:1100px){
+  .header{height:76px}
+  .brand-logo{width:50px;height:50px;border-radius:14px}
+  .brand{margin-right:auto}
+  .notification-center{order:2}
+  .mobile-menu{order:3;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin-left:0;border:2px solid #f0dfc4;border-radius:14px;background:#fff;color:var(--apple-burgundy,#600000);cursor:pointer;flex:0 0 auto}
+  .nav{display:none;position:absolute;top:76px;left:0;right:0;background:rgba(255,250,241,.98);padding:14px var(--gutter) 20px;box-shadow:0 18px 30px rgba(96,0,0,.14);border-bottom:3px solid #f3e2c7;border-radius:0 0 22px 22px;flex-direction:column;align-items:stretch;gap:6px;max-height:calc(100vh - 90px);overflow-y:auto;z-index:60}
+  .nav.open{display:flex}
+  .nav-home{justify-content:flex-start;padding:12px 8px;font-size:15px}
+  .nav-group{width:100%;border-bottom:1px solid #f3e7d3;padding:6px 0}
+  .nav-group>summary{justify-content:space-between;padding:8px;font-size:15px}
+  .nav-dropdown{position:static;min-width:0;padding:4px 0 6px 14px;border:0;border-radius:0;box-shadow:none;background:transparent}
+  .nav-dropdown a{padding:9px 10px;font-size:14px}
+  .nav-cta{margin-top:10px;justify-content:center}
+  .notification-trigger{padding:10px 12px}
+}
+@media(max-width:1100px) and (min-width:681px){
+  /* Updates + language stay visible beside hamburger, never over brand */
+  .header{padding-left:var(--gutter);padding-right:var(--gutter)}
+}
+@media(max-width:680px){
+  .header{height:74px}
+  .nav{top:74px}
+  .brand-logo{width:46px;height:46px}
+  .brand b{font-size:16px;letter-spacing:2px}
+  .brand small{font-size:8px;letter-spacing:1.2px}
+}
+html[data-theme="dark"] .mobile-menu{background:#20262d;border-color:#343c45;color:#ffb3a7}
+@media(max-width:1100px){html[data-theme="dark"] .nav{background:rgba(29,35,43,.98);border-bottom-color:#343c45}}

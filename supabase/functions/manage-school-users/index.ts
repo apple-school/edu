@@ -61,5 +61,28 @@ Deno.serve(async (req: Request) => {
     await admin.from("audit_logs").insert({ actor_id: caller.id, action: "deactivate_staff", entity_type: "profile", entity_id: userId, after_data: { email: target.email } });
     return reply({ ok: true });
   }
+  if (action === "update") {
+    const userId = String(body.user_id ?? "");
+    const { data: target } = await admin.from("profiles").select("role,email").eq("id", userId).maybeSingle();
+    if (!target) return reply({ error: "User not found." }, 404);
+    const nextRole = String(body.role ?? target.role);
+    if (!["owner", "admin", "teacher", "accountant", "public"].includes(nextRole)) return reply({ error: "Invalid role." }, 400);
+    if (target.role === "owner" && caller.role !== "owner") return reply({ error: "Admins cannot modify Owners." }, 403);
+    if (nextRole === "owner" && caller.role !== "owner") return reply({ error: "Only Owners can assign the Owner role." }, 403);
+    const patch: Record<string, unknown> = { role: nextRole };
+    if (typeof body.is_active === "boolean") patch.is_active = body.is_active;
+    for (const key of ["display_name", "phone", "job_title", "department"]) {
+      if (typeof body[key] === "string") patch[key] = body[key].trim();
+    }
+    const { error: authUpdateError } = await admin.auth.admin.updateUserById(userId, { app_metadata: { role: nextRole } });
+    if (authUpdateError) return reply({ error: authUpdateError.message }, 500);
+    const { error } = await admin.from("profiles").update(patch).eq("id", userId);
+    if (error) return reply({ error: error.message }, 500);
+    await admin.from("audit_logs").insert({
+      actor_id: caller.id, action: "update_staff_account", entity_type: "profile",
+      entity_id: userId, after_data: { email: target.email, role: nextRole, is_active: patch.is_active ?? null },
+    });
+    return reply({ ok: true, role: nextRole, is_active: patch.is_active ?? null });
+  }
   return reply({ error: "Unsupported action." }, 400);
 });

@@ -47,14 +47,16 @@ export default function PhotoUploadField({
     setWorking(true); setResult("");
     try {
       const processed = await processPhoto(file, preset, focal);
+      await onUpload(processed, category);
       setResult(processed.passthrough
         ? `Uploaded As-Is (${formatBytes(processed.outputBytes)}).`
-        : `${formatBytes(processed.originalBytes)} → ${formatBytes(processed.outputBytes)} · ${processed.width}×${processed.height}px`);
-      await onUpload(processed, category);
+        : `Uploaded: ${formatBytes(processed.originalBytes)} → ${formatBytes(processed.outputBytes)} · ${processed.width}×${processed.height}px`);
       chooseFile(null);
       if (inputRef.current) inputRef.current.value = "";
-    } catch {
-      setResult("Could Not Process This Photo. Please Try A JPG, PNG Or WebP Image.");
+    } catch (err) {
+      setResult(err instanceof Error && err.message
+        ? err.message
+        : "Could Not Upload This Photo. Please Try A JPG, PNG Or WebP Image.");
     } finally { setWorking(false); }
   }
 

@@ -51,6 +51,9 @@ export default function PublicShell({
   const [customNavPages, setCustomNavPages] = useState<NavPage[]>([]);
 
   const copy = (key: string, fallback: string) => siteContent[key] || fallback;
+  const hostelTotal = Math.max(0, parseInt(copy("hostel.total", "40"), 10) || 40);
+  const hostelLeft = hostelTotal - Math.min(hostelTotal, Math.max(0, parseInt(copy("hostel.settled", "35"), 10) || 35));
+  const hostelBadge = hostelLeft > 0 ? `${hostelLeft} Seats Left` : "Hostel Full";
   const safeHref = (value: string) =>
     value.startsWith("/") && !value.startsWith("//")
       ? sitePath(value)
@@ -168,7 +171,7 @@ export default function PublicShell({
               <a onClick={close} href={contentHref("home.nav.stories", "/testimonials")}>{copy("home.nav.stories", "Stories")}</a>
               <a onClick={close} href={contentHref("home.nav.campus", "/campus-life")}>{copy("home.nav.campus", "Campus Life")}</a>
               <a onClick={close} href={sitePath("/#eca")}>{copy("home.nav.eca", "ECA Clubs")}</a>
-              <a className="nav-hostel" onClick={close} href={sitePath("/#hostel")}>{`${copy("home.nav.hostel", "Apple Hostel")} `}<span className="nav-badge">{copy("home.nav.hostel_badge", "5 Seats Left")}</span></a>
+              <a className="nav-hostel" onClick={close} href={sitePath("/#hostel")}>{`${copy("home.nav.hostel", "Apple Hostel")} `}<span className="nav-badge">{hostelBadge}</span></a>
             </div>
           </details>
           <details className="nav-group">

@@ -71,6 +71,8 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   const [draftTypes,setDraftTypes] = useState<CalendarEntryType[]>([]);
   const [newType,setNewType] = useState({ label_en:"", label_ne:"", colour:"#16a34a" });
   const [typesError,setTypesError] = useState("");
+  const [actionError,setActionError] = useState("");
+  const loadSeq = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
   const typesRef = useRef<HTMLDivElement>(null);
   const recordType:EntrySource = kind === "holiday" ? "holiday" : "event";
@@ -98,6 +100,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   },[selected]);
 
   async function load() {
+    const seq=++loadSeq.current;
     const sb=createClient();
     if(!sb) return;
     setLoadError("");
@@ -110,6 +113,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       sb.from("school_calendar_days").select("day,title,description,day_type,is_holiday,is_published,color").gte("day",start).lte("day",end).order("day"),
       eventQuery
     ]);
+    if(seq!==loadSeq.current) return; // a newer month load superseded this one
     if(calendarRows.error||eventRows.error) setLoadError("Some calendar entries could not be loaded. Please refresh the page.");
     type HolidayRow={day:string;title:string;description:string|null;day_type:string;is_holiday:boolean;is_published?:boolean;color:string|null};
     type EventRow={id:string;title:string;description:string|null;category:string|null;starts_at:string;location:string|null;color:string|null;is_published?:boolean};
@@ -192,23 +196,43 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     const [y,m,d]=selected.split("-").map(Number);
     const bs=NepaliDate.fromGregorian({year:y,month:m,day:d});
     let err:{message:string}|null=null;
+    try {
     if(recordType==="holiday") {
+      /* Snapshot any holiday already on this day so a failed move can be rolled back. */
+      const priorHoliday=entries.find(en=>en.source==="holiday"&&en.day===selected&&!(editingEntry?.source==="holiday"&&editingEntry.day===selected));
       const result=await sb.from("school_calendar_days").upsert({
         day:selected,bs_year:bs.year,bs_month:bs.month,bs_day:bs.day,
         bs_month_name:months[bs.month-1],title:combinedTitle,description,day_type:"holiday",
         is_holiday:true,color,is_published:published
       });
       err=result.error;
-      /* Type changed from event → holiday: remove the old event row so it is not duplicated. */
-      if(!err&&editingEntry?.source==="event") await sb.from("events").delete().eq("id",editingEntry.id);
+      /* Type changed from event → holiday: only now remove the old event row. */
+      if(!err&&editingEntry?.source==="event") {
+        const del=await sb.from("events").delete().eq("id",editingEntry.id);
+        if(del.error) {
+          /* Roll back the new holiday so the entry is not duplicated. */
+          if(priorHoliday) await sb.from("school_calendar_days").upsert({day:priorHoliday.day,title:priorHoliday.title,description:priorHoliday.description,day_type:"holiday",is_holiday:true,color:priorHoliday.color,is_published:priorHoliday.is_published!==false});
+          else await sb.from("school_calendar_days").delete().eq("day",selected);
+          err={message:`Could not move this entry (${del.error.message}). Nothing was changed — please try again.`};
+        }
+      }
     } else {
       const payload={title:combinedTitle,description,category:kind,starts_at:selected+"T00:00:00+05:45",location:location||null,color,is_published:published};
+      const movingFromHoliday=editingEntry?.source==="holiday";
       const result=editingEntry?.source==="event"&&editingEntry.id
         ? await sb.from("events").update(payload).eq("id",editingEntry.id)
-        : await sb.from("events").insert(payload);
+        : await sb.from("events").insert(payload).select("id").single();
       err=result.error;
-      if(!err&&editingEntry?.source==="holiday") await sb.from("school_calendar_days").delete().eq("day",editingEntry.day);
+      if(!err&&movingFromHoliday&&editingEntry) {
+        const del=await sb.from("school_calendar_days").delete().eq("day",editingEntry.day);
+        if(del.error) {
+          const newId=(result.data as {id?:string}|null)?.id;
+          if(newId) await sb.from("events").delete().eq("id",newId);
+          err={message:`Could not move this entry (${del.error.message}). Nothing was changed — please try again.`};
+        }
+      }
     }
+    } catch (e) { err={message:e instanceof Error?e.message:"Could not save this entry. Please try again."}; }
     if(err) setError(err.message);
     else {setShowForm(false);setEditingEntry(null);await load();}
     setBusy(false);
@@ -219,7 +243,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     const result=entry.source==="holiday"
       ? await sb.from("school_calendar_days").delete().eq("day",entry.day)
       : await sb.from("events").delete().eq("id",entry.id);
-    if(result.error)setError(result.error.message);else await load();
+    if(result.error)setActionError(`Could not remove this entry: ${result.error.message}`);else{setActionError("");await load();}
   }
 
   const unpublished = entries.filter(e=>e.is_published===false);
@@ -227,12 +251,17 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     const sb=createClient();if(!sb||!canManage||!list.length)return;
     setBusy(true);setError("");
     const holidays=list.filter(e=>e.source==="holiday"), events=list.filter(e=>e.source==="event");
-    const results=await Promise.all([
-      holidays.length?sb.from("school_calendar_days").update({is_published:true}).in("day",holidays.map(e=>e.day)):Promise.resolve({error:null}),
-      events.length?sb.from("events").update({is_published:true}).in("id",events.map(e=>e.id)):Promise.resolve({error:null}),
-    ]);
-    const err=results.find(r=>r.error)?.error;
-    if(err)setError(err.message);else await load();
+    /* Sequential so a partial failure can be reported precisely (no silent half-publish). */
+    let publishedCount=0; let err:{message:string}|null=null;
+    try {
+      if(holidays.length){const r=await sb.from("school_calendar_days").update({is_published:true}).in("day",holidays.map(e=>e.day)).select("day");if(r.error)err=r.error;else publishedCount+=r.data?.length??holidays.length;}
+      if(!err&&events.length){const r=await sb.from("events").update({is_published:true}).in("id",events.map(e=>e.id)).select("id");if(r.error)err=r.error;else publishedCount+=r.data?.length??events.length;}
+    } catch (e) { err={message:e instanceof Error?e.message:"Publish failed."}; }
+    if(err)setActionError(publishedCount>0
+      ? `Published ${publishedCount} of ${list.length} entries, then stopped: ${err.message}. The rest are still drafts — press Publish again to retry.`
+      : `Could not publish: ${err.message}. Nothing was published.`);
+    else setActionError("");
+    await load();
     setBusy(false);
   }
 
@@ -292,7 +321,8 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       <span><i className="dot weekend"/> Saturday</span>
     </div>
     {typesNotice&&<p className="calendar-types-notice" role="status">{typesNotice}</p>}
-    {loadError&&<p className="calendar-error">{loadError}</p>}
+    {loadError&&<p className="calendar-error" role="alert">{loadError}</p>}
+    {actionError&&<p className="calendar-error" role="alert">{actionError}</p>}
     {canManage&&unpublished.length>0&&<div className="calendar-publish-note" role="status">
       <span>{`${unpublished.length} ${unpublished.length===1?"entry in this month is":"entries in this month are"} not published yet, so visitors cannot see ${unpublished.length===1?"it":"them"} on the public calendar.`}</span>
       <button type="button" className="primary-btn" disabled={busy} onClick={()=>void publishEntries(unpublished)}>Publish All This Month</button>

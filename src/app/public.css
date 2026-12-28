@@ -847,3 +847,5 @@ html[data-theme="dark"] .hostel-feature .hostel-card{background:linear-gradient(
 .not-found-page{text-align:center;padding-top:64px;padding-bottom:64px}
 .not-found-page h1{font-size:clamp(34px,5vw,52px)}
 .footer-main a,.footer-bottom a{overflow-wrap:anywhere}
+
+.list-skeleton{display:grid;gap:14px;padding:8px 0}.list-skeleton-card{display:grid;gap:10px;background:#fffdf8;border:1px solid #ead9c2;border-radius:16px;padding:20px}.list-skeleton-line{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#f0e2cd,#faf1df,#f0e2cd);background-size:200% 100%;animation:list-skeleton-shimmer 1.3s ease-in-out infinite}.list-skeleton-line.short{width:34%}.list-skeleton-line.medium{width:62%}.list-skeleton-label{font-size:13px;color:#7a6a55}@keyframes list-skeleton-shimmer{from{background-position:180% 0}to{background-position:-20% 0}}@media (prefers-reduced-motion:reduce){.list-skeleton-line{animation:none}}

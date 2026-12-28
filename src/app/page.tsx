@@ -1,6 +1,7 @@
 "use client";
 
 import NotificationCenter from "@/components/NotificationCenter";
+import PageBlocksRenderer from "@/components/PageBlocksRenderer";
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import "./home.css";
@@ -24,6 +25,7 @@ export default function Home() {
   const [events, setEvents] = useState<any[]>([]);
   const [siteContent, setSiteContent] = useState<Record<string,string>>({});
   const [siteLinks, setSiteLinks] = useState<Record<string,string>>({});
+  const [customHome,setCustomHome] = useState<any>(null);
   const copy = (key:string, fallback:string) => siteContent[key] || fallback;
   const contentHref = (key:string, fallback:string) => { const value=siteLinks[key]||fallback; return value.startsWith("/")&&!value.startsWith("//")?sitePath(value):value; };
 
@@ -36,11 +38,13 @@ export default function Home() {
     void supabase.from("hero_slides").select("id,title,subtitle,media_url,media_type,cta_label,cta_url").eq("is_published", true).order("sort_order")
       .then(({ data }) => { if (data) setSlides(data as Slide[]); });
     void supabase.from("site_settings").select("*").eq("id",true).maybeSingle().then(({data})=>{if(data)setSettings(data);});
+    void supabase.from("site_pages").select("blocks,replace_home_content").eq("slug","home").eq("is_published",true).maybeSingle().then(({data})=>{if(data)setCustomHome(data);});
     void supabase.from("homepage_sections").select("*").order("sort_order").then(({data})=>{if(data)setHomeSections(data);});
     void supabase.from("site_content").select("content_key,value,link_url").eq("is_active",true).then(({data})=>{if(data){setSiteContent(Object.fromEntries(data.map((item:any)=>[item.content_key,item.value])));setSiteLinks(Object.fromEntries(data.filter((item:any)=>item.link_url).map((item:any)=>[item.content_key,item.link_url])));}});
     void supabase.from("events").select("id,title,category,starts_at").eq("is_published",true).gte("starts_at",new Date().toISOString()).order("starts_at").limit(3).then(({data})=>{if(data)setEvents(data);});
     const contentChannel=supabase.channel("homepage-content-live").on("postgres_changes",{event:"*",schema:"public",table:"site_content"},()=>{void supabase.from("site_content").select("content_key,value,link_url").eq("is_active",true).then(({data})=>{if(data){setSiteContent(Object.fromEntries(data.map((item:any)=>[item.content_key,item.value])));setSiteLinks(Object.fromEntries(data.filter((item:any)=>item.link_url).map((item:any)=>[item.content_key,item.link_url])));}});}).subscribe();
-    return()=>{void supabase.removeChannel(contentChannel);};
+    const pageChannel=supabase.channel("homepage-builder-live").on("postgres_changes",{event:"*",schema:"public",table:"site_pages",filter:"slug=eq.home"},()=>{void supabase.from("site_pages").select("blocks,replace_home_content").eq("slug","home").eq("is_published",true).maybeSingle().then(({data})=>setCustomHome(data));}).subscribe();
+    return()=>{void supabase.removeChannel(contentChannel);void supabase.removeChannel(pageChannel);};
   }, []);
 
   useEffect(() => { if (slides.length < 2) return; const timer = window.setInterval(() => setSlideIndex(i => (i + 1) % slides.length), 6000); return () => window.clearInterval(timer); }, [slides.length]);
@@ -61,6 +65,7 @@ export default function Home() {
       <nav aria-label="Main navigation" className={menuOpen ? "nav open" : "nav"}><details className="nav-group"><summary>{copy("home.nav.our_school","Our School")}</summary><div className="nav-dropdown"><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.about","/about")}>{copy("home.nav.about","About")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.wings","#wings")}>{copy("home.nav.wings","Our Wings")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.staff","/staff")}>{copy("home.nav.staff","Staff")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.facilities","/facilities")}>{copy("home.nav.facilities","Facilities")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.stories","/testimonials")}>{copy("home.nav.stories","Stories")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.campus","#campus")}>{copy("home.nav.campus","Campus Life")}</a></div></details><details className="nav-group"><summary>{copy("home.nav.news_events","News & Events")}</summary><div className="nav-dropdown"><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.notices","#notices")}>{copy("home.nav.notices","Notices")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.calendar","/calendar")}>{copy("home.nav.calendar","BS Calendar")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.gallery","/gallery")}>{copy("home.nav.gallery","Gallery")}</a></div></details><details className="nav-group"><summary>{copy("home.nav.resources","Resources")}</summary><div className="nav-dropdown"><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.downloads","/downloads")}>{copy("home.nav.downloads","Downloads")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.fees","/fees")}>{copy("home.nav.fees","Fees")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.careers","/careers")}>{copy("home.nav.careers","Careers")}</a><a onClick={()=>setMenuOpen(false)} href={contentHref("home.nav.contact","#contact")}>{copy("home.nav.contact","Contact")}</a></div></details><a className="nav-cta" onClick={()=>setMenuOpen(false)} href={contentHref("home.admission.button","/admissions")}>{copy("home.admission.button","Apply for Admission")} <ArrowRight size={15}/></a></nav>
     </header>
 
+    {customHome?.replace_home_content?<PageBlocksRenderer blocks={customHome.blocks??[]}/>:<>
     <section className="hero">
       <div className="hero-copy">
         <span className="eyebrow"><Sparkles size={14}/> {copy("home.hero.eyebrow","LEARN • GROW • DISCOVER")}</span>
@@ -97,6 +102,7 @@ export default function Home() {
 
     {sectionEnabled("events")&&<section className="home-events"><div className="section-heading"><span className="eyebrow">{copy("home.events.eyebrow","WHAT’S HAPPENING")}</span><h2>{section("events")?.title??"Upcoming school events"}</h2><p>{section("events")?.content?.description??"Keep up with important dates and school activities."}</p></div><div className="home-event-list">{events.map(event=><article key={event.id}><span>{new Date(event.starts_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span><div><b>{event.title}</b><small>{event.category}</small></div></article>)}{events.length===0&&<p>School events will be announced here.</p>}<a href={contentHref("home.events.button","/calendar")}>{copy("home.events.button","View full BS calendar →")}</a></div></section>}
 
+    </>}
     <footer id="contact"><div className="footer-main"><div><a className="brand footer-brand" href={sitePath("/")}>{settings?.logo_url?<img className="brand-logo" src={settings.logo_url} alt="Apple School logo"/>:<span className="brand-mark">a<span>✦</span></span>}<span><b>{(settings?.school_name??"Apple International School").replace(/ International School$/i,"").toUpperCase()}</b><small>INTERNATIONAL SCHOOL</small></span></a><p>{settings?.footer_text??"A joyful place to learn, grow and discover."}</p></div><div><b>{copy("home.footer.visit","Visit us")}</b><p>{settings?.address??brand.location}</p><p><a href={`tel:${settings?.phone_primary??brand.phones[0]}`}>{settings?.phone_primary??brand.phones[0]}</a><br/><a href={`tel:${settings?.phone_secondary??brand.phones[1]}`}>{settings?.phone_secondary??brand.phones[1]}</a></p></div><div><b>{copy("home.footer.explore","Explore")}</b><p><a href={sitePath("/wings/montessori")}>Apple Montessori</a></p><p><a href={sitePath("/wings/international")}>Apple International</a></p><p><a href={sitePath("/admissions")}>Admissions</a></p></div><div><b>{copy("home.footer.contact","Get in touch")}</b><p><a href={`mailto:${settings?.email??brand.email}`}>{settings?.email??brand.email}</a></p><a className="footer-contact" href={contentHref("home.footer.contact_button","/contact")}>{copy("home.footer.contact_button","Send an inquiry")} <ArrowRight size={15}/></a><div className="social-links">{Object.entries(settings?.social_links??{}).map(([label,url])=><a key={label} href={String(url)} target="_blank" rel="noreferrer">{label}</a>)}</div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Apple International School. All rights reserved.</span><a href={contentHref("home.footer.admin","/admin")}>{copy("home.footer.admin","Admin access")}</a></div></footer>
   </main>;
 }

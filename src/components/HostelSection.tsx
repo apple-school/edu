@@ -9,11 +9,20 @@
  * only ever edits those two numbers. No facilities/prices invented.
  */
 import { BedDouble, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useSiteContent } from "@/lib/site-content";
+import { createClient } from "@/lib/supabase/client";
 import { brand } from "@/lib/branding";
 
 export default function HostelSection({ compact = false }: { compact?: boolean }) {
   const { text } = useSiteContent();
+  const [phone, setPhone] = useState<string>(brand.phones[1]);
+  useEffect(() => {
+    const sb = createClient();
+    if (!sb) return;
+    void sb.from("site_settings").select("phone_secondary").limit(1).maybeSingle()
+      .then(({ data }) => { if (data?.phone_secondary) setPhone(data.phone_secondary); });
+  }, []);
   const total = Math.max(0, parseInt(text("hostel.total", "40"), 10) || 40);
   const settled = Math.min(total, Math.max(0, parseInt(text("hostel.settled", "35"), 10) || 35));
   const remaining = total - settled;
@@ -63,8 +72,8 @@ export default function HostelSection({ compact = false }: { compact?: boolean }
             {settled} / {total}
           </b>
         </p>
-        <a className="primary-btn hostel-call" href={`tel:${brand.phones[1]}`}>
-          <Phone size={15} aria-hidden="true" /> {text("hostel.cta", "Call The Office To Reserve")}{" : "}{brand.phones[1]}
+        <a className="primary-btn hostel-call" href={`tel:${phone}`}>
+          <Phone size={15} aria-hidden="true" /> {text("hostel.cta", "Call The Office To Reserve")}{`: ${phone}`}
         </a>
       </div>
     </section>

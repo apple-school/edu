@@ -217,7 +217,7 @@ export default function PublicShell({
           <Image src={logo} alt="" width={512} height={512} loading="lazy" decoding="async" />
           <div>
             <span className="eyebrow">{copy("home.cta.eyebrow", "Admissions Open — Session 2084")}</span>
-            <h2 id="admissions-cta-heading">Ready To Join The Apple Family?</h2>
+            <h2 id="admissions-cta-heading">{copy("home.cta.title", "Ready To Join The Apple Family?")}</h2>
             <p>{copy("home.cta.description", "Session 2084 admissions are open — 36 seats per class, some classes already closed and only a few seats left in others. Visit us at Gairigaun, Tinkune, or start your admission inquiry online.")}</p>
           </div>
           <div className="admissions-cta-actions">
@@ -286,7 +286,7 @@ export default function PublicShell({
           </div>
         </div>
         <div className="footer-bottom">
-          <span>©{" "}{new Date().getFullYear()}{" "}Apple International School. All rights reserved.</span>
+          <span>{`© ${new Date().getFullYear()} Apple International School. All rights reserved.`}</span>
           <a href={contentHref("home.footer.admin", "/admin")}>{copy("home.footer.admin", "Admin Access")}</a>
         </div>
       </footer>

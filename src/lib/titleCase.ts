@@ -7,7 +7,7 @@
  * numbers pass through untouched. Known acronyms stay uppercase.
  */
 const ACRONYMS = new Set([
-  "ECA", "BS", "PG", "ICT", "GK", "AM", "PM", "NPR", "CV", "ID",
+  "ECA", "BS", "CSV", "CRM", "PG", "ICT", "GK", "AM", "PM", "NPR", "CV", "ID",
   "L.K.G", "U.K.G", "LKG", "UKG", "URL", "PDF", "SMS", "PTM",
 ]);
 

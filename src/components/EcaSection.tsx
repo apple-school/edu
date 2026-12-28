@@ -12,6 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { sitePath } from "@/lib/paths";
+import { useSiteContent } from "@/lib/site-content";
 
 type EcaCategory = {
   id: string;
@@ -156,10 +157,20 @@ export const ecaCategories: EcaCategory[] = [
 ];
 
 export default function EcaSection({ compact = false }: { compact?: boolean }) {
+  const { text } = useSiteContent();
   const [activeId, setActiveId] = useState(ecaCategories[0].id);
+  // Owner-editable via Website Editor (site_content eca.* keys);
+  // poster content above remains the fallback.
+  const categories = ecaCategories.map((category) => ({
+    ...category,
+    title: text(`eca.${category.id}.title`, category.title),
+    tagline: text(`eca.${category.id}.tagline`, category.tagline),
+    outcome: text(`eca.${category.id}.outcome`, category.outcome),
+    clubs: text(`eca.${category.id}.clubs`, category.clubs.join("\n"))
+      .split(/\n|,/).map((club) => club.trim()).filter(Boolean),
+  }));
   const active =
-    ecaCategories.find((category) => category.id === activeId) ??
-    ecaCategories[0];
+    categories.find((category) => category.id === activeId) ?? categories[0];
   const ActiveIcon = active.icon;
   const poster = sitePath("/images/eca-structures.webp");
 
@@ -167,17 +178,14 @@ export default function EcaSection({ compact = false }: { compact?: boolean }) {
     <section className="eca-section" id="eca" aria-labelledby="eca-heading">
       <div className="section-heading">
         <span className="eyebrow">
-          <Sparkles size={14} /> Extra-Curricular Activities
+          <Sparkles size={14} /> {text("eca.eyebrow", "Extra-Curricular Activities")}
         </span>
-        <h2 id="eca-heading">Discover Your Spark.</h2>
-        <p>
-          Seven ECA pathways, dozens of clubs — every Apple learner finds a
-          place to shine beyond the classroom.
-        </p>
+        <h2 id="eca-heading">{text("eca.title", "Discover Your Spark.")}</h2>
+        <p>{text("eca.intro", "Seven ECA pathways, dozens of clubs — every Apple learner finds a place to shine beyond the classroom.")}</p>
       </div>
 
       <div className="eca-tabs" role="tablist" aria-label="ECA categories">
-        {ecaCategories.map((category) => {
+        {categories.map((category) => {
           const Icon = category.icon;
           const selected = category.id === active.id;
           return (

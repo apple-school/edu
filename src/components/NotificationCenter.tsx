@@ -32,7 +32,8 @@ export default function NotificationCenter() {
     };
     void load();
     const announce=(title:string,body:string,url:string)=>{
-      setItems(current=>[{id:"live-"+Date.now(),title,detail:body,href:url,type:url==="/calendar"?"event":"notice",created:new Date().toISOString()},...current].slice(0,8));
+      const type:AlertItem["type"]=url==="/calendar"?"event":"notice";
+      setItems(current=>[{id:"live-"+Date.now(),title,detail:body,href:url,type,created:new Date().toISOString()},...current].slice(0,8));
       if("Notification" in window && Notification.permission==="granted") new Notification(title,{body});
     };
     const channel=sb.channel("apple-school-live-alerts")

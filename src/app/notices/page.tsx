@@ -1,0 +1,1 @@
+export default function NoticesPage() { return <main style={{maxWidth:900,margin:"4rem auto",padding:"1.5rem"}}><a href="/">← Home</a><h1>School Notices</h1><p>Published school announcements will be displayed here.</p></main>; }

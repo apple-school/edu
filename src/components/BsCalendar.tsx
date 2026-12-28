@@ -168,7 +168,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       <aside className="calendar-detail">
         <span className="eyebrow">SELECTED DATE</span><h3>{selectedBS}</h3><p className="ad-date">{selected}</p>
         {selectedEntries.length?selectedEntries.map(entry=><article className="calendar-entry" key={entry.source+entry.id}>
-          <span className="event-pill" style={{backgroundColor:entry.color,color:"#fff"}}>{entry.is_holiday?"Public holiday":entry.day_type.replaceAll("_"," ")}</span>
+          <span className="event-pill" style={{backgroundColor:entry.color,color:"#fff"}}>{entry.is_holiday?"Public holiday":entry.day_type.replace(/_/g," ")}</span>
           <h4>{entry.title}</h4>{entry.description&&<p>{entry.description}</p>}{entry.location&&<p>📍 {entry.location}</p>}
           {canManage&&<div className="entry-actions"><button onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit / colour</button><button onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
         </article>):<p className="muted">No school event or holiday has been scheduled for this day.</p>}

@@ -76,7 +76,7 @@ export default function Home() {
       </div>
       <div className={`wing-panel ${wing}`}>
         <div><span className="wing-kicker">{wing === "montessori" ? "A GENTLE START. A STRONG FOUNDATION." : "THINK BIG. LEARN DEEPLY. LEAD FORWARD."}</span><h3>{selected.name}</h3><p>{selected.description??(wing === "montessori" ? "A warm, playful and nurturing environment where young children build confidence through exploration, purposeful play and hands-on discovery." : "A structured, inspiring academic environment that develops knowledge, critical thinking, creativity, leadership and future-ready skills.")}</p><a href={sitePath(`/wings/${selected.slug??wing}`)} className="panel-link">Discover this wing <ArrowRight size={16}/></a></div>
-        <div className="grade-list"><span>OUR GRADES</span>{selected.grades.map((grade) => <b key={grade}>{grade}</b>)}</div>
+        <div className="grade-list"><span>OUR GRADES</span>{selected.grades.map((grade:string) => <b key={grade}>{grade}</b>)}</div>
       </div>
     </section>}
 

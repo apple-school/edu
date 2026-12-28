@@ -260,3 +260,47 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
   .public-calendar-page .calendar-detail{position:static;box-shadow:none}
   .public-calendar-page .calendar-day:hover{transform:none;box-shadow:none}
 }
+
+/* ============================================================
+   QA fix: calendar redesign — month panel LEFT, grid RIGHT
+   (modern calendar reference layout). Public scope only;
+   dashboard calendar markup/styles untouched (display:contents
+   reorders visually without changing component logic/DOM order
+   for the dashboard).
+   ============================================================ */
+.public-calendar-page .bs-calendar{
+  display:grid;align-items:start;column-gap:30px;row-gap:0;
+  grid-template-columns:minmax(300px,380px) minmax(0,1fr);
+  grid-template-areas:"head grid" "legend grid" "detail grid";
+}
+.public-calendar-page .calendar-layout{display:contents}
+.public-calendar-page .calendar-head{
+  grid-area:head;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:18px}
+.public-calendar-page .calendar-head>div:first-child{width:100%}
+.public-calendar-page .bs-controls{width:100%;margin-top:20px;justify-content:space-between}
+.public-calendar-page .bs-controls b{flex:1;min-width:0;font-size:19px;line-height:1.3}
+.public-calendar-page .calendar-legend{
+  grid-area:legend;justify-content:flex-start;margin:0 0 20px}
+.public-calendar-page .calendar-grid{grid-area:grid;align-self:start}
+.public-calendar-page .calendar-detail{grid-area:detail;position:sticky;top:104px}
+.public-calendar-page .calendar-error{grid-column:1/-1}
+.public-calendar-page .event-pill{text-transform:none}
+/* Today badge sits above the date number, never covering it */
+.public-calendar-page .calendar-day.today:before{
+  content:"Today · आज";position:static;align-self:flex-end;order:-1;margin-bottom:4px}
+@media(max-width:1020px){
+  .public-calendar-page .bs-calendar{
+    grid-template-columns:1fr;
+    grid-template-areas:"head" "legend" "grid" "detail"}
+  .public-calendar-page .calendar-detail{position:static;margin-top:24px}
+  .public-calendar-page .calendar-legend{justify-content:center}
+}
+@media(max-width:680px){
+  .public-calendar-page .bs-controls b{font-size:16px}
+  .public-calendar-page .calendar-day.today:before{content:"आज";margin-bottom:2px}
+}
+@media print{
+  .public-calendar-page .bs-calendar{display:block}
+  .public-calendar-page .calendar-detail{margin-top:18px}
+}
+.public-calendar-page .calendar-intro>span{text-transform:none}

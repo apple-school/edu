@@ -179,7 +179,7 @@ export default function PublicShell({
           </details>
           <details className="nav-group">
             <summary>{copy("home.nav.resources", "Resources")}</summary>
-            <div className="nav-dropdown" data-language-menu="more">
+            <div className="nav-dropdown">
               <a onClick={close} href={contentHref("home.nav.downloads", "/downloads")}>{copy("home.nav.downloads", "Downloads")}</a>
               <a onClick={close} href={contentHref("home.nav.fees", "/fees")}>{copy("home.nav.fees", "Fees")}</a>
               <a onClick={close} href={contentHref("home.nav.careers", "/careers")}>{copy("home.nav.careers", "Careers")}</a>

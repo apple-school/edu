@@ -64,7 +64,7 @@ export default function HostelSection({ compact = false }: { compact?: boolean }
           </b>
         </p>
         <a className="primary-btn hostel-call" href={`tel:${brand.phones[1]}`}>
-          <Phone size={15} aria-hidden="true" /> {text("hostel.cta", "Call The Office To Reserve")} · {brand.phones[1]}
+          <Phone size={15} aria-hidden="true" /> {text("hostel.cta", "Call The Office To Reserve")}{" : "}{brand.phones[1]}
         </a>
       </div>
     </section>

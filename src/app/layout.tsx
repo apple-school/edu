@@ -4,6 +4,7 @@ import "./workspace.css";
 import "./public.css";
 import { brand } from "@/lib/branding";
 import LanguageProvider from "@/components/LanguageProvider";
+import NavBehaviour from "@/components/NavBehaviour";
 import SiteTheme from "@/components/SiteTheme";
 
 const siteUrl = "https://apple-school.github.io/edu/";
@@ -60,8 +61,8 @@ const organization = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body>
-    <a className="skip-link" href="#main-content">Skip to main content</a>
+    <a className="skip-link" href="#main-content">Skip To Main Content</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-    <SiteTheme/><LanguageProvider>{children}</LanguageProvider>
+    <SiteTheme/><NavBehaviour/><LanguageProvider>{children}</LanguageProvider>
   </body></html>;
 }

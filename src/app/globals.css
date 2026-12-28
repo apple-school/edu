@@ -166,3 +166,9 @@ a,button{-webkit-tap-highlight-color:rgba(192,0,0,.15)}
 .bs-controls button,.color-presets button,.modal-close,.notification-panel-head>button,.vb-block-actions button{min-width:40px;min-height:40px}
 .record-fields input[type=checkbox]{width:22px;height:22px;accent-color:var(--apple-red,#c00000)}
 input[type=checkbox],input[type=radio]{accent-color:var(--apple-red,#c00000)}
+
+/* QA fix: skip link hidden until keyboard focus, top-left above header */
+.skip-link{position:fixed;left:12px;top:0;transform:translateY(-110%);z-index:10000;
+  background:var(--apple-burgundy,#600000);color:#fff;padding:12px 18px;
+  border-radius:0 0 12px 12px;font-weight:750;transition:transform .15s ease}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);top:0;color:#fff;text-decoration:none;outline:3px solid #e69a00;outline-offset:2px}

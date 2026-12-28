@@ -482,3 +482,36 @@ html[data-theme="dark"] .mobile-menu{background:#20262d;border-color:#343c45;col
 .hostel-chip:focus-visible{outline:3px solid #e69a00;outline-offset:2px}
 .grade-pill,.footer-main>div>b,.footer-hours span{text-transform:none}
 @media(prefers-reduced-motion:reduce){.hostel-chip{transition:none}.hostel-chip:hover{transform:none}}
+
+/* ============================================================
+   QA fix pass: no forced uppercase (Title Case renders as-is),
+   balanced notices/events, distinct campus visual.
+   ============================================================ */
+.eyebrow,.wing-kicker,.grade-pill,.footer-main>div>b,.footer-hours span,
+.notice-tag,.hero-proof small,.grade-list>span{text-transform:none!important}
+.notices{align-items:center}
+.notice-list{background:#fff;border:2px solid #f6e7cf;border-radius:24px;
+  padding:10px 26px 22px;box-shadow:0 18px 42px rgba(96,0,0,.07)}
+.notice-list .notice:last-of-type{border-bottom:0}
+.notice-list .all-link{align-self:center;text-align:center}
+.empty-notice{text-align:center}
+.home-event-list{align-items:stretch}
+.home-event-list .empty-events{max-width:640px;width:100%;margin:0 auto;text-align:center;
+  background:#fff;border:2px dashed #ecdcc0;border-radius:24px;padding:34px 30px;
+  color:#7a6f61;font-size:15px;line-height:1.75}
+.home-event-list .empty-events:before{content:"🍎";display:block;font-size:34px;margin-bottom:10px}
+.home-event-list>a{align-self:center;text-align:center}
+.campus-visual{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;
+  padding:44px clamp(24px,4vw,48px);border-radius:var(--radius-lg,24px);
+  background:radial-gradient(420px 220px at 100% -60px,rgba(230,154,0,.28),transparent 65%),
+  radial-gradient(360px 200px at 0 110%,rgba(48,112,48,.20),transparent 65%),
+  linear-gradient(150deg,#fff7e8,#ffe9e4)}
+.campus-visual img{width:96px;height:96px;object-fit:contain}
+.campus-visual h3{font:normal clamp(24px,3vw,32px) Georgia,serif;color:var(--apple-burgundy,#600000);margin:0}
+.campus-visual p{margin:0;max-width:520px;color:#5b4a3a;line-height:1.75;font-size:15px}
+.campus-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:4px 0;padding:0}
+.campus-chips a{display:inline-flex;background:#fff;border:2px solid #f0dfc4;border-radius:999px;
+  padding:9px 16px;font-size:13px;font-weight:800;color:#8a1c1c;transition:transform .18s ease,box-shadow .18s ease}
+.campus-chips a:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 10px 22px rgba(96,0,0,.12)}
+.site-dark .notice-list,.site-dark .home-event-list .empty-events{background:#20262d;border-color:#343c45;color:#c3c9d1}
+@media(prefers-reduced-motion:reduce){.campus-chips a{transition:none}.campus-chips a:hover{transform:none}}

@@ -753,3 +753,25 @@ html[data-theme="dark"] .hostel-stats .hostel-remaining b{color:#fff}
 .hostel-feature .hostel-call{background:#fff;color:#8f0000}
 .public-content>.eyebrow,.hostel-stats small,.school-hours-card h3{text-transform:none}
 html[data-theme="dark"] .hostel-feature .hostel-card{background:linear-gradient(135deg,#3d0000,#5c0000 48%,#143314 130%)}
+
+/* ============================================================
+   QA fix pass: Title Case renders as-is (no forced uppercase),
+   centred flexible card grids (last row centred, no dead space),
+   balanced empty states on every public page.
+   ============================================================ */
+.public-content>.eyebrow,.public-content .notice-tag,.hostel-stats small,
+.school-hours-card h3,.builder-eyebrow,.fee-grade-top small,.event-pill,
+.session-chips li,.calendar-legend span{text-transform:none!important}
+.public-content .public-cards,.public-content .staff-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.public-content .public-cards>*{flex:1 1 320px;max-width:400px}
+.public-content .staff-grid>*{flex:1 1 270px;max-width:340px}
+.public-content .gallery-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.public-content .gallery-grid>*{flex:1 1 300px;max-width:400px}
+.public-content .fee-grade-grid{justify-content:center}
+.public-content .leadership-grid{justify-content:center}
+.public-content .public-cards:empty+p,.public-content .staff-grid:empty+p,
+.public-content .gallery-grid:empty+p{margin-left:auto;margin-right:auto}
+.public-content .filter-row{justify-content:center;flex-wrap:wrap}
+.public-content .album-card{text-align:left}
+.public-content .success-card{margin-left:auto;margin-right:auto;text-align:center}

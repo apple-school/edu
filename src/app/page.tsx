@@ -22,7 +22,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     const closePopups = (event: PointerEvent) => {
-      if ((event.target as HTMLElement | null)?.closest(".nav-group")) return;
+      if ((event.target as HTMLElement | null)?.closest(".nav-group, .mobile-menu")) return;
       document.querySelectorAll("details.nav-group[open]").forEach((node) => node.removeAttribute("open"));
       setMenuOpen(false);
     };

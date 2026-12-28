@@ -15,7 +15,7 @@ Deno.serve(async (req: Request) => {
   const url = Deno.env.get("SUPABASE_URL")!;
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SECRET_KEY");
   if (!url || !key) return reply({ error: "Server credentials are not configured." }, 500);
-  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\\s+/i, "");
+  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
   if (!token) return reply({ error: "Sign in is required." }, 401);
   const admin = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
   const { data: authData, error: authError } = await admin.auth.getUser(token);

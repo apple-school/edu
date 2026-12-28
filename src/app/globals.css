@@ -15,3 +15,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
 a { color: inherit; text-decoration: none; }
 ::selection { background: #f5d6d6; color: var(--apple-burgundy); }
+
+.language-switch{position:fixed;right:18px;bottom:18px;z-index:9999;border:0;border-radius:999px;background:#c00000;color:#fff;padding:12px 18px;font-weight:800;font-size:13px;box-shadow:0 8px 28px #0003;cursor:pointer}
+.language-switch:hover{background:#800000;transform:translateY(-2px)}
+a{cursor:pointer}a:hover{text-decoration:underline}button:not(:disabled){cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d99b32;outline-offset:3px}

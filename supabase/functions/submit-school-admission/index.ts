@@ -16,7 +16,7 @@ Deno.serve(async(req:Request)=>{
  const student=String(body.student_name??"").trim(),parent=String(body.parent_name??"").trim(),phone=String(body.parent_phone??"").trim();
  const email=String(body.parent_email??"").trim(),grade=body.grade_id?String(body.grade_id):null;
  if(student.length<2||student.length>120||parent.length<2||parent.length>120||phone.length<7||phone.length>24)return reply({error:"Please provide valid student, parent and phone details."},400);
- if(email&&(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||email.length>200))return reply({error:"Please enter a valid email address."},400);
+ if(email&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>200))return reply({error:"Please enter a valid email address."},400);
  if(!Array.isArray(body.document_paths)||body.document_paths.length>10||body.document_paths.some((p:string)=>typeof p!=="string"||!p.startsWith("public-applications/")||p.includes("..")))return reply({error:"Invalid document upload paths."},400);
  const admin=createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false}});
  if(grade){const {data}=await admin.from("grades").select("id").eq("id",grade).maybeSingle();if(!data)return reply({error:"Please choose a valid grade."},400);}

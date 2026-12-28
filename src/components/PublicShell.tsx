@@ -14,6 +14,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, ChevronRight, Facebook, Home, Menu, Phone } from "lucide-react";
 import Image from "next/image";
 import NotificationCenter from "@/components/NotificationCenter";
+import { useAutoHideHeader } from "@/components/useAutoHideHeader";
 import { brand } from "@/lib/branding";
 import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
@@ -43,6 +44,7 @@ export default function PublicShell({
   children: ReactNode;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { hidden: headerHidden, headerProps } = useAutoHideHeader(menuOpen);
   const [settings, setSettings] = useState<SiteSettings | null>(null);
   const [siteContent, setSiteContent] = useState<Record<string, string>>({});
   const [siteLinks, setSiteLinks] = useState<Record<string, string>>({});
@@ -133,7 +135,7 @@ export default function PublicShell({
         </a>
         <a href={`mailto:${settings?.email ?? brand.email}`}>{settings?.email ?? brand.email}</a>
       </div>
-      <header className="header">
+      <header className={headerHidden ? "header header--hidden" : "header"} {...headerProps}>
         <a className="brand" href={sitePath("/")} aria-label="Apple International School — home">
           <Image className="brand-logo" src={logo} alt="Apple International School logo" width={512} height={512} />
           <span>

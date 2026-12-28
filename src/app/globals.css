@@ -216,3 +216,12 @@ input[type=checkbox],input[type=radio]{accent-color:var(--apple-red,#c00000)}
   clip-path:none;z-index:1002;border-radius:0 0 12px 12px;
   color:#fff;text-decoration:none;outline:3px solid #e69a00;outline-offset:2px;
 }
+
+/* ===== Auto-hiding header (public header + dashboard topbar) =====
+   Scroll down / 3s idle slides it away; scroll up, mouse move, touch
+   or key press pops it back. Transform only — no layout shift. */
+.header,.workspace-top{transition:transform .38s cubic-bezier(.22,.61,.36,1),visibility 0s linear 0s;will-change:transform}
+.header--hidden{transform:translateY(-110%);visibility:hidden;transition:transform .38s cubic-bezier(.22,.61,.36,1),visibility 0s linear .38s;pointer-events:none}
+.workspace-top.header--hidden{transform:translateY(calc(-100% - 24px))}
+.header:focus-within,.workspace-top:focus-within{transform:none;visibility:visible;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.header,.workspace-top,.header--hidden{transition:none}}

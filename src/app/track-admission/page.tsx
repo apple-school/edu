@@ -146,7 +146,7 @@ export default function TrackAdmissionPage() {
 
   return (
     <PublicShell crumb="Track Your Admission">
-      <main id="main-content" tabIndex={-1} className="public-content">
+      <main id="main-content" tabIndex={-1} className="public-content feat-page">
         <section className="feat-hero">
           <span className="feat-eyebrow">
             <Search size={14} aria-hidden="true" /> {text("track.eyebrow", "Admissions · Application Status")}

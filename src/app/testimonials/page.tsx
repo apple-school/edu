@@ -30,7 +30,7 @@ export default function Testimonials() {
   const distribution = [5, 4, 3, 2, 1].map((star) => ({ star, count: rated.filter((r) => Math.round(r.rating ?? 0) === star).length }));
   return (
     <PublicShell crumb="Stories">
-      <main id="main-content" tabIndex={-1} className="public-content">
+      <main id="main-content" tabIndex={-1} className="public-content feat-page">
         <span className="eyebrow">{txt("testimonials.eyebrow", "Voices Of Our Community")}</span>
         <h1>{txt("testimonials.title", "Parent Reviews And Stories")}</h1>
         {rated.length > 0 && (

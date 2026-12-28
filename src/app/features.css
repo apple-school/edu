@@ -7,6 +7,15 @@
    ============================================================ */
 
 /* ---------- Layout helpers ---------- */
+/* Feature pages (Hostel, Track Admission, Parent Corner,
+   Testimonials) always keep the standard page gutter — the
+   outer card must never bleed to the screen edges. */
+.public-content.feat-page {
+  width: min(1180px, calc(100% - 2 * var(--gutter, 24px)));
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
 .feat-section { margin-top: clamp(28px, 4vw, 44px); }
 .feat-section-head { max-width: 760px; margin-bottom: 20px; }
 .feat-section-head h2 {
@@ -51,6 +60,10 @@
     linear-gradient(140deg, #8e0000, var(--apple-burgundy, #600000) 60%, #3d0000);
 }
 .feat-hero-dark h1, .feat-hero-dark > p { color: #fff; }
+/* Outrank the global burgundy heading rules inside .public-content */
+.public-content .feat-hero-dark h1,
+.public-content .feat-hero-dark h2,
+.public-content .feat-hero-dark h3 { color: #fff; }
 .feat-hero-dark > p { opacity: .92; }
 
 /* ---------- Buttons ---------- */
@@ -238,6 +251,15 @@ button.feat-chip.active {
 }
 .feat-empty p { margin: 0 auto; max-width: 520px; font-size: 14px; line-height: 1.75; }
 .feat-empty .feat-actions { justify-content: center; }
+/* Compact placeholder (hostel / parent-corner detail cards):
+   elegant and short, with a topic checklist instead of a tall
+   empty dashed box. */
+.feat-empty-compact { padding: 18px 20px; text-align: left; border-radius: 16px; }
+.feat-empty-compact svg { margin-bottom: 6px; }
+.feat-empty-compact b { font-size: 17px; margin-bottom: 5px; }
+.feat-empty-compact p { margin: 0; max-width: none; font-size: 13.5px; line-height: 1.65; }
+.feat-empty-topics { margin: 12px 0 0; gap: 7px; }
+.feat-empty-topics li { font-size: 13.5px; line-height: 1.55; }
 
 /* ---------- Status steps (admission tracking) ---------- */
 .feat-steps {
@@ -338,8 +360,14 @@ button.feat-chip.active {
 .feat-cta-band h2 {
   font-family: Georgia, "Times New Roman", serif; font-weight: normal;
   font-size: clamp(25px, 3.6vw, 36px); margin: 0 0 10px; line-height: 1.15;
+  color: #fff;
 }
-.feat-cta-band p { margin: 0 auto; max-width: 640px; line-height: 1.75; opacity: .94; font-size: 15px; }
+/* The global ".public-content section>h2" burgundy rule has higher
+   specificity than ".feat-cta-band h2" and made the heading
+   invisible on the burgundy band — outrank it explicitly. */
+.public-content .feat-cta-band h2,
+.public-content .feat-cta-band h3 { color: #fff; }
+.feat-cta-band p { margin: 0 auto; max-width: 640px; line-height: 1.75; opacity: .94; font-size: 15px; color: #fff; }
 .feat-cta-band .feat-actions { justify-content: center; }
 
 /* Toolbar / pagination (searchable lists) */
@@ -376,8 +404,8 @@ button.feat-chip.active {
 
 /* ---------- WhatsApp float ---------- */
 .feat-whatsapp {
-  position: fixed; right: max(18px, env(safe-area-inset-right));
-  bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60;
+  position: fixed; right: max(28px, env(safe-area-inset-right));
+  bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 60;
   display: inline-flex; align-items: center; gap: 9px;
   background: #25d366; color: #fff; text-decoration: none;
   font-size: 14px; font-weight: 800; padding: 14px 20px 14px 16px; border-radius: 999px;
@@ -390,6 +418,12 @@ button.feat-chip.active {
 .feat-whatsapp-label { white-space: nowrap; }
 
 /* ---------- Responsive ---------- */
+/* Icon-only WhatsApp button on narrower screens so it never
+   covers hero/CTA content at the right edge. */
+@media (max-width: 1100px) {
+  .feat-whatsapp-label { display: none; }
+  .feat-whatsapp { padding: 15px; }
+}
 @media (max-width: 980px) {
   .feat-grid, .feat-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feat-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -421,4 +455,159 @@ button.feat-chip.active {
 @media print {
   .feat-whatsapp { display: none; }
   .feat-card, .feat-form, .feat-hero, .feat-cta-band { box-shadow: none; }
+}
+
+/* ---------- Interactive star rating input ---------- */
+.star-rating-input {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.star-rating-input legend {
+  padding: 0;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #5c5348;
+}
+.star-rating-input-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.star-rating-input-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.star-rating-input-star {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+}
+.star-rating-input-half {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 48px;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.star-rating-input-half input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.star-rating-input-glyph {
+  display: block;
+  width: 48px;
+  height: 48px;
+  font-size: 42px;
+  line-height: 48px;
+  text-align: center;
+  color: #d9d0bf;
+  text-shadow: 0 1px 0 rgba(96, 0, 0, .08);
+  transform-origin: center;
+  transition: color .15s ease, transform .15s ease, text-shadow .15s ease;
+  pointer-events: none;
+}
+.star-rating-input-half.is-right .star-rating-input-glyph {
+  transform: translateX(-24px);
+}
+.star-rating-input-half.is-filled .star-rating-input-glyph {
+  color: #e69a00;
+  text-shadow: 0 2px 8px rgba(230, 154, 0, .35);
+}
+.star-rating-input-half:hover .star-rating-input-glyph {
+  transform: scale(1.08);
+}
+.star-rating-input-half.is-right:hover .star-rating-input-glyph {
+  transform: translateX(-24px) scale(1.08);
+}
+.star-rating-input-half:focus-within {
+  outline: 3px solid rgba(230, 154, 0, .55);
+  outline-offset: 1px;
+  border-radius: 8px;
+}
+.star-rating-input-value {
+  min-width: 168px;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--apple-burgundy, #600000);
+}
+.star-rating-input-hint {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #8a7a63;
+  line-height: 1.55;
+}
+.star-rating-input-clear {
+  border: 2px solid #ecdcc0;
+  background: #fff;
+  color: #5c5348;
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 8px 15px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.star-rating-input-clear:hover { border-color: var(--gold, #e69a00); }
+.star-rating-input-clear:focus-visible {
+  outline: 3px solid rgba(230, 154, 0, .55);
+  outline-offset: 2px;
+}
+@media (max-width: 420px) {
+  .star-rating-input-star { width: 44px; height: 48px; flex-basis: 44px; }
+  .star-rating-input-half { width: 22px; }
+  .star-rating-input-glyph { width: 44px; font-size: 39px; }
+  .star-rating-input-half.is-right .star-rating-input-glyph { transform: translateX(-22px); }
+  .star-rating-input-half.is-right:hover .star-rating-input-glyph { transform: translateX(-22px) scale(1.08); }
+  .star-rating-input-value { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star-rating-input-glyph { transition: none; }
+  .star-rating-input-half:hover .star-rating-input-glyph { transform: none; }
+  .star-rating-input-half.is-right:hover .star-rating-input-glyph { transform: translateX(-24px); }
+}
+@media (max-width: 420px) and (prefers-reduced-motion: reduce) {
+  .star-rating-input-half.is-right:hover .star-rating-input-glyph { transform: translateX(-22px); }
+}
+/* Keep generic form label/input rules from distorting the star halves. */
+.public-form label.star-rating-input-half,
+.record-fields label.star-rating-input-half,
+.modal-backdrop .record-fields label.star-rating-input-half {
+  display: block;
+  flex-direction: initial;
+  gap: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+.public-form .star-rating-input-half input,
+.record-fields .star-rating-input-half input,
+.modal-backdrop .record-fields .star-rating-input-half input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
 }

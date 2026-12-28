@@ -20,14 +20,25 @@ import { sitePath } from "@/lib/paths";
 import { brand } from "@/lib/branding";
 import "../features.css";
 
-function TextBlock({ value, emptyTitle, emptyText }: { value: string; emptyTitle: string; emptyText: string }) {
+function TextBlock({ value, emptyTitle, emptyText, topics }: { value: string; emptyTitle: string; emptyText: string; topics: string[] }) {
   const lines = value.split(/\r?\n/).map((line) => line.replace(/^[-•*]\s*/, "").trim()).filter(Boolean);
   if (!lines.length) {
+    // Compact placeholder: shows the structure of what will be
+    // listed here (topics only — no invented specifics) until the
+    // office fills the editable block in the dashboard.
     return (
-      <div className="feat-empty">
-        <Sparkles size={30} aria-hidden="true" />
+      <div className="feat-empty feat-empty-compact">
+        <Sparkles size={22} aria-hidden="true" />
         <b>{emptyTitle}</b>
         <p>{emptyText}</p>
+        <ul className="feat-list feat-empty-topics">
+          {topics.map((topic) => (
+            <li key={topic}>
+              <Check size={15} aria-hidden="true" />
+              <span>{topic}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     );
   }
@@ -57,6 +68,7 @@ export default function HostelPage() {
   const blocks = [
     {
       key: "hostel.facilities_text",
+      topics: ["Sleeping And Study Spaces", "Shared Common Areas", "Ask The Office For A Tour"],
       icon: BedDouble,
       iconClass: "",
       tint: "feat-card-tint-red",
@@ -69,6 +81,7 @@ export default function HostelPage() {
     },
     {
       key: "hostel.routine",
+      topics: ["Wake-Up And Breakfast", "Study Time And Play", "Rest And Lights-Out"],
       icon: CalendarClock,
       iconClass: "feat-card-icon-gold",
       tint: "feat-card-tint-gold",
@@ -81,6 +94,7 @@ export default function HostelPage() {
     },
     {
       key: "hostel.food",
+      topics: ["Breakfast, Lunch And Dinner", "Tell Us About Dietary Needs"],
       icon: UtensilsCrossed,
       iconClass: "feat-card-icon-green",
       tint: "feat-card-tint-green",
@@ -93,6 +107,7 @@ export default function HostelPage() {
     },
     {
       key: "hostel.warden",
+      topics: ["Hostel Warden And Care Team", "Study Supervision", "Updates For Parents"],
       icon: ShieldCheck,
       iconClass: "",
       tint: "",
@@ -107,7 +122,7 @@ export default function HostelPage() {
 
   return (
     <PublicShell crumb="Apple Hostel">
-      <main id="main-content" tabIndex={-1} className="public-content">
+      <main id="main-content" tabIndex={-1} className="public-content feat-page">
         <section className="feat-hero">
           <span className="feat-eyebrow">
             <BedDouble size={14} aria-hidden="true" /> {text("hostel.eyebrow", "A Main Part Of Our School")}
@@ -197,6 +212,7 @@ export default function HostelPage() {
                     value={text(block.key, "")}
                     emptyTitle={block.emptyTitle}
                     emptyText={block.emptyText}
+                    topics={block.topics}
                   />
                 </article>
               );

@@ -1,6 +1,7 @@
 "use client";
 import {useState} from "react";
 import {createClient} from "@/lib/supabase/client";
+import StarRatingInput from "@/components/StarRatingInput";
 export default function ReviewForm(){
  const [f,setF]=useState({name:"",relationship:"Parent",className:"",rating:5,review:"",contact:"",website:""});
  const [msg,setMsg]=useState("");const [busy,setBusy]=useState(false);const [done,setDone]=useState(false);
@@ -23,7 +24,7 @@ export default function ReviewForm(){
    <label>Your Name<input required maxLength={80} autoComplete="name" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/></label>
    <label>Relationship<select value={f.relationship} onChange={e=>setF({...f,relationship:e.target.value})}><option>Parent</option><option>Guardian</option><option>Visitor</option><option>Student</option></select></label>
    <label>Class (Optional)<input maxLength={40} placeholder="e.g. Class Five" value={f.className} onChange={e=>setF({...f,className:e.target.value})}/></label>
-   <label>Your Rating<select value={f.rating} onChange={e=>setF({...f,rating:Number(e.target.value)})}>{[5,4.5,4,3.5,3,2,1].map(r=><option key={r} value={r}>{r} Stars</option>)}</select></label>
+   <StarRatingInput label="Your Rating" name="review-rating" value={f.rating} required onChange={rating=>setF(current=>({...current,rating}))}/>
    <label>Your Review<textarea required minLength={20} maxLength={800} rows={5} value={f.review} onChange={e=>setF({...f,review:e.target.value})}/><small>{`${f.review.length} / 800 Characters`}</small></label>
    <label>Phone Or Email (Optional, Private)<input maxLength={80} autoComplete="email" value={f.contact} onChange={e=>setF({...f,contact:e.target.value})}/><small>Only For The School Office. Never Shown Publicly.</small></label>
    <label aria-hidden="true" style={{position:"absolute",left:-9999}}>Website<input tabIndex={-1} autoComplete="off" value={f.website} onChange={e=>setF({...f,website:e.target.value})}/></label>

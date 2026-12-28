@@ -60,7 +60,7 @@ export default function WhatsAppButton() {
     <>
       <style>{`
         @media print { .feat-whatsapp { display: none !important; } }
-        @media (max-width: 560px) { .feat-whatsapp-label { display: none !important; } }
+        @media (max-width: 1100px) { .feat-whatsapp-label { display: none !important; } .feat-whatsapp { padding: 15px !important; } }
         @media (prefers-reduced-motion: reduce) { .feat-whatsapp { transition: none !important; } }
       `}</style>
       <a
@@ -72,8 +72,8 @@ export default function WhatsAppButton() {
         title="Chat With Us On WhatsApp"
         style={{
           position: "fixed",
-          right: "max(24px, env(safe-area-inset-right))",
-          bottom: "calc(24px + env(safe-area-inset-bottom))",
+          right: "max(28px, env(safe-area-inset-right))",
+          bottom: "calc(28px + env(safe-area-inset-bottom))",
           zIndex: 60,
           display: "inline-flex",
           alignItems: "center",

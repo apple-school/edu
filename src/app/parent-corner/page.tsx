@@ -22,8 +22,8 @@ function TextBlock({ value, emptyTitle, emptyText }: { value: string; emptyTitle
   const lines = value.split(/\r?\n/).map((line) => line.replace(/^[-•*]\s*/, "").trim()).filter(Boolean);
   if (!lines.length) {
     return (
-      <div className="feat-empty">
-        <Sparkles size={30} aria-hidden="true" />
+      <div className="feat-empty feat-empty-compact">
+        <Sparkles size={22} aria-hidden="true" />
         <b>{emptyTitle}</b>
         <p>{emptyText}</p>
       </div>
@@ -134,7 +134,7 @@ export default function ParentCornerPage() {
 
   return (
     <PublicShell crumb="Parent Corner">
-      <main id="main-content" tabIndex={-1} className="public-content">
+      <main id="main-content" tabIndex={-1} className="public-content feat-page">
         <section className="feat-hero">
           <span className="feat-eyebrow">
             <BookOpenCheck size={14} aria-hidden="true" /> {text("parent.eyebrow", "For Our Apple Families")}

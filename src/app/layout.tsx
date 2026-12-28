@@ -6,6 +6,7 @@ import { brand } from "@/lib/branding";
 import LanguageProvider from "@/components/LanguageProvider";
 import NavBehaviour from "@/components/NavBehaviour";
 import SiteTheme from "@/components/SiteTheme";
+import ScrollManager from "@/components/ScrollManager";
 
 const siteUrl = "https://apple-school.github.io/edu/";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -63,6 +64,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return <html lang="en"><body>
     <a className="skip-link" href="#main-content">Skip To Main Content</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-    <SiteTheme/><NavBehaviour/><LanguageProvider>{children}</LanguageProvider>
+    <SiteTheme/><ScrollManager/><NavBehaviour/><LanguageProvider>{children}</LanguageProvider>
   </body></html>;
 }

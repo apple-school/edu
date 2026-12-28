@@ -313,3 +313,100 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
 .public-calendar-page .calendar-legend{margin:0;justify-content:flex-start}
 .public-calendar-page .calendar-detail{position:static}
 @media(max-width:1020px){.public-calendar-page .calendar-layout{grid-template-columns:1fr}}
+
+/* ===== Calendar remake: systematic header, toolbar, legend, panel + grid ===== */
+.public-calendar-page .bs-calendar{display:block;background:linear-gradient(180deg,#fff,#fffdf8);border:1.5px solid #f0dfc2;border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:0 16px 40px rgba(96,0,0,.08)}
+.public-calendar-page .bs-calendar .calendar-head{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 16px}
+.public-calendar-page .bs-calendar .calendar-title{min-width:0}
+.public-calendar-page .bs-calendar .calendar-head .eyebrow{display:inline-flex;background:#fff3d6;color:#8a5a00;border-radius:999px;padding:6px 12px;font-size:10.5px;font-weight:850;letter-spacing:.1em}
+.public-calendar-page .bs-calendar .calendar-head h2{font-size:clamp(26px,3.2vw,36px);color:#600000;margin:10px 0 5px;line-height:1.15}
+.public-calendar-page .bs-calendar .calendar-head p{font-size:13.5px;color:#6b5d4f;line-height:1.6;margin:0;max-width:560px}
+.public-calendar-page .bs-calendar .bs-controls{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #f0dfc4;border-radius:999px;padding:6px;box-shadow:0 8px 20px rgba(96,0,0,.07);flex:0 0 auto}
+.public-calendar-page .bs-calendar .bs-controls button{width:42px;height:42px;border:0;border-radius:50%;background:#fff3d6;color:#9f0000;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.public-calendar-page .bs-calendar .bs-controls button:hover{background:#ffe4ae}
+.public-calendar-page .bs-calendar .bs-controls b{min-width:170px;text-align:center;font-size:16px;color:#600000;line-height:1.3}
+.public-calendar-page .bs-calendar .bs-controls .today-btn{width:auto;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,#d90404,#600000);color:#fff;font-weight:850;font-size:13px;box-shadow:0 8px 18px rgba(192,0,0,.25)}
+.public-calendar-page .bs-calendar .calendar-legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:12px;background:#fffaf1;border:1.5px dashed #ecdcc0;border-radius:18px}
+.public-calendar-page .bs-calendar .calendar-legend span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #f6e7cf;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:750;color:#5c5348;white-space:nowrap}
+.public-calendar-page .bs-calendar .calendar-legend .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.public-calendar-page .bs-calendar .calendar-legend .dot.holiday{background:#dc2626}.public-calendar-page .bs-calendar .calendar-legend .dot.event{background:#16a34a}.public-calendar-page .bs-calendar .calendar-legend .dot.exam{background:#d97706}.public-calendar-page .bs-calendar .calendar-legend .dot.ptm{background:#2563eb}.public-calendar-page .bs-calendar .calendar-legend .dot.cultural{background:#9333ea}.public-calendar-page .bs-calendar .calendar-legend .dot.weekend{background:#f87171}
+.public-calendar-page .bs-calendar .calendar-error{font-size:13px;color:#a00000;background:#fff1f1;border-radius:14px;padding:12px 15px;margin:0 0 16px}
+.public-calendar-page .bs-calendar .calendar-layout{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:22px;align-items:start}
+.public-calendar-page .bs-calendar .calendar-detail{position:sticky;top:24px;background:linear-gradient(180deg,#f7fbf0,#fffaf1);border:1.5px solid #dfe8cf;border-radius:22px;padding:22px;min-height:0;text-align:left}
+.public-calendar-page .bs-calendar .calendar-detail .eyebrow{display:inline-flex;background:#fff3d6;color:#8a5a00;border-radius:999px;padding:5px 11px;font-size:10px;font-weight:850;letter-spacing:.1em}
+.public-calendar-page .bs-calendar .calendar-detail h3{font-size:25px;color:#600000;margin:11px 0 3px;line-height:1.25}
+.public-calendar-page .bs-calendar .calendar-detail .ad-date{font-size:12px;color:#9a8d7c;margin:0 0 6px}
+.public-calendar-page .bs-calendar .calendar-detail .muted{background:#fff;border:1.5px dashed #e3d9c2;border-radius:15px;padding:15px;margin:12px 0 0;font-size:13px;line-height:1.65;color:#7a6f61;text-align:left}
+.public-calendar-page .bs-calendar .calendar-entry{background:#fff;border:1.5px solid #f0e4cb;border-radius:15px;padding:14px;margin-top:12px}
+.public-calendar-page .bs-calendar .calendar-entry h4{font-size:15.5px;color:#3d3833;margin:9px 0 4px;line-height:1.45}
+.public-calendar-page .bs-calendar .calendar-entry p{font-size:13px;line-height:1.65;color:#6b6156;margin:4px 0}
+.public-calendar-page .bs-calendar .event-pill{display:inline-block;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:800;text-transform:none}
+.public-calendar-page .bs-calendar .entry-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.public-calendar-page .bs-calendar .entry-actions button{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #e8dcc2;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:11.5px;font-weight:750;color:#57493a;cursor:pointer}
+.public-calendar-page .bs-calendar .saturday-note{background:#fff1ef;border-radius:13px;padding:11px 13px;color:#a32720;font-size:12.5px;margin:14px 0 0;line-height:1.6}
+.public-calendar-page .bs-calendar .calendar-add{margin-top:16px;width:100%;justify-content:center;min-height:46px}
+.public-calendar-page .bs-calendar .calendar-month-summary{margin-top:22px;border-top:2px dashed #e8dcc2;padding-top:18px}
+.public-calendar-page .bs-calendar .calendar-month-summary h4{margin:0 0 12px;font-size:14.5px;color:#600000;line-height:1.4}
+.public-calendar-page .bs-calendar .calendar-month-summary ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-height:330px;overflow-y:auto;scrollbar-width:thin}
+.public-calendar-page .bs-calendar .calendar-month-summary li{margin:0}
+.public-calendar-page .bs-calendar .calendar-month-summary button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1.5px solid #f0e4cb;border-radius:13px;padding:9px 12px;font:inherit;font-size:13px;line-height:1.45;color:#3d3833;cursor:pointer}
+.public-calendar-page .bs-calendar .calendar-month-summary button:hover{border-color:#e8cf9f;background:#fffdf6}
+.public-calendar-page .bs-calendar .calendar-month-summary button.active{background:#fff3d6;border-color:#e69a00;font-weight:800}
+.public-calendar-page .bs-calendar .summary-day{flex:0 0 auto;min-width:32px;text-align:center;background:#600000;color:#ffe9b8;font-weight:850;border-radius:9px;padding:5px 6px;font-size:13px;line-height:1.2}
+.public-calendar-page .bs-calendar .summary-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.public-calendar-page .bs-calendar .summary-title{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.public-calendar-page .bs-calendar .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;border:0;min-width:0}
+.public-calendar-page .bs-calendar .weekday{padding:11px 2px;text-align:center;font-size:12.5px;font-weight:850;color:#7a6f61;background:#fff3d6;border:0;border-radius:12px}
+.public-calendar-page .bs-calendar .weekday.saturday{color:#b91c1c;background:#ffe9e4}
+.public-calendar-page .bs-calendar .calendar-day,.public-calendar-page .bs-calendar .calendar-empty{min-height:98px;border:1.5px solid #f3e7cf;border-radius:15px;background:#fff;padding:9px;text-align:left}
+.public-calendar-page .bs-calendar .calendar-empty{background:repeating-linear-gradient(45deg,#fffdf8,#fffdf8 8px,#fdf6ea 8px,#fdf6ea 16px);border-style:dashed}
+.public-calendar-page .bs-calendar .calendar-day{display:flex;flex-direction:column;align-items:stretch;gap:2px;cursor:pointer;font:inherit;color:#3d3833;overflow:hidden;outline:none}
+.public-calendar-page .bs-calendar .calendar-day:hover{border-color:#e8cf9f;background:#fffdf8}
+.public-calendar-page .bs-calendar .calendar-day:focus-visible{outline:3px solid #e69a00;outline-offset:2px}
+.public-calendar-page .bs-calendar .day-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.public-calendar-page .bs-calendar .calendar-day strong{font-size:19px;line-height:1.15}
+.public-calendar-page .bs-calendar .calendar-day small{font-size:10.5px;color:#9a8d7c;margin:0}
+.public-calendar-page .bs-calendar .today-tag{background:#c00000;color:#fff;border-radius:999px;padding:3px 8px;font-size:8.5px;font-weight:850;letter-spacing:.04em;white-space:nowrap}
+.public-calendar-page .bs-calendar .calendar-day.weekend{background:linear-gradient(160deg,#fff7f4,#ffece6)}.public-calendar-page .bs-calendar .calendar-day.weekend strong{color:#b91c1c}
+.public-calendar-page .bs-calendar .calendar-day.holiday{background:linear-gradient(160deg,#fff5f2,#ffe9e2)}.public-calendar-page .bs-calendar .calendar-day.holiday strong{color:#c00000}
+.public-calendar-page .bs-calendar .calendar-day.today{border:2.5px solid #c00000;background:linear-gradient(160deg,#fff8ec,#ffe9d2);box-shadow:0 10px 24px rgba(192,0,0,.16)}
+.public-calendar-page .bs-calendar .calendar-day.today strong{color:#c00000}
+.public-calendar-page .bs-calendar .calendar-day.today:before{content:none}
+.public-calendar-page .bs-calendar .calendar-day.selected{border:2.5px solid #600000;background:linear-gradient(160deg,#fffaf1,#fff0d6);box-shadow:0 12px 28px rgba(96,0,0,.16);outline:none}
+.public-calendar-page .bs-calendar .weekend-tag{font-size:9.5px;font-weight:800;color:#b91c1c}
+.public-calendar-page .bs-calendar .day-marker{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;width:100%;margin-top:5px;padding:5px 7px;border-radius:8px;font-size:9.5px;font-weight:750;line-height:1.35;white-space:normal;overflow:hidden;text-overflow:ellipsis;text-align:left;overflow-wrap:anywhere}
+.public-calendar-page .bs-calendar .more-events{font-size:9.5px;font-weight:850;color:#8a5a00;margin-top:3px}
+@media(max-width:1080px){.public-calendar-page .bs-calendar .calendar-layout{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}.public-calendar-page .bs-calendar .bs-controls b{min-width:140px}}
+@media(max-width:900px){
+ .public-calendar-page .bs-calendar .calendar-layout{grid-template-columns:1fr}
+ .public-calendar-page .bs-calendar .calendar-detail{position:static;order:1}
+ .public-calendar-page .bs-calendar .calendar-grid{order:2}
+ .public-calendar-page .bs-calendar .calendar-month-summary ul{max-height:230px}
+}
+@media(max-width:680px){
+ .public-calendar-page .bs-calendar{padding:16px 12px;border-radius:22px}
+ .public-calendar-page .bs-calendar .calendar-head{align-items:stretch}
+ .public-calendar-page .bs-calendar .bs-controls{width:100%;justify-content:space-between}
+ .public-calendar-page .bs-calendar .bs-controls b{min-width:0;flex:1;font-size:14.5px}
+ .public-calendar-page .bs-calendar .calendar-legend{padding:10px;gap:6px}
+ .public-calendar-page .bs-calendar .calendar-legend span{font-size:11px;padding:5px 10px}
+ .public-calendar-page .bs-calendar .calendar-grid{gap:5px}
+ .public-calendar-page .bs-calendar .weekday{font-size:10.5px;padding:9px 1px;border-radius:9px}
+ .public-calendar-page .bs-calendar .calendar-day,.public-calendar-page .bs-calendar .calendar-empty{min-height:70px;border-radius:12px;padding:6px}
+ .public-calendar-page .bs-calendar .calendar-day strong{font-size:15px}
+ .public-calendar-page .bs-calendar .calendar-day small{font-size:9px}
+ .public-calendar-page .bs-calendar .today-tag{font-size:7.5px;padding:2px 6px}
+ .public-calendar-page .bs-calendar .day-marker{font-size:7.5px;padding:3px 4px;border-radius:6px;margin-top:3px;-webkit-line-clamp:2}
+ .public-calendar-page .bs-calendar .weekend-tag{display:none}
+ .public-calendar-page .bs-calendar .calendar-detail{padding:18px}
+}
+@media(max-width:420px){
+ .public-calendar-page .bs-calendar .calendar-day,.public-calendar-page .bs-calendar .calendar-empty{min-height:60px}
+ .public-calendar-page .bs-calendar .day-marker,.public-calendar-page .bs-calendar .more-events{display:none}
+ .public-calendar-page .bs-calendar .calendar-day.has-entries:after{content:"";width:8px;height:8px;border-radius:50%;background:#c00000;margin-top:5px}
+ .public-calendar-page .bs-calendar .bs-controls .today-btn{padding:0 13px}
+}
+@media(prefers-reduced-motion:reduce){.public-calendar-page .bs-calendar .calendar-day{transition:none}}
+
+.public-calendar-page .bs-calendar .calendar-detail{top:104px}
+@media(max-width:900px){.public-calendar-page .bs-calendar .calendar-detail{position:static}}

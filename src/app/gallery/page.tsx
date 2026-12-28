@@ -45,6 +45,7 @@ export default function Gallery() {
   const photos = media.filter((m) => m.media_type !== "video");
 
   async function open(album: Album) {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
     setActive(album); setMedia([]); setLightbox(null);
     const s = createClient();
     if (s) {
@@ -114,7 +115,7 @@ export default function Gallery() {
         )}
         {active && (
           <section aria-label={active.title}>
-            <button className="outline-btn" onClick={() => { setActive(null); setLightbox(null); }}>← All Albums</button>
+            <button className="outline-btn" onClick={() => { setActive(null); setLightbox(null); window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior }); }}>← All Albums</button>
             <span className="notice-tag gallery-album-tag">{categoryLabel(active.category)}</span>
             <h2 className="gallery-album-title">{active.title}</h2>
             {active.description && <p>{active.description}</p>}

@@ -148,39 +148,37 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   }
 
   return <section className="bs-calendar">
-    <div className="calendar-layout">
-      <aside className="calendar-side">
     <div className="calendar-head">
-      <div><span className="eyebrow">Apple International School · School Year</span><h2>{`Apple Calendar ${year}`}</h2><p>National festivals, public holidays, school events, examinations and parent meetings.</p></div>
-      <div className="bs-controls"><button onClick={()=>shift(-1)} aria-label="Previous month"><ChevronLeft/></button><b aria-live="polite">{months[month-1]} {year}</b><button onClick={()=>shift(1)} aria-label="Next month"><ChevronRight/></button><button type="button" className="today-btn" onClick={goToday}>Today</button></div>
+      <div className="calendar-title"><span className="eyebrow">Apple International School · School Year</span><h2>{`Apple Calendar ${year}`}</h2><p>National festivals, public holidays, school events, examinations and parent meetings.</p></div>
+      <div className="bs-controls"><button onClick={()=>shift(-1)} aria-label="Previous Month"><ChevronLeft/></button><b aria-live="polite">{months[month-1]} {year}</b><button onClick={()=>shift(1)} aria-label="Next Month"><ChevronRight/></button><button type="button" className="today-btn" onClick={goToday}>Today</button></div>
     </div>
-    <div className="calendar-legend">
-      <span><i className="dot holiday"/> Public holiday</span><span><i className="dot event"/> School event</span>
+    <div className="calendar-legend" aria-label="Calendar Legend">
+      <span><i className="dot holiday"/> Public Holiday</span><span><i className="dot event"/> School Event</span>
       <span><i className="dot exam"/> Examination</span><span><i className="dot ptm"/> Meeting</span>
-      <span><i className="dot cultural"/> Cultural / festival</span><span><i className="dot weekend"/> Saturday</span>
+      <span><i className="dot cultural"/> Cultural / Festival</span><span><i className="dot weekend"/> Saturday</span>
     </div>
     {loadError&&<p className="calendar-error">{loadError}</p>}
+    <div className="calendar-layout">
       <aside className="calendar-detail">
         <span className="eyebrow">Selected Date</span><h3>{selectedBS}</h3><p className="ad-date">{selected}</p>
         {selectedEntries.length?selectedEntries.map(entry=><article className="calendar-entry" key={entry.source+entry.id}>
-          <span className="event-pill" style={{backgroundColor:entry.color,color:"#fff"}}>{entry.is_holiday?"Public holiday":entry.day_type.replace(/_/g," ")}</span>
+          <span className="event-pill" style={{backgroundColor:entry.color,color:"#fff"}}>{entry.is_holiday?"Public Holiday":entry.day_type.replace(/_/g," ")}</span>
           <h4>{entry.title}</h4>{entry.description&&<p>{entry.description}</p>}{entry.location&&<p>📍 {entry.location}</p>}
-          {canManage&&<div className="entry-actions"><button onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit / colour</button><button onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
+          {canManage&&<div className="entry-actions"><button onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit / Colour</button><button onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
         </article>):<p className="muted">No school event or holiday has been scheduled for this day.</p>}
-        {canManage&&<button className="primary-btn calendar-add" onClick={openNew}><Plus size={16}/> Add event / holiday</button>}
-        <div className="calendar-month-summary"><h4>{months[month-1]} {year} — At A Glance</h4>{monthEntries.length?<ul>{monthEntries.map(entry=><li key={entry.source+entry.id}><button type="button" className={selected===entry.day?"active":""} onClick={()=>setSelected(entry.day)}><span className="summary-dot" style={{backgroundColor:entry.color}}/><span className="summary-day">{(()=>{const [yy,mm,dd]=entry.day.split("-").map(Number);try{return NepaliDate.fromGregorian({year:yy,month:mm,day:dd}).day.toLocaleString("ne-NP");}catch{return dd;}})()}</span><span className="summary-title">{entry.title}</span></button></li>)}</ul>:<p className="muted">No holidays or events listed for this month yet.</p>}</div>
-        {new Date(selected+"T12:00:00Z").getUTCDay()===6&&<p className="saturday-note">शनिबार — नियमित साप्ताहिक बिदा / Weekly holiday</p>}
+        {new Date(selected+"T12:00:00Z").getUTCDay()===6&&<p className="saturday-note">शनिबार — नियमित साप्ताहिक बिदा / Weekly Holiday</p>}
+        {canManage&&<button className="primary-btn calendar-add" onClick={openNew}><Plus size={16}/> Add Event / Holiday</button>}
+        <div className="calendar-month-summary"><h4>{`${months[month-1]} ${year} — At A Glance`}</h4>{monthEntries.length?<ul>{monthEntries.map(entry=><li key={entry.source+entry.id}><button type="button" className={selected===entry.day?"active":""} onClick={()=>setSelected(entry.day)}><span className="summary-day">{(()=>{const [yy,mm,dd]=entry.day.split("-").map(Number);try{return NepaliDate.fromGregorian({year:yy,month:mm,day:dd}).day;}catch{return dd;}})()}</span><span className="summary-dot" style={{backgroundColor:entry.color}}/><span className="summary-title">{entry.title}</span></button></li>)}</ul>:<p className="muted">No holidays or events listed for this month yet.</p>}</div>
       </aside>
-      </aside>
-      <div className="calendar-grid">
+      <div className="calendar-grid" role="grid" aria-label={`${months[month-1]} ${year}`}>
         {weekdays.map((d,i)=><div className={"weekday "+(i===6?"saturday":"")} key={d}>{d}</div>)}
         {cells.map((d,i)=>d===null?<div className="calendar-empty" key={"e"+i}/>:(()=>{
           const date=dateForDay(d);const dayEntries=byDay.get(date)??[];const isSaturday=new Date(date+"T12:00:00Z").getUTCDay()===6;
           return <button key={d} type="button" aria-pressed={selected===date} aria-label={`${months[month-1]} ${d}, ${year}${date===bsToday()?" (today)":""}${dayEntries.length?`: ${dayEntries.map(e=>e.title).join(", ")}`:""}`} className={"calendar-day "+(selected===date?"selected ":"")+(date===bsToday()?"today ":"")+(isSaturday?"weekend ":"")+(dayEntries.some(e=>e.is_holiday)?"holiday ":"")+(dayEntries.length?"has-entries":"")} onClick={()=>setSelected(date)}>
-            <strong>{d.toLocaleString("ne-NP")}</strong><small>{new Date(date+"T12:00:00Z").getUTCDate()}</small>
+            <span className="day-top"><strong>{d}</strong>{date===bsToday()&&<span className="today-tag">Today</span>}</span><small>{new Date(date+"T12:00:00Z").getUTCDate()}</small>
             {isSaturday&&<span className="weekend-tag">शनिबार</span>}
             {dayEntries.slice(0,2).map(entry=><span key={entry.source+entry.id} className="day-marker" style={{backgroundColor:entry.color,color:"#fff"}}>{entry.title}</span>)}
-            {dayEntries.length>2&&<span className="more-events">+{dayEntries.length-2} more</span>}
+            {dayEntries.length>2&&<span className="more-events">{`+${dayEntries.length-2} More`}</span>}
           </button>;
         })())}
       </div>

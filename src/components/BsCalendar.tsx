@@ -72,7 +72,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   }
 
   return <section className="bs-calendar">
-    <div className="calendar-head"><div><span className="eyebrow">SCHOOL CALENDAR · NEPAL</span><h2>विद्यालय पात्रो</h2><p>Events, exams, meetings and school holidays in Bikram Sambat.</p></div><div className="bs-controls"><button onClick={()=>shift(-1)} aria-label="Previous month"><ChevronLeft/></button><b>{months[month-1]} {year}</b><button onClick={()=>shift(1)} aria-label="Next month"><ChevronRight/></button></div></div>
+    <div className="calendar-head"><div><span className="eyebrow">APPLE INTERNATIONAL SCHOOL · SCHOOL YEAR</span><h2>Apple Calendar {year}</h2><p>Events, examinations, parent meetings and school holidays in Bikram Sambat.</p></div><div className="bs-controls"><button onClick={()=>shift(-1)} aria-label="Previous month"><ChevronLeft/></button><b>{months[month-1]} {year}</b><button onClick={()=>shift(1)} aria-label="Next month"><ChevronRight/></button></div></div>
     <div className="calendar-legend"><span><i className="dot holiday"/> Holiday</span><span><i className="dot exam"/> Exam</span><span><i className="dot event"/> Event</span><span><i className="dot ptm"/> PTM / Meeting</span></div>
     <div className="calendar-layout">
       <div className="calendar-grid">

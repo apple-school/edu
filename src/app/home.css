@@ -379,3 +379,7 @@ footer{padding:56px var(--page-x) 0}
 @media(max-width:560px){
   .footer-main{grid-template-columns:1fr;gap:28px}
 }
+
+/* Footer brand visibility fix */
+.footer-brand b{color:#fff}
+.footer-brand small{color:#cfe8c6}

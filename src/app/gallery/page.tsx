@@ -87,11 +87,11 @@ export default function Gallery() {
           <>
             <div className="gallery-filters" role="group" aria-label="Filter Albums By Category">
               <button type="button" className={filter === "All" ? "active" : ""} aria-pressed={filter === "All"} onClick={() => setFilter("All")}>
-                All Albums <span>{albums.length}</span>
+                {`All Albums `}<span>{albums.length}</span>
               </button>
               {categories.map(({ label, count }) => (
                 <button key={label} type="button" className={filter === label ? "active" : ""} aria-pressed={filter === label} onClick={() => setFilter(label)}>
-                  {label} <span>{count}</span>
+                  {`${label} `}<span>{count}</span>
                 </button>
               ))}
             </div>
@@ -156,7 +156,7 @@ export default function Gallery() {
               <img src={current.media_url} alt={current.alt_text || current.caption || active?.title || ""} />
               <figcaption>
                 <span>{current.caption || active?.title}</span>
-                <span className="lightbox-counter">{lightbox + 1} / {photos.length}</span>
+                <span className="lightbox-counter">{`${lightbox + 1} / ${photos.length}`}</span>
               </figcaption>
               <div className="lightbox-actions">
                 <a href={current.media_url} download target="_blank" rel="noopener noreferrer"><Download size={15} aria-hidden="true" /> Download</a>

@@ -65,12 +65,12 @@ export default function PhotoUploadField({
         <select value={category} onChange={(e) => setCategory(e.target.value as PhotoCategoryId)} aria-label="Photo Category">
           <option value="">— Choose Category —</option>
           {categories.map((id) => (
-            <option key={id} value={id}>{PHOTO_PRESETS[id].label} · {presetLabel(PHOTO_PRESETS[id])}</option>
+            <option key={id} value={id}>{`${PHOTO_PRESETS[id].label} · ${presetLabel(PHOTO_PRESETS[id])}`}</option>
           ))}
         </select>
       </label>
       {preset
-        ? <p className="photo-upload-guide">Best Size: <b>{presetLabel(preset)}px</b> For {preset.guidance}. Larger Photos Are Resized Automatically — You Can Upload Any Size.</p>
+        ? <p className="photo-upload-guide">{`Best Size: `}<b>{`${presetLabel(preset)}px`}</b>{` For ${preset.guidance}. Larger Photos Are Resized Automatically — You Can Upload Any Size.`}</p>
         : <p className="photo-upload-guide">Choose A Category Above So Your Photo Is Saved In The Right Place At The Right Size.</p>}
       <label className={`photo-upload-drop${!category ? " is-disabled" : ""}`}>
         <ImagePlus size={18} aria-hidden="true" />
@@ -83,12 +83,12 @@ export default function PhotoUploadField({
         <div className="photo-upload-preview" style={{ aspectRatio: `${preset.width} / ${preset.height}` }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- local preview of the chosen file */}
           <img src={preview} alt="Preview Of Your Chosen Photo At The Display Size" style={{ objectPosition: focal === "top" ? "50% 0%" : "50% 50%" }} />
-          <span>{presetLabel(preset)} Display Size</span>
+          <span>{`${presetLabel(preset)} Display Size`}</span>
         </div>
       )}
       {file && (
         <p className="photo-upload-meta">
-          {file.name} · {formatBytes(file.size)}{isImage && preset?.crop ? " · Cropped To Fit The Display Shape" : ""}
+          {`${file.name} · ${formatBytes(file.size)}${isImage && preset?.crop ? " · Cropped To Fit The Display Shape" : ""}`}
         </p>
       )}
       {isImage && preset?.crop && (

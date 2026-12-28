@@ -166,7 +166,7 @@ export default function PublicShell({
               <a onClick={close} href={contentHref("home.nav.stories", "/testimonials")}>{copy("home.nav.stories", "Stories")}</a>
               <a onClick={close} href={contentHref("home.nav.campus", "/campus-life")}>{copy("home.nav.campus", "Campus Life")}</a>
               <a onClick={close} href={sitePath("/#eca")}>{copy("home.nav.eca", "ECA Clubs")}</a>
-              <a className="nav-hostel" onClick={close} href={sitePath("/#hostel")}>{copy("home.nav.hostel", "Apple Hostel")} <span className="nav-badge">{copy("home.nav.hostel_badge", "5 Seats Left")}</span></a>
+              <a className="nav-hostel" onClick={close} href={sitePath("/#hostel")}>{`${copy("home.nav.hostel", "Apple Hostel")} `}<span className="nav-badge">{copy("home.nav.hostel_badge", "5 Seats Left")}</span></a>
             </div>
           </details>
           <details className="nav-group">
@@ -199,7 +199,7 @@ export default function PublicShell({
 
       <nav className="page-crumb" aria-label="Breadcrumb">
         <a className="back-home-pill" href={sitePath("/")}>
-          ←{" "}{copy("home.back", "Back To Home")}
+          {`← ${copy("home.back", "Back To Home")}`}
         </a>
         {crumb && (
           <span className="crumb-trail">
@@ -252,7 +252,7 @@ export default function PublicShell({
               <a href={`tel:${settings?.phone_secondary ?? brand.phones[1]}`}>{settings?.phone_secondary ?? brand.phones[1]}</a>
             </p>
             <p className="footer-hours">
-              <span>{copy("school.hours_label", "School Hours")}</span>
+              <span>{`${copy("school.hours_label", "School Hours")} `}</span>
               <br />
               {copy("school.hours", "Monday–Friday · 9:20 AM – 3:20 PM")}
             </p>

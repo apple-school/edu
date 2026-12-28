@@ -1,39 +1,80 @@
-# Apple International School — Web Platform
+# Apple International School — Website & School Management Portal
 
-## Hosting
+A static Next.js App Router frontend hosted on GitHub Pages, backed by Supabase Auth, PostgreSQL, Row-Level Security, Storage and Edge Functions.
 
-This project is configured as a static Next.js export for **GitHub Pages**. Supabase provides authentication, Postgres, RLS, Storage and Edge Functions.
+## Live routes
+- `/` — public school website
+- `/about` — school history, mission, vision and leadership messages
+- `/wings/montessori` and `/wings/international` — academic pathways
+- `/admissions` — multi-step admissions form with private document upload and tracking ID
+- `/notices`, `/calendar`, `/gallery`, `/staff`, `/facilities`, `/testimonials`, `/downloads`
+- `/fees`, `/careers`, `/contact`
+- `/admin` — Owner/Admin CMS and operations workspace
+- `/teacher` — subject teacher workspace
+- `/accountant` — finance workspace
+- `/setup` — allowlisted first-time Owner/Admin account registration
 
-### GitHub Pages setup
-1. In the GitHub repository, open **Settings → Pages** and set the build/deployment source to **GitHub Actions**.
-2. Open **Settings → Secrets and variables → Actions → Variables**.
-3. Add these repository variables:
+## GitHub Pages deployment
+1. In repository **Settings → Pages**, set the source to **GitHub Actions**.
+2. In **Settings → Secrets and variables → Actions → Variables**, create:
    - `NEXT_PUBLIC_SUPABASE_URL` = `https://vayxmyffbvkmbuttauld.supabase.co`
-   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = your Supabase publishable key (safe for browser use; RLS is the security boundary).
-4. The workflow builds with `NEXT_PUBLIC_BASE_PATH=/edu` and deploys the `out/` directory.
-5. Every push to `main` triggers a deployment.
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = your Supabase publishable key.
+3. The included workflow builds the static export with `NEXT_PUBLIC_BASE_PATH=/edu` and deploys `out/` on every push to `main`.
+4. Set Supabase **Authentication → URL Configuration → Site URL** to `https://apple-school.github.io/edu/` and add redirect URL `https://apple-school.github.io/edu/**` (plus `http://localhost:3000/**` for local development).
+5. If the repository is private, confirm your GitHub plan supports GitHub Pages for private repositories. A custom domain requires changing the workflow base path and Supabase redirect URL.
 
-The public site URL will be `https://apple-school.github.io/edu/` unless you configure a custom domain and adjust the workflow base path.
+Expected default URL: `https://apple-school.github.io/edu/`.
+
+## First administrator setup
+The four authorised initial accounts are allowlisted in the database trigger:
+- `appleschoolkathmandu@gmail.com` — Owner
+- `aim.csn@gmail.com` — Owner
+- `sachetchudal@gmail.com` — Owner
+- `khatiwada.raaz@gmail.com` — Admin
+
+No user accounts or passwords were created on your behalf. Each authorised person must visit `/setup`, register with their allowlisted email and choose their own password. Confirm the email if Supabase email confirmation is enabled, then sign in at `/admin`.
+
+Owners and Admins can invite staff from **People → Staff accounts**. Admins can invite Admins, Teachers and Accountants but cannot create, edit, or deactivate Owners. Owners can manage all roles. Invitations are delivered by Supabase Auth email.
+
+## Roles and access
+- **Owner:** full CMS, role administration, settings and audit log.
+- **Admin:** full daily school operations, content, admissions, calendar, staff, finance and academic management; cannot manage Owners.
+- **Subject Teacher:** assigned-grade/subject access for student lists, attendance, homework and marks.
+- **Accountant:** student billing lookup, invoices, receipts/payments and expenses.
+- **Public:** read published content and submit admissions, contact and job applications.
+
+RLS is the authority for access; hiding a UI control is not treated as security.
+
+## Bikram Sambat calendar
+The school calendar uses NepDate's BS conversion and stores the Gregorian day as its unique key plus BS year/month/day fields. Published event records and manually scheduled calendar days are displayed together. Owners/Admins can select any date and mark it as a holiday, working day, exam, PTM, sports day, cultural programme or event. No school holiday is automatically declared: the school must confirm and publish its own holiday decisions.
+
+## Supabase implementation
+Applied directly to project `vayxmyffbvkmbuttauld`:
+- school wings and PG–Apple 10 grades
+- CMS, admissions, contacts, events, gallery, downloads, staff, facilities, testimonials and fees
+- teacher assignments, attendance, homework, exam results
+- accountant invoices, payments and expenses
+- calendar days and audit logging
+- strict RLS policies and six Storage buckets
+- `manage-school-users` and `submit-school-admission` Edge Functions
+
+The public admissions Edge Function validates form data and applies a per-phone submission limit. The staff-management Edge Function requires an authenticated Owner/Admin and enforces role restrictions.
+
+## Branding assets
+The supplied logo and banners are not yet uploaded as binary files by the available GitHub/Supabase connection. After initial Owner setup, upload them in **Admin → Website → Site settings & theme** (logo/favicon/seasonal banner) and **Website → Hero slider** (banner slides). Other media can be uploaded in their respective CMS modules. The colour palette is already seeded from the logo:
+- Apple red `#C00000`
+- Leaf green `#307030`
+- Deep burgundy `#600000`
 
 ## Local development
-- Node.js 22 recommended.
+- Node.js 22.12+
 - `npm install`
-- Copy `.env.example` to `.env.local`
+- copy `.env.example` to `.env.local`
 - `npm run dev`
 
-## School portals
-- `/admin`: Owner and Admin CMS and school operations.
-- `/teacher`: Subject teacher workspace.
-- `/accountant`: Accounts workspace.
-- Public admission, contact, notice, fee estimator, careers and BS calendar pages.
+Do not put Supabase service-role/secret keys in GitHub Pages variables or any `NEXT_PUBLIC_*` variable. The frontend uses only the publishable key and RLS. Supabase Edge Functions use the server-side project secret injected by Supabase.
 
-All operational permissions are enforced by Supabase Auth and RLS. Do not add a secret/service-role key to GitHub Pages: static-site environment variables are public after build.
-
-## Supabase
-The database schema and policies have been applied to project `vayxmyffbvkmbuttauld`. The `manage-school-users` Edge Function sends staff invitations and sets roles securely. The school calendar stores Gregorian dates as the canonical key and BS year/month/day fields for school records.
-
-## Branding
-Brand colours extracted from the supplied logo: apple red `#C00000`, leaf green `#307030`, deep burgundy `#600000`. The logo and two supplied banners still need binary upload to the repository / Supabase Storage; the connector used for this session can commit text files but cannot transfer the image bytes into GitHub or Storage.
-
-## Important deployment note
-GitHub Pages is static hosting. Supabase Edge Functions handle privileged account invitations, while ordinary app operations use the publishable key and RLS. Do not put private credentials in frontend code.
+## Operations that require school-provided values
+- Actual fee amounts and add-on prices (enter in **Finance → Fee estimator rates**).
+- Official school holidays and event dates (enter in **Calendar** or **Events**).
+- Real staff details, social links, prospectus/booklist PDFs, gallery photos and approved testimonials.

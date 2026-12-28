@@ -5,3 +5,6 @@ verify_jwt = true
 
 [functions.submit-school-admission]
 verify_jwt = false
+
+[functions.notify-school-message]
+verify_jwt = false

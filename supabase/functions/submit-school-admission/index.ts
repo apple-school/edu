@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+import { admissionOfficeEmail, admissionParentEmail, isEmail, officeEmail, sendEmail } from "../_shared/email.ts";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const reply=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 Deno.serve(async(req:Request)=>{
@@ -19,11 +20,20 @@ Deno.serve(async(req:Request)=>{
  if(email&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>200))return reply({error:"Please enter a valid email address."},400);
  if(!Array.isArray(body.document_paths)||body.document_paths.length>10||body.document_paths.some((p:string)=>typeof p!=="string"||!p.startsWith("public-applications/")||p.includes("..")))return reply({error:"Invalid document upload paths."},400);
  const admin=createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false}});
- if(grade){const {data}=await admin.from("grades").select("id").eq("id",grade).maybeSingle();if(!data)return reply({error:"Please choose a valid grade."},400);}
+ let gradeName="";if(grade){const {data}=await admin.from("grades").select("id,name").eq("id",grade).maybeSingle();if(!data)return reply({error:"Please choose a valid grade."},400);gradeName=data.name??"";}
  const since=new Date(Date.now()-24*60*60*1000).toISOString();
  const {count}=await admin.from("admission_inquiries").select("id",{count:"exact",head:true}).eq("parent_phone",phone).gte("created_at",since);
  if((count??0)>=5)return reply({error:"Too many applications from this phone number today. Please contact the school office."},429);
  const {data,error}=await admin.from("admission_inquiries").insert({student_name:student,parent_name:parent,parent_email:email||null,parent_phone:phone,grade_id:grade,date_of_birth:body.date_of_birth||null,address:String(body.address??"").slice(0,500)||null,message:String(body.message??"").slice(0,3000)||null,document_paths:body.document_paths,status:"Pending",internal_notes:null}).select("tracking_code").single();
  if(error)return reply({error:"Unable to submit application. Please try again or contact the school."},400);
- return reply({tracking_code:data.tracking_code,ok:true});
+ // Best-effort notification emails: failure never fails the submission.
+ let emailWarning=false;
+ try{
+  const office=admissionOfficeEmail({student,parent,phone,email,grade:gradeName,trackingCode:data.tracking_code,message:String(body.message??"").slice(0,3000)});
+  office.to=await officeEmail(admin);
+  const results=await Promise.all([sendEmail(office),...(isEmail(email)?[sendEmail(admissionParentEmail({student,parent,trackingCode:data.tracking_code,to:email}))]:[])]);
+  emailWarning=results.some(r=>!r.sent);
+  if(emailWarning)console.error("Admission email not sent",results.map(r=>r.reason).join(","));
+ }catch(err){emailWarning=true;console.error("Admission email error",err);}
+ return reply({tracking_code:data.tracking_code,ok:true,...(emailWarning?{email_warning:true}:{})});
 });

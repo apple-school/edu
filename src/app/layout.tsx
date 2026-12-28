@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./workspace.css";
 import { brand } from "@/lib/branding";
 
 export const metadata: Metadata = {
   title: { default: "Apple International School | Kathmandu", template: "%s | Apple International School" },
   description: "Apple International School and Apple Montessori School, Gairigaun, Tinkune, Kathmandu. Learn, grow and discover.",
-  metadataBase: new URL("https://www.appleschool.edu.np"),
+  metadataBase: new URL("https://apple-school.github.io/edu/"),
   openGraph: {
     title: "Apple International School",
     description: "A joyful place to learn, grow and discover.",

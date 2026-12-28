@@ -1,40 +1,39 @@
 # Apple International School — Web Platform
 
-Next.js App Router + TypeScript + Tailwind CSS + Supabase.
+## Hosting
 
-## Wings
-- Apple Montessori: PlayGroup, Nursery, LKG, UKG, Apple 1
-- Apple International: Apple 2–Apple 10
+This project is configured as a static Next.js export for **GitHub Pages**. Supabase provides authentication, Postgres, RLS, Storage and Edge Functions.
 
-## Quick start
-1. Use Node.js 20.9+.
-2. Copy `.env.example` to `.env.local` and fill in the public Supabase URL and publishable key.
-3. Install dependencies with `npm install`.
-4. Run `npm run dev`.
+### GitHub Pages setup
+1. In the GitHub repository, open **Settings → Pages** and set the build/deployment source to **GitHub Actions**.
+2. Open **Settings → Secrets and variables → Actions → Variables**.
+3. Add these repository variables:
+   - `NEXT_PUBLIC_SUPABASE_URL` = `https://vayxmyffbvkmbuttauld.supabase.co`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = your Supabase publishable key (safe for browser use; RLS is the security boundary).
+4. The workflow builds with `NEXT_PUBLIC_BASE_PATH=/edu` and deploys the `out/` directory.
+5. Every push to `main` triggers a deployment.
 
-## Environment
-- `NEXT_PUBLIC_SUPABASE_URL`: Supabase project URL.
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: browser-safe publishable key.
-- `SUPABASE_SECRET_KEY`: optional server-only secret key; never expose to the browser.
+The public site URL will be `https://apple-school.github.io/edu/` unless you configure a custom domain and adjust the workflow base path.
 
-Never commit `.env.local`, credentials, or service-role/secret keys.
+## Local development
+- Node.js 22 recommended.
+- `npm install`
+- Copy `.env.example` to `.env.local`
+- `npm run dev`
 
-## Database
-Migrations are in `supabase/migrations`. The initial schema and storage policies have been applied to the connected Supabase project. Seed data is applied separately.
+## School portals
+- `/admin`: Owner and Admin CMS and school operations.
+- `/teacher`: Subject teacher workspace.
+- `/accountant`: Accounts workspace.
+- Public admission, contact, notice, fee estimator, careers and BS calendar pages.
 
-## Branding assets
-Source assets supplied in the project setup:
-- `public/branding/apple-logo.webp`
-- `public/branding/welcome-banner.webp`
-- `public/branding/eca-structures.webp`
+All operational permissions are enforced by Supabase Auth and RLS. Do not add a secret/service-role key to GitHub Pages: static-site environment variables are public after build.
 
-Upload these to the Supabase `branding` and `banners` buckets before enabling the live hero slider. The repository connector cannot upload binary attachments; use the Supabase Storage dashboard or CLI.
+## Supabase
+The database schema and policies have been applied to project `vayxmyffbvkmbuttauld`. The `manage-school-users` Edge Function sends staff invitations and sets roles securely. The school calendar stores Gregorian dates as the canonical key and BS year/month/day fields for school records.
 
-## Roles
-The database trigger assigns roles by the four allowlisted email addresses when each account is created. Existing auth accounts must be checked and their profile role reconciled by a project owner. Do not create accounts or set passwords on behalf of users.
+## Branding
+Brand colours extracted from the supplied logo: apple red `#C00000`, leaf green `#307030`, deep burgundy `#600000`. The logo and two supplied banners still need binary upload to the repository / Supabase Storage; the connector used for this session can commit text files but cannot transfer the image bytes into GitHub or Storage.
 
-## Deployment
-Recommended: Vercel. Import this repository, set the environment variables above, and deploy. GitHub Pages is not suitable for the full dynamic portal because it requires server-side routes and Supabase-authenticated server operations.
-
-## Phase 1 scope
-Foundation, theme tokens, wing/grade data model, CMS schema, storage buckets, and public homepage shell. Admissions workflows, CMS CRUD screens, calendar, gallery, and role administration are subsequent implementation phases.
+## Important deployment note
+GitHub Pages is static hosting. Supabase Edge Functions handle privileged account invitations, while ordinary app operations use the publishable key and RLS. Do not put private credentials in frontend code.

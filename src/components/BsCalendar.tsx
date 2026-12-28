@@ -34,7 +34,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   const selectedEntry = map.get(selected);
   const selectedBS = useMemo(()=> {
     const [y,m,d] = selected.split("-").map(Number);
-    try { const n = NepaliDate.fromGregorian({year:y,month:m,day:d}); return n.format ? n.toJSON() : ""; } catch { return ""; }
+    try { const n = NepaliDate.fromGregorian({year:y,month:m,day:d}); return n.toJSON(); } catch { return ""; }
   },[selected]);
 
   async function load() {

@@ -49,7 +49,7 @@ export default function Home() {
   const section = (key:string) => homeSections.find(s=>s.section_key===key);
   const sectionEnabled = (key:string) => section(key)?.is_enabled !== false;
   const palette = settings?.brand_colors ?? {};
-  const themeStyle = {"--apple-red":palette.primary??"#C00000","--apple-green":palette.secondary??"#307030","--apple-burgundy":palette.accent??"#600000"} as CSSProperties;
+  const themeStyle = {"--apple-red":settings?.primary_color??palette.primary??"#C00000","--apple-green":settings?.secondary_color??palette.secondary??"#307030","--apple-burgundy":settings?.accent_color??palette.accent??"#600000"} as CSSProperties;
   return <main className={settings?.theme_mode==="dark"?"site-dark":""} style={themeStyle}>
     {settings?.urgent_ticker_enabled&&settings?.urgent_ticker_text&&<div className="urgent-ticker">{settings.urgent_ticker_text}</div>}
     <div className="topline"><span>{settings?.address??brand.location}</span><a href={`tel:${settings?.phone_secondary??brand.phones[1]}`}><Phone size={13}/> {settings?.phone_secondary??brand.phones[1]}</a><a href={`mailto:${settings?.email??brand.email}`}>{settings?.email??brand.email}</a></div>

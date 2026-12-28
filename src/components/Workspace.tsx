@@ -67,7 +67,8 @@ export default function Workspace({portal="admin"}:{portal?:"admin"|"teacher"|"a
  const [users,setUsers]=useState<any[]>([]);
  const [invite,setInvite]=useState({email:"",full_name:"",phone:"",job_title:"",department:"",role:"teacher"});
  const [inviteMessage,setInviteMessage]=useState("");
- const [brandLogo,setBrandLogo]=useState<string>("");\n const [stats,setStats]=useState({admissions:0,students:0,staff:0,notices:0,unpaid:0,collected:0,expenses:0,outstanding:0});
+ const [brandLogo,setBrandLogo]=useState<string>("");
+ const [stats,setStats]=useState({admissions:0,students:0,staff:0,notices:0,unpaid:0,collected:0,expenses:0,outstanding:0});
 
  useEffect(()=>{ if(!sb){setLoading(false);return;} sb.from("site_settings").select("logo_url").limit(1).maybeSingle().then(({data}:any)=>{if(data?.logo_url)setBrandLogo(data.logo_url);}); sb.auth.getSession().then(({data})=>setSession(data.session)); const {data:listener}=sb.auth.onAuthStateChange((_e,s)=>setSession(s)); return()=>listener.subscription.unsubscribe();},[sb]);
  useEffect(()=>{async function getProfile(){if(!sb||!session?.user){setProfile(null);setLoading(false);return;}const {data}=await sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle();setProfile(data);setLoading(false);} void getProfile();},[sb,session]);

@@ -1,5 +1,6 @@
 export const brand = {
   name: "Apple International School",
+  motto: "Education For Fruitful Life",
   location: "Gairigaun, Tinkune, Kathmandu, Nepal",
   phones: ["01-4112415", "+977 9861371371"],
   email: "appleschoolkathmandu@gmail.com",

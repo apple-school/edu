@@ -50,6 +50,14 @@ export default function SiteFooter({
       : /^(https?:|mailto:|tel:|#)/i.test(value)
         ? value
         : "#";
+  const schoolName = settings?.school_name ?? brand.name;
+  const motto = copy("school.motto", brand.motto);
+  const footerText = settings?.footer_text?.trim();
+  // The school name and motto always sit on two separate lines.
+  // Older CMS footer text combined them with a separator
+  // ("Apple International School · Education for fruitful life");
+  // the identity block below replaces that combined line.
+  const footerTextIsIdentity = !!footerText && /education\s+for\s+fruitful\s+life/i.test(footerText);
   const socialLinks = Object.entries(settings?.social_links ?? {});
   const hasFacebook = socialLinks.some(([label]) => label.toLowerCase().includes("facebook"));
 
@@ -87,9 +95,15 @@ export default function SiteFooter({
               <small>International School</small>
             </span>
           </a>
-          <p className="footer-about">
-            {settings?.footer_text ?? "A joyful place to learn, grow and discover."}
+          <p className="footer-identity">
+            <span className="footer-school-name">{schoolName}</span>
+            <span className="footer-motto">{motto}</span>
           </p>
+          {!footerTextIsIdentity && (
+            <p className="footer-about">
+              {footerText ?? "A joyful place to learn, grow and discover."}
+            </p>
+          )}
           <div className="footer-mini-cta">
             <span className="footer-mini-cta-title">
               {copy("home.cta.eyebrow", "Admissions Open — Session 2084")}

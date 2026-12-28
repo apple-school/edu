@@ -51,6 +51,7 @@ const organization = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
   name: brand.name,
+  slogan: brand.motto,
   url: siteUrl,
   address: {
     "@type": "PostalAddress",

@@ -42,3 +42,5 @@ html[data-theme="dark"] .about-page .leadership-grid article{background:#26202a;
 @media(max-width:900px){.about-page .about-hero{grid-template-columns:1fr;gap:32px;padding:36px 28px}}
 @media(max-width:480px){.about-page .about-hero{padding:30px 22px}}
 @media(prefers-reduced-motion:reduce){.about-page .about-values>div,.about-page .about-actions a{transition:none}.about-page .about-values>div:hover,.about-page .about-actions a:hover{transform:none}}
+.about-page .about-motto{margin:10px 0 0;color:#8a5a00;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(18px,2.4vw,23px);line-height:1.4}
+html[data-theme="dark"] .about-page .about-motto{color:#ffd98a}

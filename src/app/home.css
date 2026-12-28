@@ -820,3 +820,8 @@ footer .footer-bottom a:hover{color:#ffd98a;text-decoration:none}
   footer .footer-links a,footer .footer-hostel-chip{transition:none}
   footer .footer-links a:hover,footer .footer-hostel-chip:hover{transform:none}
 }
+
+/* School name and motto: always two separate lines in the footer */
+footer .footer-identity{margin:0;display:flex;flex-direction:column;gap:3px}
+footer .footer-school-name{display:block;color:#fff7e8;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:.01em}
+footer .footer-motto{display:block;color:#ffd98a;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px;line-height:1.45}

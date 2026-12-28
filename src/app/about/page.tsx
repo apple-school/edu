@@ -6,6 +6,7 @@ import Image from "next/image";
 import PublicShell from "@/components/PublicShell";
 import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
+import { brand } from "@/lib/branding";
 import "./about.css";
 
 /**
@@ -55,6 +56,7 @@ export default function About() {
               <Sparkles size={14} aria-hidden="true" /> {txt("about.hero.eyebrow", "About Our School")}
             </span>
             <h1>{s?.school_name ?? "Apple International School"}</h1>
+            <p className="about-motto">{txt("school.motto", brand.motto)}</p>
             <p>
               {s?.school_history ??
                 "Apple International School is committed to nurturing confident, capable and compassionate learners."}

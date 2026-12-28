@@ -39,6 +39,8 @@ export default function Home() {
     void supabase.from("homepage_sections").select("*").order("sort_order").then(({data})=>{if(data)setHomeSections(data);});
     void supabase.from("site_content").select("content_key,value,link_url").eq("is_active",true).then(({data})=>{if(data){setSiteContent(Object.fromEntries(data.map((item:any)=>[item.content_key,item.value])));setSiteLinks(Object.fromEntries(data.filter((item:any)=>item.link_url).map((item:any)=>[item.content_key,item.link_url])));}});
     void supabase.from("events").select("id,title,category,starts_at").eq("is_published",true).gte("starts_at",new Date().toISOString()).order("starts_at").limit(3).then(({data})=>{if(data)setEvents(data);});
+    const contentChannel=supabase.channel("homepage-content-live").on("postgres_changes",{event:"*",schema:"public",table:"site_content"},()=>{void supabase.from("site_content").select("content_key,value,link_url").eq("is_active",true).then(({data})=>{if(data){setSiteContent(Object.fromEntries(data.map((item:any)=>[item.content_key,item.value])));setSiteLinks(Object.fromEntries(data.filter((item:any)=>item.link_url).map((item:any)=>[item.content_key,item.link_url])));}});}).subscribe();
+    return()=>{void supabase.removeChannel(contentChannel);};
   }, []);
 
   useEffect(() => { if (slides.length < 2) return; const timer = window.setInterval(() => setSlideIndex(i => (i + 1) % slides.length), 6000); return () => window.clearInterval(timer); }, [slides.length]);

@@ -16,11 +16,9 @@ A static Next.js App Router frontend hosted on GitHub Pages, backed by Supabase 
 
 ## GitHub Pages deployment
 1. In repository **Settings → Pages**, set the source to **GitHub Actions**.
-2. In **Settings → Secrets and variables → Actions → Variables**, create:
-   - `NEXT_PUBLIC_SUPABASE_URL` = `https://vayxmyffbvkmbuttauld.supabase.co`
-   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` = your Supabase publishable key.
+2. The workflow already includes the Supabase project URL and browser-safe publishable key as defaults. Optional GitHub Actions variables with the same names can override them.
 3. The included workflow builds the static export with `NEXT_PUBLIC_BASE_PATH=/edu` and deploys `out/` on every push to `main`.
-4. Set Supabase **Authentication → URL Configuration → Site URL** to `https://apple-school.github.io/edu/` and add redirect URL `https://apple-school.github.io/edu/**` (plus `http://localhost:3000/**` for local development).
+4. In Supabase **Authentication → URL Configuration**, add redirect URL `https://apple-school.github.io/edu/**` (plus `http://localhost:3000/**` for local development). This is needed for confirmation and staff invitation emails.
 5. If the repository is private, confirm your GitHub plan supports GitHub Pages for private repositories. A custom domain requires changing the workflow base path and Supabase redirect URL.
 
 Expected default URL: `https://apple-school.github.io/edu/`.

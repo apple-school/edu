@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import "./home.css";
 import { ArrowRight, BookOpen, CalendarDays, ChevronRight, GraduationCap, HeartHandshake, Menu, Phone, Sparkles, Trophy } from "lucide-react";
 import { brand, wings } from "@/lib/branding";
 import { createClient } from "@/lib/supabase/client";

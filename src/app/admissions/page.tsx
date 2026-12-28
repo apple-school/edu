@@ -1,0 +1,1 @@
+export default function AdmissionsPage() { return <main style={{maxWidth:760,margin:"5rem auto",padding:"1.5rem"}}><a href="/">← Home</a><h1>Admissions at Apple</h1><p>Our online admissions application is being prepared. Please contact the school office at 01-4112415 or +977 9861371371.</p></main>; }

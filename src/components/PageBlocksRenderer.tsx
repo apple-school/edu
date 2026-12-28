@@ -3,7 +3,7 @@ import React from "react";
 import {sitePath} from "@/lib/paths";
 
 export type PageBlock = {
- id:string; type:"hero"|"text"|"image"|"cta"|"features"|"spacer";
+ id:string; type:"hero"|"text"|"image"|"cta"|"features"|"gallery"|"spacer";
  visible?:boolean; title?:string; eyebrow?:string; body?:string; subtitle?:string;
  imageUrl?:string; imageAlt?:string; caption?:string; buttonLabel?:string; buttonUrl?:string;
  background?:string; textColor?:string; align?:"left"|"center"|"right";
@@ -22,7 +22,8 @@ export default function PageBlocksRenderer({blocks=[]}:{blocks:PageBlock[]}){
   if(block.type==="text")return <section key={block.id} className="builder-block" style={style}><div className="builder-inner builder-text">{block.eyebrow&&<span className="builder-eyebrow">{block.eyebrow}</span>}{block.title&&<h2>{block.title}</h2>}{block.body&&<p>{block.body}</p>}</div></section>;
   if(block.type==="image")return <section key={block.id} className="builder-block" style={style}><div className="builder-inner builder-image-wrap">{block.title&&<h2>{block.title}</h2>}{block.imageUrl&&<figure><img src={block.imageUrl} alt={block.imageAlt||""}/>{block.caption&&<figcaption>{block.caption}</figcaption>}</figure>}</div></section>;
   if(block.type==="cta")return <section key={block.id} className="builder-block" style={style}><div className="builder-inner builder-cta"><div><h2>{block.title||"Ready to get started?"}</h2>{block.body&&<p>{block.body}</p>}</div>{block.buttonLabel&&<a className="builder-button" href={pageHref(block.buttonUrl)}>{block.buttonLabel} ↗</a>}</div></section>;
-  if(block.type==="features")return <section key={block.id} className="builder-block" style={style}><div className="builder-inner"><div className="builder-feature-heading">{block.eyebrow&&<span className="builder-eyebrow">{block.eyebrow}</span>}{block.title&&<h2>{block.title}</h2>}{block.body&&<p>{block.body}</p>}</div><div className="builder-features">{(block.items||[]).map((item,i)=><article key={i}>{item.imageUrl&&<img src={item.imageUrl} alt=""/>}<h3>{item.title||"Feature"}</h3><p>{item.body}</p></article>)}</div></div></section>;
+  if(block.type==="features")return <section key={block.id} className="builder-block" style={style}><div className="builder-inner">{block.imageUrl&&<img className="builder-feature-cover" src={block.imageUrl} alt={block.imageAlt||""}/>}<div className="builder-feature-heading">{block.eyebrow&&<span className="builder-eyebrow">{block.eyebrow}</span>}{block.title&&<h2>{block.title}</h2>}{block.body&&<p>{block.body}</p>}</div><div className="builder-features">{(block.items||[]).map((item,i)=><article key={i}>{item.imageUrl&&<img src={item.imageUrl} alt=""/>}<h3>{item.title||"Feature"}</h3><p>{item.body}</p></article>)}</div></div></section>;
+  if(block.type==="gallery")return <section key={block.id} className="builder-block" style={style}><div className="builder-inner"><div className="builder-feature-heading">{block.eyebrow&&<span className="builder-eyebrow">{block.eyebrow}</span>}{block.title&&<h2>{block.title}</h2>}{block.body&&<p>{block.body}</p>}</div><div className="builder-gallery">{(block.items||[]).filter(item=>item.imageUrl).map((item,i)=><figure key={i}><img src={item.imageUrl} alt={item.caption||""}/>{item.caption&&<figcaption>{item.caption}</figcaption>}</figure>)}</div></div></section>;
   return null;
  })}</div>;
 }

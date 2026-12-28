@@ -9,16 +9,16 @@ export default function SiteTheme(){
   const sb=createClient();if(!sb)return;
   const apply=(s:any)=>{
    const root=document.documentElement;const colors=s?.brand_colors??{};
-   root.style.setProperty("--apple-red",colors.primary??"#C00000");
-   root.style.setProperty("--apple-green",colors.secondary??"#307030");
-   root.style.setProperty("--apple-burgundy",colors.accent??"#600000");
+   root.style.setProperty("--apple-red",s?.primary_color??colors.primary??"#C00000");
+   root.style.setProperty("--apple-green",s?.secondary_color??colors.secondary??"#307030");
+   root.style.setProperty("--apple-burgundy",s?.accent_color??colors.accent??"#600000");
    root.style.setProperty("--site-font",fonts[s?.font_family]??fonts.modern);
    root.style.setProperty("--site-radius",radii[s?.button_style]??radii.rounded);
    root.dataset.theme=s?.theme_mode==="dark"?"dark":s?.theme_mode==="system"?"system":"light";
    root.dataset.headerStyle=["minimal","bold"].includes(s?.header_style)?s.header_style:"classic";
    if(s?.favicon_url){let link=document.querySelector("link[rel~='icon']") as HTMLLinkElement|null;if(!link){link=document.createElement("link");link.rel="icon";document.head.appendChild(link);}link.href=s.favicon_url;}
   };
-  void sb.from("site_settings").select("brand_colors,theme_mode,font_family,button_style,header_style,favicon_url").eq("id",true).maybeSingle().then(({data})=>{if(data)apply(data);});
+  void sb.from("site_settings").select("brand_colors,primary_color,secondary_color,accent_color,theme_mode,font_family,button_style,header_style,favicon_url").eq("id",true).maybeSingle().then(({data})=>{if(data)apply(data);});
   const channel=sb.channel("public-site-theme").on("postgres_changes",{event:"*",schema:"public",table:"site_settings"},payload=>apply(payload.new)).subscribe();
   return()=>{void sb.removeChannel(channel);};
  },[]);

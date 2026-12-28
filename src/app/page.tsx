@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import "./home.css";
 import { ArrowRight, BookOpen, CalendarDays, ChevronRight, GraduationCap, HeartHandshake, Menu, Phone, Sparkles, Trophy } from "lucide-react";
 import { brand, wings } from "@/lib/branding";
@@ -8,7 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
 
 type Notice = { id: string; title: string; category: string; published_at: string | null };
-type Slide = { id: string; title: string; subtitle: string | null; media_url: string; cta_label: string | null; cta_url: string | null };
+type Slide = { id: string; title: string; subtitle: string | null; media_url: string; media_type: string; cta_label: string | null; cta_url: string | null };
 
 export default function Home() {
   const [wing, setWing] = useState<"montessori" | "international">("montessori");
@@ -16,24 +17,34 @@ export default function Home() {
   const [slides, setSlides] = useState<Slide[]>([]);
   const [slideIndex, setSlideIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [settings, setSettings] = useState<any>(null);
+  const [homeSections, setHomeSections] = useState<any[]>([]);
+  const [events, setEvents] = useState<any[]>([]);
 
   useEffect(() => {
     const supabase = createClient();
     if (!supabase) return;
     void supabase.from("notices").select("id,title,category,published_at").eq("is_published", true).order("published_at", { ascending: false }).limit(4)
       .then(({ data }) => { if (data) setNotices(data as Notice[]); });
-    void supabase.from("hero_slides").select("id,title,subtitle,media_url,cta_label,cta_url").eq("is_published", true).order("sort_order")
+    void supabase.from("hero_slides").select("id,title,subtitle,media_url,media_type,cta_label,cta_url").eq("is_published", true).order("sort_order")
       .then(({ data }) => { if (data) setSlides(data as Slide[]); });
+    void supabase.from("site_settings").select("*").eq("id",true).maybeSingle().then(({data})=>{if(data)setSettings(data);});
+    void supabase.from("homepage_sections").select("*").eq("is_enabled",true).order("sort_order").then(({data})=>{if(data)setHomeSections(data);});
+    void supabase.from("events").select("id,title,category,starts_at").eq("is_published",true).gte("starts_at",new Date().toISOString()).order("starts_at").limit(3).then(({data})=>{if(data)setEvents(data);});
   }, []);
 
   useEffect(() => { if (slides.length < 2) return; const timer = window.setInterval(() => setSlideIndex(i => (i + 1) % slides.length), 6000); return () => window.clearInterval(timer); }, [slides.length]);
 
   const selected = wings.find(item => item.id === wing)!;
   const activeSlide = slides[slideIndex];
-  return <main>
-    <div className="topline"><span>Gairigaun, Tinkune, Kathmandu</span><a href="tel:+9779861371371"><Phone size={13}/> +977 9861371371</a><a href="mailto:appleschoolkathmandu@gmail.com">appleschoolkathmandu@gmail.com</a></div>
+  const section = (key:string) => homeSections.find(s=>s.section_key===key);
+  const sectionEnabled = (key:string) => section(key)?.is_enabled !== false;
+  const palette = settings?.brand_colors ?? {};
+  const themeStyle = {"--apple-red":palette.primary??"#C00000","--apple-green":palette.secondary??"#307030","--apple-burgundy":palette.accent??"#600000"} as CSSProperties;
+  return <main style={themeStyle}>
+    {settings?.urgent_ticker_enabled&&settings?.urgent_ticker_text&&<div className="urgent-ticker">{settings.urgent_ticker_text}</div>}\n    <div className="topline"><span>{settings?.address??brand.location}</span><a href={`tel:${settings?.phone_secondary??brand.phones[1]}`}><Phone size={13}/> {settings?.phone_secondary??brand.phones[1]}</a><a href={`mailto:${settings?.email??brand.email}`}>{settings?.email??brand.email}</a></div>
     <header className="header">
-      <a className="brand" href="#"><span className="brand-mark">a<span>✦</span></span><span><b>APPLE</b><small>INTERNATIONAL SCHOOL</small></span></a>
+      <a className="brand" href="#">{settings?.logo_url?<img className="brand-logo" src={settings.logo_url} alt="Apple School logo"/>:<span className="brand-mark">a<span>✦</span></span>}<span><b>APPLE</b><small>INTERNATIONAL SCHOOL</small></span></a>
       <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation"><Menu/></button>
       <nav className={menuOpen ? "nav open" : "nav"}><a href="#about">About</a><a href="#wings">Our Wings</a><a href="#notices">Notices</a><a href={sitePath("/calendar")}>BS Calendar</a><a href={sitePath("/gallery")}>Gallery</a><a href={sitePath("/staff")}>Staff</a><a href={sitePath("/downloads")}>Downloads</a><a href="#campus">Campus Life</a><a href="#contact">Contact</a><a href={sitePath("/fees")}>Fees</a><a href={sitePath("/careers")}>Careers</a><a className="nav-cta" href={sitePath("/admissions")}>Apply for Admission <ArrowRight size={15}/></a></nav>
     </header>
@@ -41,8 +52,8 @@ export default function Home() {
     <section className="hero">
       <div className="hero-copy">
         <span className="eyebrow"><Sparkles size={14}/> LEARN • GROW • DISCOVER</span>
-        <h1>A brighter future<br/>begins <em>at Apple.</em></h1>
-        <p>Where curiosity is nurtured, confidence grows, and every learner finds room to shine.</p>
+        <h1>{section("welcome")?.title??"A brighter future begins at Apple."}</h1>
+        <p>{section("welcome")?.content?.description??"Where curiosity is nurtured, confidence grows, and every learner finds room to shine."}</p>
         <div className="hero-actions"><a className="primary-btn" href={sitePath("/admissions")}>Apply for Admission <ArrowRight size={17}/></a><a className="text-btn" href="#wings">Explore our wings <ChevronRight size={17}/></a></div>
         <div className="hero-proof"><span><b>Two</b> learning pathways</span><i/><span><b>PG–10</b> learning journey</span><i/><span><b>One</b> Apple family</span></div>
       </div>
@@ -54,8 +65,8 @@ export default function Home() {
       
     </section>
 
-    <section className="wing-section" id="wings">
-      <div className="section-heading"><span className="eyebrow">OUR LEARNING PATHWAYS</span><h2>One family. <em>Two unique wings.</em></h2><p>Choose the learning environment that matches your child’s stage of growth.</p></div>
+    {sectionEnabled("wings")&&<section className="wing-section" id="wings">
+      <div className="section-heading"><span className="eyebrow">OUR LEARNING PATHWAYS</span><h2>{section("wings")?.title??"One family. Two unique wings."}</h2><p>{section("wings")?.content?.description??"Choose the learning environment that matches your child’s stage of growth."}</p></div>
       <div className="wing-tabs" role="tablist" aria-label="School wings">
         <button role="tab" aria-selected={wing === "montessori"} className={wing === "montessori" ? "active montessori" : ""} onClick={() => setWing("montessori")}><span>🌱</span> Apple Montessori</button>
         <button role="tab" aria-selected={wing === "international"} className={wing === "international" ? "active international" : ""} onClick={() => setWing("international")}><span>🎓</span> Apple International</button>
@@ -68,10 +79,10 @@ export default function Home() {
 
     <section className="values" id="about"><div><BookOpen/><h3>Meaningful learning</h3><p>Strong foundations and learning that connects with life.</p></div><div><Trophy/><h3>Beyond academics</h3><p>Sports, arts, culture and practical life skills.</p></div><div><HeartHandshake/><h3>Care & belonging</h3><p>A supportive school community where every learner matters.</p></div><div><GraduationCap/><h3>Future ready</h3><p>Confidence, character and curiosity for tomorrow.</p></div></section>
 
-    <section className="notices" id="notices"><div className="section-heading left"><span className="eyebrow">STAY CONNECTED</span><h2>School <em>notices</em></h2><p>Important updates and announcements from our school.</p></div><div className="notice-list">{notices.length ? notices.map(n => <a className="notice" key={n.id} href={sitePath("/notices")}><span className="notice-tag">{n.category}</span><b>{n.title}</b><ArrowRight size={17}/></a>) : <div className="empty-notice">New announcements will appear here. Please check back soon.</div>}<a className="all-link" href={sitePath("/notices")}>View all notices <ArrowRight size={16}/></a></div></section>
+    <section className="notices" id="notices"><div className="section-heading left"><span className="eyebrow">STAY CONNECTED</span><h2>{section("notices")?.title??"School notices"}</h2><p>{section("notices")?.content?.description??"Important updates and announcements from our school."}</p></div><div className="notice-list">{notices.length ? notices.map(n => <a className="notice" key={n.id} href={sitePath("/notices")}><span className="notice-tag">{n.category}</span><b>{n.title}</b><ArrowRight size={17}/></a>) : <div className="empty-notice">New announcements will appear here. Please check back soon.</div>}<a className="all-link" href={sitePath("/notices")}>View all notices <ArrowRight size={16}/></a></div></section>
 
-    <section className="campus" id="campus"><div><span className="eyebrow">LIFE AT APPLE</span><h2>Learning happens<br/><em>everywhere.</em></h2><p>From creative expression and sports to science, technology and cultural activities, students discover their strengths through meaningful experiences.</p><a href={sitePath("/campus-life")} className="primary-btn">Explore campus life <ArrowRight size={16}/></a></div><div className="campus-poster"><img src={sitePath("/branding/eca-structures.webp")} alt="Apple International School extracurricular activities structure infographic"/></div></section>
+    <section className="campus" id="campus"><div><span className="eyebrow">LIFE AT APPLE</span><h2>{section("facilities")?.title??"Learning happens everywhere."}</h2><p>{section("facilities")?.content?.description??"From creative expression and sports to science, technology and cultural activities, students discover their strengths through meaningful experiences."}</p><a href={sitePath("/campus-life")} className="primary-btn">Explore campus life <ArrowRight size={16}/></a></div><div className="campus-poster"><img src={sitePath("/branding/eca-structures.webp")} alt="Apple International School extracurricular activities structure infographic"/></div></section>
 
-    <footer id="contact"><div className="footer-main"><div><a className="brand footer-brand" href="#"><span className="brand-mark">a<span>✦</span></span><span><b>APPLE</b><small>INTERNATIONAL SCHOOL</small></span></a><p>A joyful place to learn, grow and discover.</p></div><div><b>Visit us</b><p>{brand.location}</p><p><a href="tel:014112415">01-4112415</a><br/><a href="tel:+9779861371371">+977 9861371371</a></p></div><div><b>Explore</b><p><a href={sitePath("/wings/montessori")}>Apple Montessori</a></p><p><a href={sitePath("/wings/international")}>Apple International</a></p><p><a href={sitePath("/admissions")}>Admissions</a></p></div><div><b>Get in touch</b><p><a href={`mailto:${brand.email}`}>{brand.email}</a></p><a className="footer-contact" href={sitePath("/contact")}>Send an inquiry <ArrowRight size={15}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Apple International School. All rights reserved.</span><a href={sitePath("/admin")}>Admin access</a></div></footer>
+    <footer id="contact"><div className="footer-main"><div><a className="brand footer-brand" href="#"><span className="brand-mark">a<span>✦</span></span><span><b>APPLE</b><small>INTERNATIONAL SCHOOL</small></span></a><p>{settings?.footer_text??"A joyful place to learn, grow and discover."}</p></div><div><b>Visit us</b><p>{brand.location}</p><p><a href={`tel:${settings?.phone_primary??brand.phones[0]}`}>{settings?.phone_primary??brand.phones[0]}</a><br/><a href={`tel:${settings?.phone_secondary??brand.phones[1]}`}>{settings?.phone_secondary??brand.phones[1]}</a></p></div><div><b>Explore</b><p><a href={sitePath("/wings/montessori")}>Apple Montessori</a></p><p><a href={sitePath("/wings/international")}>Apple International</a></p><p><a href={sitePath("/admissions")}>Admissions</a></p></div><div><b>Get in touch</b><p><a href={`mailto:${settings?.email??brand.email}`}>{settings?.email??brand.email}</a></p><a className="footer-contact" href={sitePath("/contact")}>Send an inquiry <ArrowRight size={15}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Apple International School. All rights reserved.</span><a href={sitePath("/admin")}>Admin access</a></div></footer>
   </main>;
 }

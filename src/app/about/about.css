@@ -44,3 +44,32 @@ html[data-theme="dark"] .about-page .leadership-grid article{background:#26202a;
 @media(prefers-reduced-motion:reduce){.about-page .about-values>div,.about-page .about-actions a{transition:none}.about-page .about-values>div:hover,.about-page .about-actions a:hover{transform:none}}
 .about-page .about-motto{margin:10px 0 0;color:#8a5a00;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(18px,2.4vw,23px);line-height:1.4}
 html[data-theme="dark"] .about-page .about-motto{color:#ffd98a}
+
+/* About audit polish (2026-12-29): leadership portraits, chips, uniform rhythm */
+.about-page .about-section-heading{margin:var(--space-section) 0 var(--space-heading)}
+.about-page .about-values{margin-top:var(--space-gap)}
+.about-page .about-foundation-card svg{width:30px;height:30px;color:var(--apple-red,#c00000)}
+.about-page .about-foundation-card:last-child svg{color:var(--apple-green,#307030)}
+.about-page .about-grade-chip{display:inline-block;margin:2px 0 10px;padding:5px 12px;border-radius:999px;background:var(--gold-soft,#fdf0d5);color:#8a5a00;font-size:12px;font-weight:800}
+.about-page .about-leader-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.about-page .about-leader-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:4px solid #fff;box-shadow:0 12px 28px rgba(96,0,0,.18)}
+.about-page .about-leader-initials{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:32px;font-weight:800;letter-spacing:.02em}
+.about-page .about-leader-initials.is-principal{background:linear-gradient(135deg,#d90404,var(--apple-burgundy,#600000))}
+.about-page .about-leader-initials.is-coordinator{background:linear-gradient(135deg,#3d8b3d,var(--apple-green,#307030))}
+.about-page .about-leader-head h2{margin:10px 0 4px}
+.about-page .about-leader-role{display:inline-block;padding:4px 12px;border-radius:999px;background:#fff;color:var(--apple-burgundy,#600000);font-size:12px;font-weight:800;border:1px solid #f0dfc4}
+.about-page .about-quote-icon{width:24px;height:24px;color:var(--gold,#e69a00);margin-top:20px}
+.about-page .leadership-grid p{margin-top:8px}
+.about-page .about-bottom-grid{margin-top:var(--space-section)}
+.about-page .about-bottom-grid.is-single{grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto;text-align:center}
+.about-page .about-value-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:14px 0 0;padding:0}
+.about-page .about-bottom-grid.is-single .about-value-chips{justify-content:center}
+.about-page .about-value-chips li{padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#fff5f2,#ffe9e4);border:1px solid #f6e7cf;color:var(--apple-burgundy,#600000);font-weight:700;font-size:13.5px}
+.about-page .about-hero .eyebrow{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:700px){
+ .about-page .about-values,.about-page .leadership-grid,.about-page .about-bottom-grid{grid-template-columns:1fr}
+ .about-page .about-leader-photo{width:80px;height:80px}
+ .about-page .about-actions a{flex:1 1 auto;justify-content:center;text-align:center}
+}
+html[data-theme="dark"] .about-page .about-leader-role{background:#20262d;color:#ffd98a;border-color:#343c45}
+html[data-theme="dark"] .about-page .about-value-chips li{background:#26202a;color:#ffb3a7;border-color:#343c45}

@@ -401,3 +401,23 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
  .workspace *, .staff-login *, .workspace-loading::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .workspace .stat-card:hover,.workspace .quick-grid button:hover,button.highlight-card:hover,a.highlight-card:hover,.quick-edit-grid button:hover,.workspace-sidebar nav button:hover{transform:none}
 }
+
+/* ===== Category-first photo upload ===== */
+.photo-upload{display:flex;flex-direction:column;gap:10px;background:#fffdf8;border:1.5px solid #f0dfc2;border-radius:16px;padding:14px}
+.photo-upload-category{display:flex;flex-direction:column;gap:7px;font-size:12.5px;font-weight:800;color:#4a3f33}
+.photo-upload-category select{border:2px solid #ecdcc0;border-radius:12px;padding:10px 12px;font:inherit;font-size:13.5px;background:#fff;min-height:44px}
+.photo-upload-guide{margin:0;font-size:12.5px;line-height:1.55;color:#7a6f61}
+.photo-upload-guide b{color:#8a5a00}
+.photo-upload-drop{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;border:1.5px dashed #e0c48f;border-radius:12px;padding:12px;cursor:pointer;font-size:13px;font-weight:700;color:#6b5636;background:#fff}
+.photo-upload-drop.is-disabled{opacity:.5;cursor:not-allowed}
+.photo-upload-drop input{max-width:190px;font-size:12px}
+.photo-upload-preview{position:relative;overflow:hidden;border-radius:14px;border:1.5px solid #f0dfc2;max-height:260px;background:#f7ead2}
+.photo-upload-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-upload-preview span{position:absolute;right:10px;bottom:10px;background:rgba(48,0,0,.78);color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800}
+.photo-upload-meta,.photo-upload-result{margin:0;font-size:12.5px;color:#7a6f61;overflow-wrap:anywhere}
+.photo-upload-result{color:#307030;font-weight:700}
+.photo-upload-focal{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#4a3f33}
+.photo-upload-focal button{border:1.5px solid #ecdcc0;background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.photo-upload-focal button.active{background:#a00000;color:#fff;border-color:transparent}
+.photo-upload-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
+.photo-upload-btn:disabled{opacity:.45;cursor:not-allowed}

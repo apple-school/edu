@@ -4,6 +4,7 @@ import "./workspace.css";
 import "./public.css";
 import { brand } from "@/lib/branding";
 import LanguageProvider from "@/components/LanguageProvider";
+import SiteTheme from "@/components/SiteTheme";
 
 export const metadata: Metadata = {
   title: { default: "Apple International School | Kathmandu", template: "%s | Apple International School" },
@@ -34,6 +35,6 @@ const organization = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-    <LanguageProvider>{children}</LanguageProvider>
+    <SiteTheme/><LanguageProvider>{children}</LanguageProvider>
   </body></html>;
 }

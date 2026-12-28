@@ -49,7 +49,7 @@ export default function NotificationCenter() {
     if(!("Notification" in window)){setMessage("This browser does not support notifications.");return;}
     const result=await Notification.requestPermission();
     setPermission(result);
-    setMessage(result==="granted"?"Browser alerts are enabled while the school portal is open.": "Notifications were not allowed. You can change this in your browser settings.");
+    setMessage(result==="granted"?"Browser alerts are enabled while this website is open.": "Notifications were not allowed. You can change this in your browser settings.");
   }
 
   return <div className="notification-center">

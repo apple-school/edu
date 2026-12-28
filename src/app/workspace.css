@@ -421,3 +421,104 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
 .photo-upload-focal button.active{background:#a00000;color:#fff;border-color:transparent}
 .photo-upload-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
 .photo-upload-btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ===== Systematic dashboard UX (editor, tabs, sidebar, calendar) ===== */
+.workspace-sidebar{height:100dvh;position:sticky;top:0;padding:16px 14px}
+.workspace-brand{padding:2px 8px 12px}
+.profile-chip{padding:12px 8px}
+.workspace-sidebar nav{flex:1;min-height:0;overflow-y:auto;gap:10px;padding:6px 2px}
+.nav-section{display:flex;flex-direction:column;gap:3px}
+.nav-section-title{padding:6px 12px 2px}
+.workspace-sidebar nav button{min-height:38px;padding:8px 12px}
+.sidebar-bottom{margin-top:0;flex:0 0 auto;padding-top:10px}
+.sidebar-bottom button,.sidebar-bottom a{min-height:38px;display:flex;align-items:center;gap:10px}
+.workspace-top{flex-wrap:nowrap}
+.workspace-top>div:first-child{min-width:0}
+.workspace-top-actions{flex-wrap:nowrap;flex:0 0 auto}
+@media(max-width:1100px){.workspace-top{flex-wrap:wrap}.workspace-top-actions{flex-wrap:wrap}}
+.module-tabs{display:flex;flex-wrap:wrap;gap:14px 22px;margin:0 0 18px;padding:14px 16px;background:#fffdf8;border:1.5px solid #f0dfc2;border-radius:20px;box-shadow:0 10px 26px rgba(96,0,0,.06)}
+.module-tab-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.module-tab-group>span{font-size:11px;font-weight:850;letter-spacing:.06em;color:#8a5a00;text-transform:uppercase}
+.module-tab-group>div{display:flex;flex-wrap:wrap;gap:8px}
+.module-tabs button{border:1.5px solid #ecdcc0;background:#fff;padding:9px 14px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:750;color:#57493a;cursor:pointer;min-height:40px}
+.module-tabs button:hover{border-color:#e69a00;background:#fff8ec}
+.module-tabs button.selected{background:linear-gradient(135deg,#d90404,#600000);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(192,0,0,.25)}
+.editor-search{display:flex;align-items:center;gap:10px;border:2px solid #ecdcc0;border-radius:999px;padding:8px 16px;background:#fff;max-width:560px;margin:0 0 14px;color:#8a5a00}
+.editor-search input{border:0;outline:0;flex:1;min-width:0;font:inherit;font-size:14px;background:transparent}
+.editor-search button{border:0;background:#fff3d6;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.editor-search-results{display:flex;flex-direction:column;gap:6px;max-width:640px;margin:0 0 16px}
+.editor-search-results button{display:flex;justify-content:space-between;gap:14px;text-align:left;border:1.5px solid #f0dfc2;background:#fff;border-radius:14px;padding:11px 14px;font:inherit;cursor:pointer}
+.editor-search-results small{color:#7a6f61;white-space:nowrap}
+.editor-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.editor-group-nav{position:sticky;top:110px;display:flex;flex-direction:column;gap:6px;background:#fffaf1;border:1.5px solid #f0dfc2;border-radius:20px;padding:12px}
+.editor-group-nav button{display:flex;align-items:center;gap:11px;text-align:left;border:1.5px solid transparent;background:transparent;border-radius:14px;padding:11px 12px;font:inherit;cursor:pointer;color:#3d3833;min-height:52px}
+.editor-group-nav button:hover{background:#fff}
+.editor-group-nav button.active{background:#fff;border-color:#e69a00;box-shadow:0 8px 20px rgba(96,0,0,.1)}
+.editor-group-icon{font-size:19px;flex:0 0 auto}
+.editor-group-name{flex:1;min-width:0;font-size:13.5px;font-weight:800;line-height:1.3}
+.editor-group-name small{display:block;font-size:11px;font-weight:650;color:#8a7a63;margin-top:2px}
+.dirty-dot{background:#c00000;color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:11px;font-weight:850;padding:0 6px}
+.editor-panel{min-width:0;background:#fff;border:1.5px solid #f0dfc2;border-radius:20px;padding:22px}
+.editor-group-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.editor-group-head h3{font-size:22px;color:#600000;margin:0 0 6px}
+.editor-group-head p{margin:0;color:#6b5d4f;font-size:13.5px;line-height:1.6;max-width:640px}
+.editor-subsection{margin-top:26px;padding-top:20px;border-top:2px dashed #f0dfc2}
+.editor-subsection>h4{margin:0 0 16px;font-size:15px;color:#8a5a00;letter-spacing:.02em}
+.editor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.editor-field{display:flex;flex-direction:column;gap:8px;min-width:0;background:#fffdf8;border:1.5px solid #f6e7cf;border-radius:16px;padding:14px}
+.editor-field.span-two{grid-column:1/-1}
+.editor-field-highlight{outline:3px solid #e69a00;outline-offset:2px}
+.editor-field-label{font-size:13px;font-weight:850;color:#4a3f33}
+.editor-field input[type=text],.editor-field input[type=number],.editor-field select,.editor-field textarea{width:100%;box-sizing:border-box;border:2px solid #ecdcc0;border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;font-weight:450;background:#fff;color:#2b2118;min-height:46px}
+.editor-field textarea{line-height:1.6;resize:vertical}
+.editor-field input:focus,.editor-field select:focus,.editor-field textarea:focus{border-color:#e69a00;box-shadow:0 0 0 4px rgba(230,154,0,.2);outline:none}
+.editor-field .field-help{font-size:12px;line-height:1.55;color:#8a7a63;font-weight:450}
+.editor-field .link-field{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:800;color:#6b5636}
+.editor-no-image{margin:0;color:#8a7a63;font-size:13px;line-height:1.6}
+.editor-image-link summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#8a5a00;padding:6px 0}
+.switch-row{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:750;cursor:pointer;min-height:46px}
+.switch{position:relative;display:inline-flex;flex:0 0 auto}
+.switch input{position:absolute;opacity:0;width:52px;height:30px;margin:0;cursor:pointer}
+.switch-track{width:52px;height:30px;border-radius:999px;background:#d8cbb2;transition:background .18s ease;position:relative;pointer-events:none}
+.switch-track:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .18s ease}
+.switch input:checked+.switch-track{background:#307030}
+.switch input:checked+.switch-track:after{transform:translateX(22px)}
+.switch input:focus-visible+.switch-track{outline:3px solid #e69a00;outline-offset:2px}
+.number-stepper{display:flex;align-items:stretch;gap:8px}
+.number-stepper button{width:46px;border:2px solid #ecdcc0;background:#fff3d6;border-radius:12px;font-size:20px;font-weight:850;cursor:pointer;color:#600000}
+.number-stepper input{text-align:center}
+.editor-save-bar{position:sticky;bottom:14px;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding:14px 16px;background:rgba(255,250,241,.96);border:1.5px solid #e8cf9f;border-radius:18px;box-shadow:0 16px 36px rgba(96,0,0,.16)}
+.editor-save-bar span{flex:1;min-width:180px;font-size:13px;font-weight:750;color:#57493a}
+.stat-card{align-items:start}
+.stat-card span{text-align:right;justify-self:end}
+.highlight-card{text-align:center}
+.quick-edit-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.workspace .calendar-layout{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.75fr);gap:24px;align-items:start}
+.workspace .calendar-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.workspace .calendar-head{flex-direction:column;align-items:stretch;gap:14px;margin:0}
+.workspace .bs-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.workspace .bs-controls b{flex:1;min-width:120px;text-align:center}
+.workspace .bs-controls button{width:42px;height:42px;flex:0 0 auto}
+.workspace .bs-controls .today-btn{width:auto;height:42px;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,#d90404,#600000);color:#fff;font-weight:850;font-size:13px}
+.workspace .calendar-legend{margin:0}
+.workspace .calendar-detail{min-height:0}
+@media(max-width:1020px){
+ .editor-layout{grid-template-columns:1fr}
+ .editor-group-nav{position:static;flex-direction:row;overflow-x:auto;padding:10px}
+ .editor-group-nav button{flex:0 0 auto;max-width:240px}
+ .workspace .calendar-layout{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ .editor-fields{grid-template-columns:1fr}
+ .editor-field.span-two{grid-column:auto}
+ .editor-panel{padding:16px}
+ .module-tabs{padding:12px}
+ .workspace-top{flex-wrap:wrap}
+ .editor-save-bar{bottom:8px}
+ .workspace-sidebar{height:auto;position:relative}
+ .workspace-sidebar nav{flex-direction:row;overflow-x:auto;overflow-y:hidden}
+ .nav-section{flex-direction:row;align-items:center}
+ .nav-section-title{display:none}
+ .sidebar-bottom{display:flex;flex-direction:row;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.switch-track,.switch-track:after{transition:none}}

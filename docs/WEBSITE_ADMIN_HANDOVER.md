@@ -7,10 +7,38 @@
 
 Do not share one administrator password among staff. Create a separate login for each person and assign the lowest role they need.
 
+## Find anything in the dashboard
+At the top of the workspace, use **What do you want to edit?** and type an everyday word such as `logo`, `notice`, `photo`, `fee`, `calendar`, `staff` or `gallery`. Select a result to open the correct section. The guide card below the search explains the selected area.
+
+## Change the school logo
+1. Sign in with an Owner or Admin account.
+2. Open **Website**.
+3. Select **Logo, branding & site settings**.
+4. Find **School logo**, upload the new image, and save the record.
+5. Open the public website and refresh to check the new logo.
+
+## Create staff and accountant logins
+1. Open **People → Staff accounts**.
+2. Enter the staff member's full name and email address. Add their phone, job title and department if available.
+3. Choose the access level:
+   - **Teacher** — academic work and assigned teaching tools.
+   - **Accountant** — finance and payment records.
+   - **Admin** — school management and website editing.
+   - **Owner** — only the Owner can assign this role.
+4. Select **Send invitation**. The staff member receives an email to finish setting up their account and password.
+5. Review existing accounts in the same section. Deactivate access when a staff member no longer needs it.
+
+Give each person their own account. Do not share the Owner login. Admins cannot create or modify Owner accounts.
+
+## Pop-up menus and Updates
+- Website navigation dropdowns and the Updates panel close when you click outside them. Press **Escape** to close navigation dropdowns.
+- Clicking **Updates** marks the current list as read and removes its unread number. New notices or events can show a new unread number afterward.
+- The read marker is saved in that browser on that device. If staff use a different device or browser, they will have a separate read marker.
+
 ## Edit existing website content
 Open **Website** in the left workspace menu. Use the website modules to manage:
 - Website text & buttons — prepared page headings, descriptions, navigation labels, footer text, button labels and link destinations.
-- Site settings & theme — school contact details, logo, favicon, social links, footer text, colours, fonts, button shape and header style.
+- Logo, branding & site settings — school contact details, school logo, favicon, social links, footer text, colours, fonts, button shape and header style.
 - Hero slider — homepage banner images/videos, titles and CTA links.
 - Homepage sections — show/hide and edit the existing homepage section data.
 - Faculty, facilities, testimonials, notices, events, downloads and gallery — manage the records and media shown by those pages.

@@ -40,3 +40,6 @@ html[data-theme="system"] body{background:Canvas;color:CanvasText}
 /* Language control: beside Updates on desktop, in the Resources/More menu on mobile */
 .language-switch-desktop{display:inline-flex;align-items:center;margin-left:8px}.language-switch-desktop .language-switch{position:static;z-index:auto;border:1px solid #eadada;border-radius:9px;background:#fff;color:#9f0000;padding:10px 14px;font-size:12px;box-shadow:none;white-space:nowrap}.language-switch-desktop .language-switch:hover{background:#fff5f5;transform:none}.language-switch-mobile{display:none}
 @media(max-width:760px){.language-switch-desktop{display:none!important}.language-switch-mobile{display:flex!important;align-items:center;justify-content:space-between;padding:13px 16px;margin:4px 0;border-top:1px solid #eee;color:var(--apple-red,#c00000);font-weight:750;font-size:14px}.language-switch-mobile span{font-size:17px}}
+
+/* Current school logo in staff login and every role portal */
+.login-brand img{display:block;width:auto;height:auto;max-width:190px;max-height:88px;object-fit:contain;margin:0 auto 10px}.workspace-brand img{width:42px;height:42px;object-fit:contain;border-radius:9px;flex:0 0 auto}

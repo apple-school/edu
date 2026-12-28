@@ -707,3 +707,17 @@ html[data-theme="dark"] .mobile-menu{background:#20262d;border-color:#343c45;col
   }
   .home-main .feat-seats-actions .feat-btn{flex:1 1 220px}
 }
+
+/* Spacing audit: same 12px button/chip-row gap as features.css
+   (this file loads after it on the homepage and PublicShell). */
+.hero-actions,
+.wing-tabs,
+.grade-list,
+.campus-chips,
+.social-links,
+.admissions-cta-actions{
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.admissions-cta-actions{align-items:stretch}

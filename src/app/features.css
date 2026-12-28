@@ -676,3 +676,56 @@ button.feat-chip.active {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23600000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 15px center;
 }
+
+/* ---------- Spacing audit: one button-row rhythm ----------
+   Every button / chip / filter row uses the same 12px gap,
+   wraps cleanly and centres its items vertically. Rows that
+   sit under centred headings are centred horizontally too, so
+   stacked rows (e.g. Seat Availability actions followed by
+   Track Admission / Book A Visit) line up as one group. */
+.feat-actions,
+.feat-chip-row,
+.chip-picker-options,
+.chip-picker-grid,
+.admissions-quick-links,
+.about-actions,
+.hostel-actions,
+.form-actions,
+.filter-row,
+.session-chips,
+.eca-tabs,
+.gallery-page .gallery-filters,
+.lightbox-actions,
+.quick-edit-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.chip-picker-grid { display: grid; }
+.feat-seats-actions,
+.admissions-quick-links {
+  justify-content: center;
+  text-align: center;
+}
+.admissions-quick-links { margin: 12px auto 0; }
+.admissions-quick-links .outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 0;
+}
+.feat-seats-actions { margin-top: 22px; margin-bottom: 0; }
+
+/* Card grids share the site card gap; forms share one stack. */
+.feat-grid { gap: var(--space-gap, 24px); }
+.public-content .gallery-grid,
+.gallery-page .gallery-grid,
+.gallery-shimmer { gap: var(--space-gap, 24px); }
+.public-content .public-form { gap: 16px; }
+.hostel-stats { gap: 12px; }
+@media (max-width: 560px) {
+  .hostel-stats { gap: 12px; }
+  .admissions-quick-links .outline-btn { flex: 1 1 160px; }
+}

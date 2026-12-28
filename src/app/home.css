@@ -850,3 +850,90 @@ footer .footer-visit-actions{display:flex;flex-wrap:wrap;gap:12px}
       linear-gradient(165deg,#9c0000 0%,#c00000 55%,#2e6b2e 130%);
   }
 }
+
+/* ============================================================
+   Footer systematic rebalance (owner feedback 2026-12-29):
+   "left side is full with content and right is left with
+   nothing". The grid spanned the container, but content inside
+   each column was capped/narrow (brand max-widths, short link
+   text in wide columns, single-column mobile stacking), so the
+   right of every column read as dead space. Now: full container
+   width, four equal-height panels that fill their columns,
+   link rows spread over the full column height with a chevron
+   at the right edge, social/visit actions stretched evenly,
+   and on phones brand + Visit Us full width with Explore and
+   Admissions side by side instead of one narrow left column.
+   ============================================================ */
+footer .footer-main{
+  width:100%;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,.8fr) minmax(0,.95fr);
+  gap:clamp(16px,1.8vw,24px);
+  align-items:stretch;
+}
+footer .footer-col{
+  display:flex;flex-direction:column;
+  min-width:0;height:100%;
+  padding:24px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;
+}
+footer .footer-heading{
+  padding-bottom:12px;margin-bottom:16px;
+  border-bottom:1px solid rgba(255,217,138,.35);
+}
+/* Brand column fills its panel: no width caps, actions stretch */
+footer .footer-col-brand{align-items:stretch}
+footer .footer-about{max-width:none}
+footer .footer-mini-cta{max-width:none;width:100%}
+footer .footer-hostel-chip{justify-content:center;width:100%}
+footer .footer-apply-link{justify-content:center}
+footer .social-links{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;width:100%;
+}
+footer .social-links a{justify-content:center;text-align:center;padding-left:8px;padding-right:8px}
+/* Visit Us: contact rows fill, actions pinned to panel bottom */
+footer .footer-contact-list{flex:1;justify-content:space-between;gap:16px;margin-bottom:20px}
+footer .footer-visit-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto}
+footer .footer-visit-actions .footer-contact{justify-content:center;text-align:center}
+/* Link columns: rows spread over full height, chevron right */
+footer .footer-links{flex:1;justify-content:space-between;gap:2px}
+footer .footer-links li{display:flex}
+footer .footer-links a{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;padding:7px 10px;border-radius:10px;
+}
+footer .footer-links a::after{
+  content:"›";flex:0 0 auto;color:#ffd98a;font-weight:800;opacity:.55;
+  transition:opacity .15s ease,transform .15s ease;
+}
+footer .footer-links a:hover{background:rgba(255,255,255,.08);transform:none}
+footer .footer-links a:hover::after{opacity:1;transform:translateX(2px)}
+/* Bottom bar spread across the full width */
+footer .footer-bottom-motto{
+  color:#ffd98a;font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;font-size:13px;text-align:center;
+}
+@media(max-width:1024px){
+  footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  footer .footer-links{justify-content:flex-start}
+  footer .footer-contact-list{justify-content:flex-start}
+}
+@media(max-width:640px){
+  footer{padding-left:var(--gutter);padding-right:var(--gutter)}
+  footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:28px}
+  footer .footer-col{padding:18px 16px;border-radius:16px}
+  footer .footer-col-brand,footer .footer-col-visit{grid-column:1/-1}
+  footer .footer-heading{font-size:12.5px;margin-bottom:12px;padding-bottom:10px}
+  footer .footer-links a{font-size:13px;padding:6px 8px}
+  footer .footer-bottom-motto{display:none}
+}
+@media(max-width:400px){
+  footer .footer-col{padding:16px 12px}
+  footer .footer-links a{font-size:12.5px}
+  footer .social-links{gap:8px}
+  footer .footer-visit-actions{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  footer .footer-links a::after{transition:none}
+}

@@ -154,7 +154,7 @@ export default function SiteFooter({
           </div>
         </div>
 
-        <nav className="footer-col" aria-label={copy("home.footer.visit", "Visit Us")}>
+        <nav className="footer-col footer-col-visit" aria-label={copy("home.footer.visit", "Visit Us")}>
           <b className="footer-heading">{copy("home.footer.visit", "Visit Us")}</b>
           <ul className="footer-contact-list">
             <li>
@@ -192,7 +192,7 @@ export default function SiteFooter({
           </div>
         </nav>
 
-        <nav className="footer-col" aria-label={copy("home.footer.explore", "Explore")}>
+        <nav className="footer-col footer-col-explore" aria-label={copy("home.footer.explore", "Explore")}>
           <b className="footer-heading">{copy("home.footer.explore", "Explore")}</b>
           <ul className="footer-links">
             {exploreLinks.map(([href, label]) => (
@@ -203,7 +203,7 @@ export default function SiteFooter({
           </ul>
         </nav>
 
-        <nav className="footer-col" aria-label={copy("home.footer.admissions_resources", "Admissions & Resources")}>
+        <nav className="footer-col footer-col-admissions" aria-label={copy("home.footer.admissions_resources", "Admissions & Resources")}>
           <b className="footer-heading">{copy("home.footer.admissions_resources", "Admissions & Resources")}</b>
           <ul className="footer-links">
             {admissionsLinks.map(([href, label]) => (
@@ -216,6 +216,7 @@ export default function SiteFooter({
       </div>
       <div className="footer-bottom">
         <span>{`© ${new Date().getFullYear()} Apple International School. All rights reserved.`}</span>
+        <span className="footer-bottom-motto" aria-hidden="true">{motto}</span>
         <a href={contentHref("home.footer.admin", "/admin")}>{copy("home.footer.admin", "Admin Access")}</a>
       </div>
     </footer>

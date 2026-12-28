@@ -12,7 +12,8 @@ type Notice = { id: string; title: string; category: string; published_at: strin
 type Slide = { id: string; title: string; subtitle: string | null; media_url: string; media_type: string; cta_label: string | null; cta_url: string | null };
 
 export default function Home() {
-  const [wing, setWing] = useState<"montessori" | "international">("montessori");
+  const [wing, setWing] = useState("montessori");
+  const [wingRecords, setWingRecords] = useState<any[]>(wings.map(item=>({slug:item.id,name:item.name,grades:item.grades})));
   const [notices, setNotices] = useState<Notice[]>([]);
   const [slides, setSlides] = useState<Slide[]>([]);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -24,6 +25,7 @@ export default function Home() {
   useEffect(() => {
     const supabase = createClient();
     if (!supabase) return;
+    void supabase.from("wings").select("slug,name,description,sort_order").eq("is_active",true).order("sort_order").then(async ({data})=>{if(data){const {data:gradeRows}=await supabase.from("grades").select("name,wing_id,sort_order").order("sort_order");setWingRecords(data.map((w:any)=>({slug:w.slug,name:w.name,description:w.description,grades:(gradeRows??[]).filter((g:any)=>g.wing_id===w.id).map((g:any)=>g.name)})));}});
     void supabase.from("notices").select("id,title,category,published_at").eq("is_published", true).order("published_at", { ascending: false }).limit(4)
       .then(({ data }) => { if (data) setNotices(data as Notice[]); });
     void supabase.from("hero_slides").select("id,title,subtitle,media_url,media_type,cta_label,cta_url").eq("is_published", true).order("sort_order")
@@ -35,7 +37,7 @@ export default function Home() {
 
   useEffect(() => { if (slides.length < 2) return; const timer = window.setInterval(() => setSlideIndex(i => (i + 1) % slides.length), 6000); return () => window.clearInterval(timer); }, [slides.length]);
 
-  const selected = wings.find(item => item.id === wing)!;
+  const selected = wingRecords.find(item => item.slug === wing) ?? wingRecords[0] ?? {name:"Apple Montessori School",grades:[]};
   const activeSlide = slides[slideIndex];
   const section = (key:string) => homeSections.find(s=>s.section_key===key);
   const sectionEnabled = (key:string) => section(key)?.is_enabled !== false;
@@ -73,7 +75,7 @@ export default function Home() {
         <button role="tab" aria-selected={wing === "international"} className={wing === "international" ? "active international" : ""} onClick={() => setWing("international")}><span>🎓</span> Apple International</button>
       </div>
       <div className={`wing-panel ${wing}`}>
-        <div><span className="wing-kicker">{wing === "montessori" ? "A GENTLE START. A STRONG FOUNDATION." : "THINK BIG. LEARN DEEPLY. LEAD FORWARD."}</span><h3>{selected.name}</h3><p>{wing === "montessori" ? "A warm, playful and nurturing environment where young children build confidence through exploration, purposeful play and hands-on discovery." : "A structured, inspiring academic environment that develops knowledge, critical thinking, creativity, leadership and future-ready skills."}</p><a href={sitePath(`/wings/${wing}`)} className="panel-link">Discover this wing <ArrowRight size={16}/></a></div>
+        <div><span className="wing-kicker">{selected.description??(wing === "montessori" ? "A GENTLE START. A STRONG FOUNDATION." : "THINK BIG. LEARN DEEPLY. LEAD FORWARD.")}</span><h3>{selected.name}</h3><p>{selected.description??(wing === "montessori" ? "A warm, playful and nurturing environment where young children build confidence through exploration, purposeful play and hands-on discovery." : "A structured, inspiring academic environment that develops knowledge, critical thinking, creativity, leadership and future-ready skills.")}</p><a href={sitePath(`/wings/${selected.slug??wing}`)} className="panel-link">Discover this wing <ArrowRight size={16}/></a></div>
         <div className="grade-list"><span>OUR GRADES</span>{selected.grades.map((grade) => <b key={grade}>{grade}</b>)}</div>
       </div>
     </section>}

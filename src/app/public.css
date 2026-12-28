@@ -915,3 +915,7 @@ html[data-theme="dark"] .contact-social-card{background:linear-gradient(150deg,#
 html[data-theme="dark"] .contact-social-card h3{color:#ffb3a7}
 html[data-theme="dark"] .contact-social-links a{background:#171d24;border-color:#3a424d;color:#f3e3d3}
 @media(prefers-reduced-motion:reduce){.contact-social-links a{transition:none}.contact-social-links a:hover{transform:none}}
+
+/* Contact page Get Directions button above the embedded map */
+.contact-directions{margin:0 0 14px}
+.contact-directions .primary-btn{display:inline-flex;align-items:center;gap:8px}

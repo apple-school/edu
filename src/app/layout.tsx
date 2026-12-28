@@ -64,6 +64,7 @@ const organization = {
   logo: `${siteUrl}images/apple-logo.webp`,
   image: `${siteUrl}images/welcome-banner.webp`,
   openingHours: "Mo-Fr 09:20-15:20",
+  hasMap: brand.mapsUrl,
   sameAs: [brand.socials.facebook, brand.socials.instagram, brand.socials.tiktok]
 };
 

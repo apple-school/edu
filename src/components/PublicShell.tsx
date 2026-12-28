@@ -11,13 +11,13 @@
  */
 import { useEffect, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, ChevronRight, Home, Menu, Phone } from "lucide-react";
+import { ArrowRight, ChevronRight, Home, Menu, Phone, MapPin} from "lucide-react";
 import Image from "next/image";
 import NotificationCenter from "@/components/NotificationCenter";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SiteFooter from "@/components/SiteFooter";
 import { useAutoHideHeader } from "@/components/useAutoHideHeader";
-import { brand } from "@/lib/branding";
+import { brand, mapsHref} from "@/lib/branding";
 import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
 import "@/app/home.css";
@@ -134,7 +134,7 @@ export default function PublicShell({
         <div className="urgent-ticker">{settings.urgent_ticker_text}</div>
       )}
       <div className="topline">
-        <span>{settings?.address ?? brand.location}</span>
+        <a href={mapsHref(copy("school.maps_link", brand.mapsUrl))} target="_blank" rel="noopener noreferrer">{settings?.address ?? brand.location}</a>
         <a href={`tel:${String(settings?.phone_secondary ?? brand.phones[1]).replace(/[^+\d]/g,"")}`}>
           <Phone size={13} /> {settings?.phone_secondary ?? brand.phones[1]}
         </a>
@@ -245,6 +245,9 @@ export default function PublicShell({
             </a>
             <a className="cta-call" href={`tel:${String(settings?.phone_secondary ?? brand.phones[1]).replace(/[^+\d]/g,"")}`}>
               <Phone size={15} /> {settings?.phone_secondary ?? brand.phones[1]}
+            </a>
+            <a className="cta-call" href={mapsHref(copy("school.maps_link", brand.mapsUrl))} target="_blank" rel="noopener noreferrer">
+              <MapPin size={15} /> {copy("school.get_directions", "Get Directions")}
             </a>
           </div>
         </section>

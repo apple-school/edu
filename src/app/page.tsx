@@ -13,8 +13,8 @@ import { useAutoHideHeader } from "@/components/useAutoHideHeader";
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import "./home.css";
-import { ArrowRight, BedDouble, BookOpen, Home as HomeIcon, ChevronRight, GraduationCap, HeartHandshake, Menu, Phone, Sparkles, Trophy } from "lucide-react";
-import { brand, wings } from "@/lib/branding";
+import { ArrowRight, BedDouble, BookOpen, Home as HomeIcon, ChevronRight, GraduationCap, HeartHandshake, Menu, Phone, Sparkles, Trophy, MapPin} from "lucide-react";
+import { brand, wings, mapsHref} from "@/lib/branding";
 import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
 
@@ -91,7 +91,7 @@ export default function Home() {
   const themeStyle = {"--apple-red":settings?.primary_color??palette.primary??"#C00000","--apple-green":settings?.secondary_color??palette.secondary??"#307030","--apple-burgundy":settings?.accent_color??palette.accent??"#600000"} as CSSProperties;
   return <main id="main-content" tabIndex={-1} className={settings?.theme_mode==="dark"?"home-main site-dark":"home-main"} style={themeStyle}>
     {settings?.urgent_ticker_enabled&&settings?.urgent_ticker_text&&<div className="urgent-ticker">{settings.urgent_ticker_text}</div>}
-    <div className="topline"><span>{settings?.address??brand.location}</span><a href={`tel:${String(settings?.phone_secondary??brand.phones[1]).replace(/[^+\d]/g,"")}`}><Phone size={13}/> {settings?.phone_secondary??brand.phones[1]}</a><a href={`mailto:${settings?.email??brand.email}`}>{settings?.email??brand.email}</a></div>
+    <div className="topline"><a href={mapsHref(copy("school.maps_link",brand.mapsUrl))} target="_blank" rel="noopener noreferrer">{settings?.address??brand.location}</a><a href={`tel:${String(settings?.phone_secondary??brand.phones[1]).replace(/[^+\d]/g,"")}`}><Phone size={13}/> {settings?.phone_secondary??brand.phones[1]}</a><a href={`mailto:${settings?.email??brand.email}`}>{settings?.email??brand.email}</a></div>
     <header className={headerHidden ? "header header--hidden" : "header"} {...headerProps}>
       <a className="brand" href={sitePath("/")}><img className="brand-logo" src={settings?.logo_url||sitePath("/images/apple-logo.webp")} alt="Apple International School logo" width={512} height={512}/><span><b>{(settings?.school_name??"Apple International School").replace(/ International School$/i,"").toUpperCase()}</b><small>International School</small></span></a>
       <button type="button" className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="main-navigation"><Menu/></button><NotificationCenter/>
@@ -147,7 +147,7 @@ export default function Home() {
 
     </>}
     <div id="seats"><SeatAvailability/></div>
-    <section className="admissions-cta" aria-labelledby="admissions-cta-heading"><img src={settings?.logo_url||sitePath("/images/apple-logo.webp")} alt="" width={512} height={512} loading="lazy" decoding="async"/><div><span className="eyebrow">{copy("home.cta.eyebrow","Admissions Open — Session 2084")}</span><h2 id="admissions-cta-heading">{copy("home.cta.title","Ready To Join The Apple Family?")}</h2><p>{copy("home.cta.description","Session 2084 admissions are open — 36 seats per class, some classes already closed and only a few seats left in others. Visit us at Gairigaun, Tinkune, or start your admission inquiry online.")}</p></div><div className="admissions-cta-actions"><a className="primary-btn" href={contentHref("home.admission.button","/admissions")}>{copy("home.admission.button","Apply For Admission")} <ArrowRight size={16}/></a><a className="cta-call" href={`tel:${String(settings?.phone_secondary??brand.phones[1]).replace(/[^+\d]/g,"")}`}><Phone size={15}/> {settings?.phone_secondary??brand.phones[1]}</a></div></section>
+    <section className="admissions-cta" aria-labelledby="admissions-cta-heading"><img src={settings?.logo_url||sitePath("/images/apple-logo.webp")} alt="" width={512} height={512} loading="lazy" decoding="async"/><div><span className="eyebrow">{copy("home.cta.eyebrow","Admissions Open — Session 2084")}</span><h2 id="admissions-cta-heading">{copy("home.cta.title","Ready To Join The Apple Family?")}</h2><p>{copy("home.cta.description","Session 2084 admissions are open — 36 seats per class, some classes already closed and only a few seats left in others. Visit us at Gairigaun, Tinkune, or start your admission inquiry online.")}</p></div><div className="admissions-cta-actions"><a className="primary-btn" href={contentHref("home.admission.button","/admissions")}>{copy("home.admission.button","Apply For Admission")} <ArrowRight size={16}/></a><a className="cta-call" href={`tel:${String(settings?.phone_secondary??brand.phones[1]).replace(/[^+\d]/g,"")}`}><Phone size={15}/> {settings?.phone_secondary??brand.phones[1]}</a><a className="cta-call" href={mapsHref(copy("school.maps_link",brand.mapsUrl))} target="_blank" rel="noopener noreferrer"><MapPin size={15}/> {copy("school.get_directions","Get Directions")}</a></div></section>
     <SiteFooter settings={settings} copy={copy} contentHref={contentHref} hostelLeft={hostelLeft} />
     <WhatsAppButton/>
   </main>;

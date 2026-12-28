@@ -12,7 +12,7 @@
  */
 import { ArrowRight, BedDouble, Clock, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import TikTokIcon from "@/components/TikTokIcon";
-import { brand } from "@/lib/branding";
+import { brand, mapsHref } from "@/lib/branding";
 import { sitePath } from "@/lib/paths";
 
 type FooterSettings = {
@@ -53,6 +53,7 @@ export default function SiteFooter({
         : "#";
   const schoolName = settings?.school_name ?? brand.name;
   const motto = copy("school.motto", brand.motto);
+  const mapsUrl = mapsHref(copy("school.maps_link", brand.mapsUrl));
   const footerText = settings?.footer_text?.trim();
   // The school name and motto always sit on two separate lines.
   // Older CMS footer text combined them with a separator
@@ -158,7 +159,7 @@ export default function SiteFooter({
           <ul className="footer-contact-list">
             <li>
               <MapPin size={15} aria-hidden="true" />
-              <span>{settings?.address ?? brand.location}</span>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{settings?.address ?? brand.location}</a>
             </li>
             <li>
               <Phone size={15} aria-hidden="true" />
@@ -181,9 +182,14 @@ export default function SiteFooter({
               </span>
             </li>
           </ul>
+          <div className="footer-visit-actions">
+            <a className="footer-contact footer-directions" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+              <MapPin size={15} aria-hidden="true" /> {copy("school.get_directions", "Get Directions")}
+            </a>
           <a className="footer-contact" href={contentHref("home.footer.contact_button", "/contact")}>
             {copy("home.footer.contact_button", "Send An Inquiry")} <ArrowRight size={15} aria-hidden="true" />
           </a>
+          </div>
         </nav>
 
         <nav className="footer-col" aria-label={copy("home.footer.explore", "Explore")}>

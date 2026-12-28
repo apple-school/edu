@@ -831,3 +831,6 @@ footer .social-links a.social-facebook:hover{background:#1877f2;color:#fff}
 footer .social-links a.social-instagram:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
 footer .social-links a.social-tiktok:hover{background:#000;color:#fff;box-shadow:2px 2px 0 #25f4ee,-2px -2px 0 #fe2c55}
 footer .social-links a.social-youtube:hover{background:#ff0000;color:#fff}
+
+/* Footer Visit Us actions: Get Directions + Send An Inquiry, uniform gap */
+footer .footer-visit-actions{display:flex;flex-wrap:wrap;gap:12px}

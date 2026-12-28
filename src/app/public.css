@@ -339,3 +339,352 @@ html[data-theme="dark"] .dynamic-page-message{background:#20262d;border-color:#3
   .back-home-pill,.login-home,.public-content .outline-btn{transition:none}
   .back-home-pill:hover,.login-home:hover,.public-content .outline-btn:hover{transform:none}
 }
+
+/* ============================================================
+   Deep page-content polish (2026-12-28, owner request):
+   every public inner page's content to homepage quality.
+   Public classes only — dashboards/workspace untouched.
+   ============================================================ */
+
+/* ---- Shared content rhythm & headings ---- */
+.public-content section>h2,.public-content>section>h2{
+  font-family:Georgia,"Times New Roman",serif;color:var(--apple-burgundy,#600000);
+  font-size:clamp(24px,3vw,32px);line-height:1.2;margin:36px 0 16px;
+}
+.public-content h3{color:var(--apple-burgundy,#600000)}
+.public-content .notice-tag{
+  display:inline-flex;align-items:center;gap:6px;background:var(--gold-soft,#fff3d6);
+  color:#8a5a00;border-radius:999px;padding:6px 12px;
+  font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+}
+.public-content .public-cards article,.public-content .staff-grid article,
+.public-content .leadership-grid article{position:relative;overflow:hidden}
+.public-content .public-cards article:before,.public-content .staff-grid article:before{
+  content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,var(--apple-red,#c00000),var(--gold,#e69a00),var(--apple-green,#307030));
+  opacity:.85;
+}
+.public-content .public-cards article a,.public-content .public-article a{
+  display:inline-flex;align-items:center;gap:6px;background:#fff5f2;
+  border:1.5px solid #f3d9d2;border-radius:999px;padding:9px 15px;
+  color:#9f0000;font-size:12.5px;font-weight:800;margin-top:16px;
+  transition:transform .18s ease,background .18s ease;
+}
+.public-content .public-cards article a:hover,.public-content .public-article a:hover{
+  transform:translateY(-2px);background:#ffe9e4;text-decoration:none;
+}
+/* Friendly empty states: empty grid collapses, following note becomes a card */
+.public-content .public-cards:empty,.public-content .staff-grid:empty,
+.public-content .gallery-grid:empty{display:none}
+.public-content .public-cards:empty+p,.public-content .staff-grid:empty+p,
+.public-content .gallery-grid:empty+p,.public-content>h1+p:last-child{
+  max-width:640px;margin:36px auto 8px;text-align:center;background:#fff;
+  border:2px dashed #ecdcc0;border-radius:24px;padding:34px 30px;
+  color:#7a6f61;font-size:15px;line-height:1.75;
+}
+.public-content .public-cards:empty+p:before,.public-content .staff-grid:empty+p:before{
+  content:"🍎";display:block;font-size:34px;margin-bottom:10px;
+}
+
+/* ---- Notices / downloads / facilities / testimonials cards ---- */
+.public-content .public-cards{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}
+.public-content .public-cards article{display:flex;flex-direction:column;align-items:flex-start}
+.public-content .public-cards article p{flex:1}
+.public-content .public-cards article>img{
+  width:100%;height:210px;object-fit:cover;border-radius:16px;margin:6px 0 16px;
+  transition:transform .35s ease;
+}
+.public-content .public-cards article:hover>img{transform:scale(1.03)}
+.public-content .public-cards article>b{ /* testimonial stars */
+  color:var(--gold,#e69a00);font-size:17px;letter-spacing:3px;margin-top:14px;
+}
+.public-content .filter-row{justify-content:center}
+.public-content .filter-row button{min-height:44px}
+.public-content .filter-row button:focus-visible{outline:3px solid #d99b32;outline-offset:2px}
+
+/* ---- Staff cards ---- */
+.public-content .staff-grid{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.public-content .staff-grid article{text-align:center;display:flex;flex-direction:column;align-items:center}
+.public-content .staff-grid img{
+  width:132px;height:132px;max-height:none;object-fit:cover;border-radius:50%;
+  border:4px solid #fff;box-shadow:0 14px 30px rgba(96,0,0,.16);margin:8px 0 16px;
+}
+.public-content .staff-grid b{
+  background:#e7f4df;color:#245c24;border-radius:999px;padding:6px 13px;font-size:12px;
+}
+.public-content .staff-grid p{margin-top:10px}
+
+/* ---- Gallery ---- */
+.public-content .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.public-content .gallery-grid figure{overflow:hidden;transition:transform .22s ease,box-shadow .22s ease}
+.public-content .gallery-grid figure:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(96,0,0,.14)}
+.public-content .gallery-grid img,.public-content .gallery-grid video{
+  height:230px;border-radius:14px;transition:transform .4s ease;
+}
+.public-content .gallery-grid figure:hover img{transform:scale(1.06)}
+.public-content .gallery-grid figcaption{font-size:12.5px;color:#7a6f61;text-align:center}
+.public-content .album-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:inherit}
+.public-content .album-card img{height:200px;width:100%;object-fit:cover}
+.public-content .album-card b{margin-top:auto;padding-top:14px;color:#9f0000}
+
+/* ---- Careers job cards ---- */
+.public-content .public-article{
+  border-left:6px solid var(--gold,#e69a00);border-radius:20px;
+}
+.public-content .public-article small{
+  display:inline-flex;background:#fff5f2;border:1.5px solid #f3d9d2;color:#9f0000;
+  border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;margin-top:12px;
+}
+.public-content .public-form{max-width:760px;margin-left:auto;margin-right:auto;width:100%}
+.public-content .public-form [role="status"]{
+  background:#e7f4df;border:1.5px solid #cfe8c6;color:#245c24;
+  border-radius:14px;padding:13px 16px;font-size:13.5px;font-weight:700;margin:0;
+}
+.public-content .form-error{
+  background:#fff1f1;border:1.5px solid #f3caca;color:#a00000;
+  border-radius:14px;padding:13px 16px;font-size:13.5px;font-weight:700;margin:0;
+}
+.public-content .public-form input[type="file"]{
+  border-style:dashed;background:#fffaf1;padding:16px;cursor:pointer;
+}
+.public-content .public-form input,.public-content .public-form select,
+.public-content .public-form textarea{min-height:48px;font-size:15px}
+.public-content .public-form textarea{min-height:110px;resize:vertical}
+.public-content .public-form .primary-btn{justify-content:center;min-height:50px;font-size:15px}
+.public-content .public-form .primary-btn:disabled{opacity:.65;cursor:wait;transform:none}
+
+/* ---- Contact ---- */
+.public-content .contact-layout{align-items:start}
+.public-content .contact-layout section{
+  background:#fff;border:2px solid #f6e7cf;border-radius:24px;
+  padding:30px;box-shadow:0 14px 34px rgba(96,0,0,.08);
+}
+.public-content .contact-layout section h2{
+  font-family:Georgia,serif;color:var(--apple-burgundy,#600000);font-size:26px;
+}
+.public-content .contact-layout section p{font-size:15px}
+.public-content .contact-layout section a{font-weight:800;color:var(--apple-green,#307030)}
+.public-content .contact-layout section a:hover{color:#9f0000}
+.public-content .contact-layout iframe{height:300px;border-radius:18px;width:100%}
+.public-content .contact-layout .public-form{margin:0}
+
+/* ---- Admissions: step progress + form ---- */
+.admissions-page .step-indicator{
+  display:flex;align-items:center;gap:12px;max-width:760px;margin:28px auto 0;
+  background:#fff;border:2px solid #f0dfc4;border-radius:999px;
+  padding:10px 18px 10px 22px;font-size:13px;font-weight:800;color:#9f0000;
+  box-shadow:0 10px 24px rgba(96,0,0,.07);position:relative;overflow:hidden;
+}
+.admissions-page .step-indicator:after{
+  content:"";position:absolute;left:0;bottom:0;height:5px;border-radius:0 99px 99px 0;
+  background:linear-gradient(90deg,var(--apple-red,#c00000),var(--gold,#e69a00),var(--apple-green,#307030));
+  transition:width .45s ease;
+}
+.admissions-page .step-indicator[aria-valuenow="1"]:after{width:33.333%}
+.admissions-page .step-indicator[aria-valuenow="2"]:after{width:66.666%}
+.admissions-page .step-indicator[aria-valuenow="3"]:after{width:100%}
+.admissions-page .step-indicator:before{content:"🍎";font-size:16px}
+.admissions-page .admission-form{max-width:760px;margin:22px auto 0}
+.admissions-page .admission-form h2{
+  display:flex;align-items:center;gap:10px;font-size:26px;margin:0 0 6px;
+}
+.admissions-page .admission-form h2:before{
+  content:"";width:10px;height:30px;border-radius:99px;flex:0 0 auto;
+  background:linear-gradient(180deg,var(--apple-red,#c00000),var(--gold,#e69a00));
+}
+.admissions-page .form-hint{font-size:12.5px;color:#7a6f61;margin:-6px 0 0;line-height:1.6}
+.admissions-page .form-actions{justify-content:space-between;flex-wrap:wrap}
+.admissions-page .form-actions .primary-btn{margin-left:auto;min-height:50px;padding:14px 28px}
+.admissions-page .success-card{text-align:center;max-width:640px}
+.admissions-page .success-card:before{content:"🎉";display:block;font-size:44px;margin-bottom:14px}
+.admissions-page .success-card h1{font-size:clamp(30px,4.5vw,42px);margin:0 0 12px}
+.admissions-page .success-card b{
+  display:inline-block;background:var(--gold-soft,#fff3d6);color:#8a5a00;
+  border:2px dashed var(--gold,#e69a00);border-radius:16px;
+  padding:14px 22px;font-size:17px;letter-spacing:.04em;margin:14px 0;
+}
+.admissions-page .success-card a{
+  display:inline-flex;background:linear-gradient(135deg,#d90404,var(--apple-burgundy,#600000));
+  color:#fff;border-radius:999px;padding:13px 24px;font-weight:800;margin-top:18px;
+}
+.admissions-page .success-card a:hover{text-decoration:none;transform:translateY(-2px)}
+
+/* ---- Fees ---- */
+.fees-page .fees-hero{
+  border:2px solid #f6e7cf;border-radius:28px;
+  background:radial-gradient(480px 240px at 100% -60px,rgba(230,154,0,.20),transparent 65%),
+    linear-gradient(135deg,#fff,var(--cream,#fffaf1));
+  box-shadow:0 18px 44px rgba(96,0,0,.08);
+}
+.fees-page .fee-note{
+  background:#e7f4df;border:1.5px solid #cfe8c6;color:#245c24;
+  border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:750;
+}
+.fees-page .fee-grade-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.fees-page .fee-grade-card{
+  border:2px solid #f6e7cf;border-radius:22px;position:relative;overflow:hidden;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.fees-page .fee-grade-card:before{
+  content:"";position:absolute;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,var(--apple-red,#c00000),var(--gold,#e69a00),var(--apple-green,#307030));
+}
+.fees-page .fee-grade-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(96,0,0,.12)}
+.fees-page .fee-grade-top>span{
+  background:var(--gold-soft,#fff3d6);color:#8a5a00;border-radius:999px;padding:6px 12px;
+}
+.fees-page .fee-grade-card h2{color:var(--apple-burgundy,#600000)}
+.fees-page .fee-lines>div{
+  display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+  padding:10px 12px;border-radius:12px;border-bottom:0;font-size:13px;
+}
+.fees-page .fee-lines>div:nth-child(odd){background:#fffaf1}
+.fees-page .fee-lines>div:hover{background:#fff3d6}
+.fees-page .fee-lines b{color:var(--apple-burgundy,#600000);white-space:nowrap}
+.fees-page .fee-empty{
+  background:#fffaf1;border:2px dashed #ecdcc0;border-radius:16px;
+  padding:20px;text-align:center;align-items:center;
+}
+.fees-page .fee-grade-card>a{
+  display:inline-flex;align-self:flex-start;background:#fff5f2;border:1.5px solid #f3d9d2;
+  border-radius:999px;padding:9px 15px;font-size:12.5px;margin-top:auto;
+}
+.fees-page .fees-footnote{text-align:center;font-size:13px;color:#7a6f61}
+
+/* ---- Tables anywhere public (fees/CMS) ---- */
+.public-content .table-wrap,.public-content div:has(>table){overflow-x:auto;border-radius:18px}
+.public-content tbody tr:nth-child(even) td{background:#fffaf1}
+.public-content tbody tr:hover td{background:#fff3d6}
+.public-content th{letter-spacing:.03em}
+
+/* ---- Wings ---- */
+.public-content .public-grade-list{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  background:#fff;border:2px solid #f6e7cf;border-radius:24px;
+  padding:26px;margin:32px 0;box-shadow:0 14px 34px rgba(96,0,0,.07);
+}
+.public-content .public-grade-list b{
+  background:linear-gradient(135deg,#fff5f2,#ffe9e4);border:1.5px solid #f3d9d2;
+  color:#9f0000;border-radius:999px;padding:11px 18px;font-size:13.5px;
+  transition:transform .18s ease;
+}
+.public-content .public-grade-list b:nth-child(3n+2){background:linear-gradient(135deg,#fffaf0,#fff0cf);border-color:#f0dfc4;color:#8a5a00}
+.public-content .public-grade-list b:nth-child(3n){background:linear-gradient(135deg,#f4fbf0,#e2f2d8);border-color:#cfe8c6;color:#245c24}
+.public-content .public-grade-list b:hover{transform:translateY(-3px)}
+.public-content .grade-list:empty{display:none}
+
+/* ---- Campus life ---- */
+.campus-life-page .campus-banner img{transition:transform .4s ease}
+.campus-life-page .campus-banner:hover img{transform:scale(1.02)}
+.campus-life-page>p{font-size:15.5px;line-height:1.85;color:var(--ink-soft,#3d3833);max-width:820px}
+
+/* ---- 404 ---- */
+.public-content[style*="text-align: center"]{padding-top:64px;padding-bottom:72px}
+.public-content[style*="text-align: center"] h1{font-size:clamp(44px,7vw,72px)}
+.public-content[style*="text-align: center"] p{margin-left:auto;margin-right:auto}
+.public-content[style*="text-align: center"] p:last-child{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px;
+  background:none;border:0;padding:0;max-width:none;
+}
+
+/* ---- Dynamic CMS pages ---- */
+.builder-features article,.builder-gallery figure{
+  border:2px solid #f6e7cf;border-radius:20px;background:#fff;
+  box-shadow:0 10px 26px rgba(96,0,0,.06);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.builder-features article:hover,.builder-gallery figure:hover{
+  transform:translateY(-5px);box-shadow:0 20px 42px rgba(96,0,0,.12);
+}
+.builder-gallery img{border-radius:14px;transition:transform .4s ease}
+.builder-gallery figure{overflow:hidden;padding:12px;margin:0}
+.builder-gallery figure:hover img{transform:scale(1.05)}
+.builder-cta{
+  background:radial-gradient(480px 240px at 100% -60px,rgba(255,220,129,.30),transparent 65%),
+    linear-gradient(120deg,#600000,#c00000 60%,#307030 140%);
+  border-radius:28px;color:#fff;text-align:center;
+}
+.builder-cta h2,.builder-cta p{color:#fff}
+.builder-button{
+  display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+  padding:14px 24px;font-weight:800;transition:transform .18s ease;
+}
+.builder-button:hover{transform:translateY(-2px);text-decoration:none}
+.builder-image-wrap figure img{border-radius:24px;border:4px solid #fff;box-shadow:0 20px 48px rgba(96,0,0,.14)}
+
+/* ---- Staff login / setup / reset presentation ---- */
+.staff-login{
+  background:
+    radial-gradient(560px 320px at 100% -60px,rgba(230,154,0,.22),transparent 65%),
+    radial-gradient(480px 300px at 0 110%,rgba(48,112,48,.16),transparent 65%),
+    linear-gradient(150deg,#fff8ec,var(--cream,#fffaf1) 55%,#eef6e9);
+  padding:28px 18px;
+}
+.staff-login .login-card{
+  border:2px solid #f6e7cf;border-radius:30px;padding:42px clamp(26px,5vw,44px);
+  box-shadow:0 28px 64px rgba(96,0,0,.14);text-align:left;
+}
+.staff-login .login-brand{color:var(--apple-burgundy,#600000);text-align:center}
+.staff-login .login-card h1{color:var(--apple-burgundy,#600000);font-size:clamp(30px,5vw,38px)}
+.staff-login .login-card .eyebrow{
+  display:inline-flex;background:var(--gold-soft,#fff3d6);color:#8a5a00;
+  border-radius:999px;padding:7px 13px;font-size:10.5px;font-weight:800;letter-spacing:.14em;
+}
+.staff-login .login-card label{gap:8px;font-size:13px;color:#5c5348}
+.staff-login .login-card input{
+  border:2px solid #ecdcc0;border-radius:14px;padding:13px 15px;min-height:50px;
+  background:#fffdf8;font-size:15px;transition:border-color .18s ease,box-shadow .18s ease;
+}
+.staff-login .login-card input:focus{
+  border-color:var(--gold,#e69a00);box-shadow:0 0 0 4px rgba(230,154,0,.18);outline:none;
+}
+.staff-login .login-card .primary-btn{
+  background:linear-gradient(135deg,#d90404,var(--apple-burgundy,#600000));
+  color:#fff;border:0;border-radius:999px;padding:15px 24px;font-weight:800;
+  min-height:52px;box-shadow:0 14px 30px rgba(192,0,0,.28);
+  transition:transform .18s ease;
+}
+.staff-login .login-card .primary-btn:hover{transform:translateY(-2px)}
+.staff-login .login-card .primary-btn:disabled{opacity:.65;cursor:wait;transform:none}
+.staff-login .login-home{align-self:flex-start}
+
+/* ---- Dark theme ---- */
+html[data-theme="dark"] .public-content .public-cards article a,
+html[data-theme="dark"] .public-content .public-article a{background:#2a2126;border-color:#4a343c;color:#ffb3a7}
+html[data-theme="dark"] .public-content .public-cards:empty+p,
+html[data-theme="dark"] .public-content .staff-grid:empty+p,
+html[data-theme="dark"] .public-content>h1+p:last-child{background:#20262d;border-color:#343c45;color:#c3c9d1}
+html[data-theme="dark"] .public-content .contact-layout section,
+html[data-theme="dark"] .public-content .public-grade-list,
+html[data-theme="dark"] .builder-features article,
+html[data-theme="dark"] .builder-gallery figure{background:#20262d;border-color:#343c45}
+html[data-theme="dark"] .fees-page .fees-hero{background:linear-gradient(135deg,#1d232b,#181d24);border-color:#343c45}
+html[data-theme="dark"] .fees-page .fee-grade-card{background:#20262d;border-color:#343c45}
+html[data-theme="dark"] .fees-page .fee-lines>div:nth-child(odd){background:#262e38}
+html[data-theme="dark"] .fees-page .fee-lines b{color:#ffb3a7}
+html[data-theme="dark"] .admissions-page .step-indicator{background:#20262d;border-color:#343c45;color:#ffb3a7}
+html[data-theme="dark"] .staff-login{background:#15191e}
+html[data-theme="dark"] .staff-login .login-card{background:#1d232b;border-color:#343c45;color:#e6eaef}
+html[data-theme="dark"] .staff-login .login-card h1{color:#ffb3a7}
+html[data-theme="dark"] .staff-login .login-card input{background:#20262d;border-color:#343c45;color:#e6eaef}
+html[data-theme="dark"] .public-content tbody tr:nth-child(even) td{background:#262e38}
+html[data-theme="dark"] .public-content tbody tr:hover td{background:#2e3742}
+
+@media(max-width:760px){
+  .public-content .public-form{padding:26px 20px}
+  .public-content .contact-layout section{padding:24px 20px}
+  .public-content .gallery-grid img,.public-content .gallery-grid video{height:190px}
+  .admissions-page .form-actions{flex-direction:column-reverse;align-items:stretch}
+  .admissions-page .form-actions .primary-btn{margin-left:0;justify-content:center}
+  .admissions-page .form-actions .outline-btn{justify-content:center}
+  .public-content .public-grade-list{padding:20px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .public-content .public-cards article>img,.public-content .gallery-grid img,
+  .campus-life-page .campus-banner img,.builder-gallery img,
+  .admissions-page .step-indicator:after{transition:none}
+  .public-content .public-cards article:hover>img,
+  .public-content .gallery-grid figure:hover img,
+  .campus-life-page .campus-banner:hover img,
+  .builder-gallery figure:hover img{transform:none}
+}

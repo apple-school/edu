@@ -18,7 +18,7 @@
 .feat-eyebrow {
   display: inline-flex; align-items: center; gap: 7px;
   background: var(--gold-soft, #fff3d6); color: #8a5a00;
-  font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  font-size: 11.5px; font-weight: 800; letter-spacing: .02em; text-transform: none;
   padding: 7px 13px; border-radius: 999px;
 }
 .feat-prewrap { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -160,7 +160,7 @@ button.feat-chip.active {
   box-shadow: 0 10px 24px rgba(96, 0, 0, .07);
 }
 .feat-seat-chip b { font-size: 30px; line-height: 1; color: var(--apple-burgundy, #600000); }
-.feat-seat-chip small { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #8a7a63; }
+.feat-seat-chip small { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; text-transform: none; color: #8a7a63; }
 .feat-seat-chip-left { border-color: #cfe8c6; background: linear-gradient(150deg, #fff, #eef7e8); }
 .feat-seat-chip-left b { color: var(--apple-green, #307030); }
 .feat-seat-chip-full { border-color: #f3c6b8; background: linear-gradient(150deg, #fff, #fff1ec); }
@@ -285,7 +285,7 @@ button.feat-chip.active {
 /* Result / detail meta list */
 .feat-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 26px; margin: 20px 0 0; }
 .feat-meta div { border-top: 2px solid #f6e7cf; padding-top: 11px; }
-.feat-meta dt { font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #8a7a63; margin-bottom: 4px; }
+.feat-meta dt { font-size: 11.5px; font-weight: 800; letter-spacing: .02em; text-transform: none; color: #8a7a63; margin-bottom: 4px; }
 .feat-meta dd { margin: 0; font-size: 15.5px; font-weight: 700; color: var(--ink-soft, #3d3833); overflow-wrap: anywhere; }
 
 /* ---------- Tables ---------- */
@@ -298,7 +298,7 @@ button.feat-chip.active {
 .feat-table th, .feat-table td { text-align: left; padding: 13px 20px; vertical-align: top; line-height: 1.6; }
 .feat-table thead th {
   background: linear-gradient(180deg, #fff8ea, #fff3d6); color: #7a5200;
-  font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase;
+  font-size: 11.5px; letter-spacing: .02em; text-transform: none;
   border-bottom: 2px solid #f0dfc4; white-space: nowrap;
 }
 .feat-table tbody tr { border-bottom: 1px solid #f6e7cf; color: var(--ink-soft, #3d3833); }

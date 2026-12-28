@@ -36,10 +36,10 @@ export default function NotificationCenter() {
       if("Notification" in window && Notification.permission==="granted") new Notification(title,{body});
     };
     const channel=sb.channel("apple-school-live-alerts")
-      .on("postgres_changes",{event:"INSERT",schema:"public",table:"notices"},payload=>{
+      .on("postgres_changes",{event:"*",schema:"public",table:"notices"},payload=>{
         const row=payload.new as any;if(row?.is_published)announce(row.title||"New school notice",row.category||"A new notice has been published.","/notices");
       })
-      .on("postgres_changes",{event:"INSERT",schema:"public",table:"events"},payload=>{
+      .on("postgres_changes",{event:"*",schema:"public",table:"events"},payload=>{
         const row=payload.new as any;if(row?.is_published)announce(row.title||"New school event",row.category||"A new event has been added.","/calendar");
       }).subscribe();
     return()=>{active=false;void sb.removeChannel(channel);};

@@ -94,7 +94,7 @@ export default function Home() {
         <h1>{copy("home.hero.title",section("welcome")?.title??"A Brighter Future Begins At Apple.")}</h1>
         <p>{copy("home.hero.description",section("welcome")?.content?.description??"Where curiosity is nurtured, confidence grows, and every learner finds room to shine.")}</p>
         <div className="hero-actions"><a className="primary-btn" href={contentHref("home.hero.primary_button","/admissions")}>{copy("home.hero.primary_button","Apply For Admission")} <ArrowRight size={17}/></a><a className="text-btn" href={contentHref("home.hero.secondary_button","#wings")}>{copy("home.hero.secondary_button","Explore Our Wings")} <ChevronRight size={17}/></a></div>
-        <a className="hostel-chip" href={sitePath("/#hostel")}><BedDouble size={15} aria-hidden="true"/> {copy("home.hero.hostel_chip","Apple Hostel — Only 5 Seats Left")} <ArrowRight size={14} aria-hidden="true"/></a>
+        <a className="hostel-chip" href={sitePath("/#hostel")}><BedDouble size={15} aria-hidden="true"/><span>{copy("home.hero.hostel_chip","Apple Hostel — Only 5 Seats Left")}</span><ArrowRight size={14} aria-hidden="true"/></a>
         <div className="hero-proof"><span><b>Two</b><small>Learning Pathways</small></span><span><b>PG–10</b><small>Learning Journey</small></span><span><b>One</b><small>Apple Family</small></span></div>{activeSlide ? <ul className="grade-pills" aria-label="Grades from Playgroup to Ten">{["Playgroup","Nursery","L.K.G","U.K.G","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"].map((grade,index)=><li key={grade} className={`grade-pill tone-${index%5}`}>{grade}</li>)}</ul> : <p className="sr-only">Grades from Playgroup to Ten.</p>}
       </div>
       <div className="hero-art">

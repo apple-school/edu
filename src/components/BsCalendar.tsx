@@ -16,6 +16,7 @@ type CalendarEntry = {
   color: string;
   source: EntrySource;
   location?: string | null;
+  is_published?: boolean;
 };
 const months = ["वैशाख / Baisakh","जेठ / Jestha","असार / Ashadh","साउन / Shrawan","भदौ / Bhadra","असोज / Ashwin","कार्तिक / Kartik","मंसिर / Mangsir","पुष / Poush","माघ / Magh","फागुन / Falgun","चैत / Chaitra"];
 const weekdays = ["आइत","सोम","मंगल","बुध","बिही","शुक्र","शनि"];
@@ -79,7 +80,8 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     if(calendarRows.error||eventRows.error) setLoadError("Some calendar entries could not be loaded. Please refresh the page.");
     const holidayEntries=(calendarRows.data??[]).filter((e:{is_published?:boolean})=>canManage||e.is_published!==false).map((e:any)=>({
       id:String(e.day),day:String(e.day),title:e.title,description:e.description,
-      day_type:e.day_type,is_holiday:e.is_holiday,color:e.color||palette.holiday,source:"holiday" as EntrySource
+      day_type:e.day_type,is_holiday:e.is_holiday,color:e.color||palette.holiday,source:"holiday" as EntrySource,
+      is_published:e.is_published!==false
     }));
     const eventEntries=(eventRows.data??[]).map((e:any)=>({
       id:e.id,day:kathmanduDay(e.starts_at),title:e.title,description:e.description,
@@ -147,6 +149,16 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     if(result.error)setError(result.error.message);else await load();
   }
 
+  const unpublished = entries.filter(e=>e.source==="holiday"&&e.is_published===false);
+  async function publishEntries(list:CalendarEntry[]) {
+    const sb=createClient();if(!sb||!canManage||!list.length)return;
+    setBusy(true);setError("");
+    const {error:err}=await sb.from("school_calendar_days")
+      .update({is_published:true}).in("day",list.map(e=>e.day));
+    if(err)setError(err.message);else await load();
+    setBusy(false);
+  }
+
   return <section className="bs-calendar">
     <div className="calendar-head">
       <div className="calendar-title"><span className="eyebrow">Apple International School · School Year</span><h2>{`Apple Calendar ${year}`}</h2><p>National festivals, public holidays, school events, examinations and parent meetings.</p></div>
@@ -158,17 +170,22 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       <span><i className="dot cultural"/> Cultural / Festival</span><span><i className="dot weekend"/> Saturday</span>
     </div>
     {loadError&&<p className="calendar-error">{loadError}</p>}
+    {canManage&&unpublished.length>0&&<div className="calendar-publish-note" role="status">
+      <span>{`${unpublished.length} ${unpublished.length===1?"entry in this month is":"entries in this month are"} not published yet, so visitors cannot see ${unpublished.length===1?"it":"them"} on the public calendar.`}</span>
+      <button type="button" className="primary-btn" disabled={busy} onClick={()=>void publishEntries(unpublished)}>Publish All This Month</button>
+    </div>}
     <div className="calendar-layout">
       <aside className="calendar-detail">
         <span className="eyebrow">Selected Date</span><h3>{selectedBS}</h3><p className="ad-date">{selected}</p>
         {selectedEntries.length?selectedEntries.map(entry=><article className="calendar-entry" key={entry.source+entry.id}>
           <span className="event-pill" style={{backgroundColor:entry.color,color:"#fff"}}>{entry.is_holiday?"Public Holiday":entry.day_type.replace(/_/g," ")}</span>
           <h4>{entry.title}</h4>{entry.description&&<p>{entry.description}</p>}{entry.location&&<p>{`📍 ${entry.location}`}</p>}
-          {canManage&&<div className="entry-actions"><button onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit / Colour</button><button onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
+          {canManage&&entry.is_published===false&&<p className="unpublished-note">Not Published — Visitors Cannot See This Yet.</p>}
+          {canManage&&<div className="entry-actions">{entry.source==="holiday"&&entry.is_published===false&&<button disabled={busy} onClick={()=>void publishEntries([entry])}>Publish</button>}<button onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit / Colour</button><button onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
         </article>):<p className="muted">No school event or holiday has been scheduled for this day.</p>}
         {new Date(selected+"T12:00:00Z").getUTCDay()===6&&<p className="saturday-note">शनिबार — नियमित साप्ताहिक बिदा / Weekly Holiday</p>}
         {canManage&&<button className="primary-btn calendar-add" onClick={openNew}><Plus size={16}/> Add Event / Holiday</button>}
-        <div className="calendar-month-summary"><h4>{`${months[month-1]} ${year} — At A Glance`}</h4>{monthEntries.length?<ul>{monthEntries.map(entry=><li key={entry.source+entry.id}><button type="button" className={selected===entry.day?"active":""} onClick={()=>setSelected(entry.day)}><span className="summary-day">{(()=>{const [yy,mm,dd]=entry.day.split("-").map(Number);try{return NepaliDate.fromGregorian({year:yy,month:mm,day:dd}).day;}catch{return dd;}})()}</span><span className="summary-dot" style={{backgroundColor:entry.color}}/><span className="summary-title">{entry.title}</span></button></li>)}</ul>:<p className="muted">No holidays or events listed for this month yet.</p>}</div>
+        <div className="calendar-month-summary"><h4>{`${months[month-1]} ${year} — At A Glance`}</h4>{monthEntries.length?<ul>{monthEntries.map(entry=><li key={entry.source+entry.id}><button type="button" className={selected===entry.day?"active":""} onClick={()=>setSelected(entry.day)}><span className="summary-day">{(()=>{const [yy,mm,dd]=entry.day.split("-").map(Number);try{return NepaliDate.fromGregorian({year:yy,month:mm,day:dd}).day;}catch{return dd;}})()}</span><span className="summary-dot" style={{backgroundColor:entry.color}}/><span className="summary-title">{entry.title}{canManage&&entry.is_published===false?<small className="summary-unpublished">Not Published</small>:null}</span></button></li>)}</ul>:<p className="muted">No holidays or events listed for this month yet.</p>}</div>
       </aside>
       <div className="calendar-grid" role="grid" aria-label={`${months[month-1]} ${year}`}>
         {weekdays.map((d,i)=><div className={"weekday "+(i===6?"saturday":"")} key={d}>{d}</div>)}

@@ -410,3 +410,9 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
 
 .public-calendar-page .bs-calendar .calendar-detail{top:104px}
 @media(max-width:900px){.public-calendar-page .bs-calendar .calendar-detail{position:static}}
+
+/* Unpublished calendar entries (dashboard managers only) */
+.calendar-publish-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:14px 18px;border:2px solid #f3dfba;border-radius:16px;background:#fff7e8;color:#5b4a3a;font-size:14px;font-weight:650}
+.calendar-publish-note .primary-btn{flex:0 0 auto}
+.unpublished-note{margin:8px 0;padding:8px 12px;border-radius:10px;background:#fff3d6;color:#7a5a12;font-size:12.5px;font-weight:800}
+.summary-unpublished{display:block;margin-top:2px;color:#a16207;font-size:11px;font-weight:800}

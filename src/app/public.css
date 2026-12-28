@@ -715,7 +715,7 @@ html[data-theme="dark"] .public-content tbody tr:hover td{background:#2e3742}
 .hostel-stats .hostel-remaining b,.hostel-stats .hostel-remaining small{color:#fff}
 .hostel-progress{max-width:620px;height:16px;margin:22px auto 0;background:#f3e2c7;border-radius:999px;overflow:hidden}
 .hostel-progress>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--apple-green,#307030),#d99b32 70%,var(--apple-red,#c00000))}
-.hostel-progress-text{display:flex;justify-content:space-between;max-width:620px;margin:10px auto 0!important;font-size:13px!important;font-weight:700;color:#7a6a55!important}
+.hostel-progress-text{display:flex;justify-content:center;text-align:center;max-width:620px;margin:10px auto 0!important;font-size:13px!important;font-weight:700;color:#7a6a55!important}
 .hostel-call{margin-top:24px}
 /* Compact variant inside inner pages (admissions/facilities) */
 .hostel-compact{padding:0;margin:28px 0}

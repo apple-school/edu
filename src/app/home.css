@@ -34,3 +34,6 @@ footer{background:#171717;color:white;padding:55px clamp(18px,8vw,110px) 0}.foot
  .nav-dropdown a{padding:9px 10px;font-size:13px}
  .nav-cta{margin-top:8px}
 }
+
+.nav-group>summary:focus-visible,.nav-dropdown a:focus-visible{outline:2px solid #b00000;outline-offset:3px;border-radius:5px}
+.site-dark .nav-group>summary{color:#f5f5f5}

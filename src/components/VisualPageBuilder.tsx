@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import {createClient} from "@/lib/supabase/client";
-import PageBlocksRenderer,{PageBlock} from "@/components/PageBlocksRenderer";
+import PageBlocksRenderer,{type PageBlock} from "@/components/PageBlocksRenderer";
 import {ArrowDown,ArrowUp,Copy,Eye,GripVertical,ImagePlus,Plus,Save,Trash2,Upload} from "lucide-react";
 
 type SitePage={id:string|null;slug:string;title:string;blocks:PageBlock[];is_published:boolean;replace_home_content:boolean;show_in_navigation:boolean;sort_order:number};

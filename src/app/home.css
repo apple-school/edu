@@ -287,3 +287,95 @@ section[id]{scroll-margin-top:100px}
   .hero-eca-chip{align-self:flex-start}
 }
 @media(max-width:680px){.hero-eca-chip{font-size:12px;text-align:center}}
+
+/* ============================================================
+   Uniform spacing system (2026-12-28, owner feedback):
+   every homepage section shares one container (1280px), one
+   gutter (--page-x) and one vertical rhythm (--space-section).
+   Tokens live in globals.css :root. No double/triple gaps,
+   no section stretching wider than its neighbours.
+   ============================================================ */
+.topline,.header{padding-left:var(--page-x);padding-right:var(--page-x)}
+.nav{gap:24px}
+.hero{padding:clamp(36px,4.5vw,56px) var(--page-x) var(--space-section)}
+.wing-section,.values,.notices,.campus,.home-events{padding:var(--space-section) var(--page-x)}
+.section-heading{margin:0 auto var(--space-heading)}
+.section-heading h2,.campus h2{margin:14px 0 12px}
+.section-heading p,.campus p{margin:0}
+.hero h1{margin:18px 0 14px}
+.hero-actions{margin-top:24px;gap:14px}
+.hero-proof{margin-top:24px;gap:12px}
+.grade-pills{margin-top:16px}
+.hero-art{margin-top:32px}
+.floating-note{margin-top:16px}
+.hero-eca-chip{margin-top:14px}
+
+/* Wings */
+.wing-tabs{gap:12px;margin-bottom:24px}
+.wing-panel{max-width:none;margin:0;padding:40px;gap:var(--space-gap-lg)}
+.wing-panel h3{margin:12px 0}
+.wing-panel p{margin:0}
+.panel-link{margin-top:20px}
+.grade-list{gap:10px}
+.grade-list>span{margin-bottom:2px}
+
+/* Values */
+.values{gap:var(--space-gap)}
+.values>div{padding:var(--space-card)}
+.values h3{margin:16px 0 8px}
+.values p{margin:0}
+
+/* Notices: even columns, list rhythm from gap alone */
+.notices{grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.section-heading.left{margin:0}
+.notice-list{gap:12px}
+.notice{margin-bottom:0;padding:18px 20px}
+.all-link{margin-top:4px}
+.empty-notice{padding:24px}
+
+/* Campus: balanced columns, poster as large as the container
+   allows so its text stays readable, centred against the copy */
+.campus{grid-template-columns:.78fr 1.22fr;gap:48px;align-items:center}
+.campus>div:first-child{max-width:none}
+.campus .primary-btn{margin-top:24px}
+.campus-poster{max-width:none;width:100%;justify-self:stretch}
+.campus-poster a{display:block}
+.campus-placeholder{min-height:280px;padding:32px}
+
+/* Events */
+.home-event-list{gap:12px}
+.home-event-list article{padding:18px 20px}
+.home-event-list>a{margin-top:12px}
+
+/* Admissions CTA + footer share the same measure */
+.admissions-cta{margin:0 var(--page-x) var(--space-section);padding:40px clamp(24px,4vw,48px);gap:32px}
+.admissions-cta h2{margin:12px 0 8px}
+.admissions-cta-actions{gap:12px}
+footer{padding:56px var(--page-x) 0}
+.footer-main{gap:40px;padding-bottom:40px}
+.footer-main p{margin:12px 0 0}
+.footer-bottom{padding:20px 0;gap:16px}
+.social-links{margin-top:16px;gap:10px}
+
+@media(min-width:1200px){
+  .hero{padding:clamp(40px,4vw,56px) var(--page-x) var(--space-section);gap:48px}
+  .hero-art{padding:24px}
+  .hero h1{margin:18px 0 14px}
+}
+@media(max-width:1024px){
+  .values{grid-template-columns:repeat(2,1fr)}
+  .notices,.campus{grid-template-columns:1fr;gap:32px}
+  .campus>div:first-child{max-width:640px}
+  .footer-main{grid-template-columns:repeat(2,1fr);gap:32px}
+}
+@media(max-width:760px){
+  .hero{padding:36px var(--gutter) var(--space-section)}
+  .hero-art{margin-top:28px}
+  .wing-panel{padding:28px 24px;gap:28px}
+  .notices,.campus{gap:28px}
+  .admissions-cta{margin-left:var(--gutter);margin-right:var(--gutter);padding:32px 24px;gap:24px}
+  footer{padding-top:48px}
+}
+@media(max-width:560px){
+  .footer-main{grid-template-columns:1fr;gap:28px}
+}

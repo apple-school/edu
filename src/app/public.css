@@ -111,3 +111,174 @@ html[data-theme="dark"] .eca-clubs li{background:#262e38;color:#e6eaef;border-co
   .public-cards,.staff-grid,.gallery-grid,.leadership-grid{grid-template-columns:1fr}
   .eca-clubs li{font-size:12.5px;padding:10px 14px}
 }
+
+/* ============================================================
+   Uniform spacing system (2026-12-28, owner feedback):
+   inner public pages + ECA share the homepage tokens
+   (globals.css :root): 1280px container, --page-x gutter,
+   --space-section rhythm, --space-gap card grids,
+   --space-card card padding. Dashboard/workspace classes are
+   deliberately untouched; calendar overrides are scoped to
+   .public-calendar-page so the dashboard calendar is unchanged.
+   ============================================================ */
+.public-content{
+  width:min(var(--container),calc(100% - 2*var(--gutter)));
+  max-width:var(--container);
+  margin:32px auto 64px;
+  padding:48px clamp(24px,4vw,48px) 56px;
+}
+.public-content.admissions-page{max-width:1040px}
+.public-content>a:first-child{margin-bottom:24px}
+.public-content>.eyebrow{display:inline-flex;margin:0}
+.public-content h1{margin:16px 0 14px}
+.public-content>p{margin:0}
+.public-content>.primary-btn{margin-top:24px}
+.filter-row{gap:10px;margin:32px 0 24px}
+.public-cards,.staff-grid,.gallery-grid,.leadership-grid{gap:var(--space-gap);margin:32px 0 0}
+.public-cards article,.public-article,.staff-grid article,.leadership-grid article,.album-card{padding:var(--space-card)}
+.gallery-grid figure{padding:12px}
+.public-cards h2,.public-article h2,.staff-grid h2,.leadership-grid h2,.album-card h2{margin:12px 0 8px}
+.public-cards p,.public-article p,.staff-grid p,.leadership-grid p,.album-card p{margin:0}
+.public-cards a,.public-article a{display:inline-block;margin-top:14px}
+.public-article{margin:24px 0 0}
+.staff-grid img,.public-cards article>img,.album-card img{margin-bottom:16px}
+.gallery-grid figcaption{padding:10px 2px 2px}
+.public-grade-list{margin:32px 0 0;gap:10px}
+.public-grade-list+p{margin-top:24px}
+.notice-tag{display:inline-block}
+
+/* Forms (admissions/contact/careers) */
+.public-form{padding:32px;gap:16px;margin-top:32px}
+.public-form h2{margin:0}
+.public-form label{gap:8px}
+.form-actions{gap:12px;margin-top:8px}
+.step-indicator{margin-top:24px}
+.success-card{margin:48px auto;padding:40px}
+.contact-layout{gap:32px;margin-top:32px}
+.contact-layout section h2{margin:0 0 16px}
+.contact-layout section p{margin:0 0 14px}
+.contact-layout iframe{height:280px;margin-top:8px}
+.contact-layout .public-form{margin-top:0}
+
+/* Campus life */
+.campus-banner{margin:32px 0}
+.campus-life-page>p+.campus-banner{margin-top:32px}
+.campus-cta-cards{gap:var(--space-gap);margin-top:40px}
+.campus-cta-cards a{padding:var(--space-card);gap:8px}
+
+/* ECA: same rhythm on homepage and inside campus-life */
+.eca-section{padding:var(--space-section) var(--page-x)}
+.public-content .eca-section{padding:0;margin-top:48px}
+.eca-tabs{gap:10px;margin:0 auto 24px;justify-content:center}
+.eca-panel{max-width:1040px;margin:0 auto;padding:40px clamp(24px,4vw,48px);text-align:center}
+.eca-panel-head{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.eca-panel-head h3,.eca-panel-head p{text-align:center}
+.eca-outcome{margin:2px auto 0}
+.eca-clubs{gap:10px;margin:26px auto 0;justify-content:center}
+.eca-poster{margin:32px auto 0}
+.eca-poster figcaption{margin-top:12px}
+
+/* About (higher specificity than about.css page layer) */
+.public-content.about-page{max-width:var(--container)}
+.about-page .about-top{margin-bottom:24px}
+.about-page .about-hero{gap:var(--space-gap-lg);padding:48px}
+.about-page .about-hero h1{margin:16px 0 14px}
+.about-page .about-hero p{margin:0}
+.about-page .about-actions{gap:12px;margin-top:24px}
+.about-page .about-values{gap:var(--space-gap);margin:var(--space-gap) 0 0}
+.about-page .about-values>div{padding:var(--space-card)}
+.about-page .about-values h2{margin:12px 0 8px}
+.about-page .about-section-heading{margin:56px 0 var(--space-heading)}
+.about-page .about-section-heading h2{margin:12px 0 0}
+.about-page .public-cards{margin-top:0}
+.about-page .leadership-grid{margin:0}
+.about-page .leadership-grid article{padding:32px}
+.about-page .leadership-grid p{margin-top:14px}
+.about-page .about-bottom-grid{gap:var(--space-gap);margin-top:48px}
+.about-page .about-bottom-grid article{padding:var(--space-card)}
+.about-page .about-bottom-grid h2{margin:12px 0 8px}
+.about-page .about-bottom-grid p{margin:0}
+
+/* Fees */
+.public-content.fees-page{max-width:var(--container)}
+.fees-page .fees-hero{padding:40px;margin-bottom:32px}
+.fees-page .fees-hero h1{margin:16px 0 14px}
+.fees-page .fees-hero p{margin:0}
+.fees-page .fee-note{margin-top:16px;padding:10px 14px}
+.fees-page .fee-grade-grid{gap:var(--space-gap)}
+.fees-page .fee-grade-card{padding:24px}
+.fees-page .fee-grade-card h2{margin:14px 0}
+.fees-page .fee-lines{gap:10px;margin-bottom:16px}
+.fees-page .fee-empty{padding:16px;margin-bottom:16px}
+.fees-page .fees-footnote{margin-top:24px}
+
+/* Admissions form card */
+.admissions-page .admission-form{padding:32px;margin-top:24px}
+.admissions-page .success-card a{margin-top:20px}
+
+/* Public calendar page (dashboard calendar untouched) */
+.public-calendar-page{padding:0 var(--gutter) 64px}
+.public-calendar-page>header{max-width:var(--container);height:72px}
+.public-calendar-page .calendar-intro{max-width:var(--container);margin:32px auto 24px;padding:40px}
+.public-calendar-page .calendar-intro h1{margin:12px 0 8px}
+.public-calendar-page .calendar-intro>div{margin-top:20px;gap:10px}
+.public-calendar-page .bs-calendar{max-width:var(--container);padding:32px}
+.public-calendar-page .calendar-head{margin-bottom:24px;gap:20px}
+.public-calendar-page .calendar-legend{gap:16px;margin:0 0 24px}
+.public-calendar-page .calendar-layout{gap:var(--space-gap)}
+.public-calendar-page .calendar-grid{gap:6px}
+.public-calendar-page .calendar-detail{padding:24px}
+.public-calendar-page>footer{max-width:var(--container);margin:24px auto 0}
+
+/* CMS page-builder / dynamic pages: same container + gutter.
+   Vertical block padding stays CMS-chosen (compact/normal/spacious). */
+.dynamic-school-page>header,.dynamic-school-page>footer{padding:18px var(--page-x)}
+.builder-block{padding-left:var(--page-x)!important;padding-right:var(--page-x)!important}
+.builder-inner{width:min(var(--container),100%)}
+.builder-hero-inner{gap:var(--space-gap-lg)}
+.builder-copy h1{margin:14px 0}
+.builder-copy p,.builder-text p,.builder-feature-heading p,.builder-cta p{margin:0}
+.builder-button{margin-top:20px}
+.builder-text h2,.builder-image-wrap h2,.builder-feature-heading h2,.builder-cta h2{margin:12px 0}
+.builder-features,.builder-gallery{gap:var(--space-gap);margin-top:32px}
+.builder-features article{padding:24px}
+.builder-features h3{margin:14px 0 8px}
+.builder-feature-cover{margin-bottom:24px}
+.builder-image-wrap figure{margin-top:20px}
+.builder-gallery figcaption{margin-top:8px}
+.dynamic-page-message{padding:var(--space-section) var(--gutter)}
+
+@media(max-width:900px){
+  .public-content{padding:40px 28px 48px}
+  .about-page .about-hero{grid-template-columns:1fr;gap:32px;padding:36px 28px}
+  .contact-layout{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:760px){
+  .public-content{width:calc(100% - 2*var(--gutter));margin:20px auto 48px;padding:32px 22px 40px}
+  .public-cards,.staff-grid,.gallery-grid,.leadership-grid{margin-top:28px}
+  .public-form{padding:26px 22px}
+  .eca-section{padding:var(--space-section) var(--gutter)}
+  .public-content .eca-section{margin-top:40px}
+  .eca-panel{padding:28px 22px}
+  .campus-cta-cards{margin-top:32px}
+  .about-page .about-section-heading{margin:44px 0 28px}
+  .about-page .about-bottom-grid{margin-top:36px}
+  .fees-page .fees-hero{padding:32px 24px}
+  .public-calendar-page{padding:0 var(--gutter) 48px}
+  .public-calendar-page .calendar-intro{margin-top:24px;padding:32px 24px}
+  .public-calendar-page .bs-calendar{padding:20px}
+  .builder-hero-inner{gap:28px}
+}
+@media(max-width:480px){
+  .public-content{padding:28px 18px 36px}
+  .public-form{padding:24px 18px}
+  .success-card{padding:28px 22px;margin:32px auto}
+}
+
+.public-content section>h2{margin:20px 0 0}
+.public-cards article>b{display:inline-block;margin-top:12px}
+@media(max-width:480px){
+  .admissions-page .admission-form{padding:24px 18px}
+  .about-page .leadership-grid article{padding:24px}
+  .about-page .about-hero{padding:30px 22px}
+}

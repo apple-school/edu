@@ -1,2 +1,4 @@
+"use client";
+import {useSiteContent} from "@/lib/site-content";
 import { sitePath } from "@/lib/paths";
 export default function CampusLifePage() { const {text:txt}=useSiteContent(); return <main style={{maxWidth:900,margin:"4rem auto",padding:"1.5rem"}}><a href={sitePath("/")}>← Home</a><h1>{txt("campus.title","Campus Life at Apple")}</h1><p>{txt("campus.intro","Explore academics, creative arts, sports, leadership, life skills, culture and health-awareness activities.")}</p><p>{txt("campus.details","Students take part in academic clubs, creative arts, sports, leadership, practical life skills, cultural heritage and health-awareness activities.")}</p><p><a href={sitePath("/facilities")}>Explore our facilities →</a> · <a href={sitePath("/gallery")}>View school gallery →</a></p></main>; }

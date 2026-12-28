@@ -18,14 +18,12 @@ export const editorGroups: EditorGroup[] = [
  {id:"hostel-hours",title:"School Hours & Apple Hostel",help:"Update School Hours And Apple Hostel Seats. Seats Left Is Calculated Automatically.",preview:"/#hostel",keywords:"hostel seats hours timing settled remaining bed",fields:[
   {"id": "content:school.hours_label", "label": "School Hours Heading", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "text", "def": "School Hours", "source": "content", "key": "school.hours_label", "page": "school"},
   {"id": "content:school.hours", "label": "School Hours Text", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "text", "def": "Monday–Friday · 9:20 AM – 3:20 PM", "source": "content", "key": "school.hours", "page": "school"},
-  {"id": "content:notifications.office_email", "label": "Notification Email Address", "help": "Admission, Contact And Job Application Emails Are Sent To This Address. Leave Empty To Use The School Email.", "type": "text", "def": "", "source": "content", "key": "notifications.office_email", "page": "school"},
-  {"id": "content:hostel.total", "label": "Apple Hostel Total Seats", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "number", "def": "40", "source": "content", "key": "hostel.total", "page": "hostel"},
-  {"id": "content:hostel.settled", "label": "Apple Hostel Seats Already Settled", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "number", "def": "35", "source": "content", "key": "hostel.settled", "page": "hostel"},
+  {"id": "content:notifications.office_email", "label": "Notification Email Address", "help": "Admission, contact and job application emails are sent here. Leave empty to use the school email. Must be a valid email address if filled.", "type": "text", "def": "", "source": "content", "key": "notifications.office_email", "page": "school"},
+  {"id": "content:hostel.total", "label": "Apple Hostel Total Seats", "help": "Total Apple Hostel seats. Seats Left, the homepage hostel chip and the menu badge are calculated automatically from total minus settled — you do not type those numbers anywhere else.", "type": "number", "def": "40", "source": "content", "key": "hostel.total", "page": "hostel"},
+  {"id": "content:hostel.settled", "label": "Apple Hostel Seats Already Settled", "help": "Seats already settled. Must be a whole number from 0 up to the total seats. Seats Left updates automatically everywhere.", "type": "number", "def": "35", "source": "content", "key": "hostel.settled", "page": "hostel"},
   {"id": "content:hostel.title", "label": "Apple Hostel Heading", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "text", "def": "Apple Hostel — Limited Seats", "source": "content", "key": "hostel.title", "page": "hostel"},
   {"id": "content:hostel.description", "label": "Apple Hostel Description", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "textarea", "def": "Apple Hostel places are limited and filling fast. Please contact the school office to reserve a seat for your child.", "source": "content", "key": "hostel.description", "page": "hostel"},
-  {"id": "content:home.hero.hostel_chip", "label": "Hero Hostel Chip", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "text", "def": "Apple Hostel — Only 5 Seats Left", "source": "content", "key": "home.hero.hostel_chip", "page": "home"},
   {"id": "content:home.nav.hostel", "label": "Nav Hostel", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "text", "def": "Apple Hostel", "source": "content", "key": "home.nav.hostel", "page": "home"},
-  {"id": "content:home.nav.hostel_badge", "label": "Nav Hostel Badge", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "text", "def": "5 Seats Left", "source": "content", "key": "home.nav.hostel_badge", "page": "home"},
   {"id": "content:hostel.badge", "label": "Seats Left Badge Text", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "text", "def": "Seats Left", "source": "content", "key": "hostel.badge", "page": "hostel"},
   {"id": "content:hostel.cta", "label": "Apple Hostel Call Button Text", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "text", "def": "Call The Office To Reserve", "source": "content", "key": "hostel.cta", "page": "hostel"},
   {"id": "content:hostel.eyebrow", "label": "Eyebrow", "help": "Shown In The Apple Hostel Section, The Homepage Hostel Chip And The Footer School Hours.", "type": "text", "def": "A Main Part Of Our School", "source": "content", "key": "hostel.eyebrow", "page": "hostel"},
@@ -37,7 +35,7 @@ export const editorGroups: EditorGroup[] = [
  {id:"admissions-session",title:"Admissions Session 2084",help:"Update The New Admission Session Message, Class Capacity And Closed Classes Note.",preview:"/admissions",keywords:"admission session 2084 seats capacity closed apply",fields:[
   {"id": "content:admissions.session_eyebrow", "label": "Session Eyebrow", "help": "Shown On The Admissions Page Session Band And The Admissions Call-To-Action Band On Every Page.", "type": "text", "def": "Admissions Open — Session 2084", "source": "content", "key": "admissions.session_eyebrow", "page": "admissions"},
   {"id": "content:admissions.session_title", "label": "Session Title", "help": "Shown On The Admissions Page Session Band And The Admissions Call-To-Action Band On Every Page.", "type": "text", "def": "Few Seats Left For Session 2084", "source": "content", "key": "admissions.session_title", "page": "admissions"},
-  {"id": "content:admissions.class_capacity", "label": "Seats In Each Class (Class Capacity)", "help": "Shown On The Admissions Page Session Band And The Admissions Call-To-Action Band On Every Page.", "type": "number", "def": "36", "source": "content", "key": "admissions.class_capacity", "page": "admissions"},
+  {"id": "content:admissions.class_capacity", "label": "Seats In Each Class (Class Capacity)", "help": "Whole number from 1 to 200. This updates the Seats Per Class chip. Sentences below that mention 36 are separate text fields — update those words too if the capacity changes.", "type": "number", "def": "36", "source": "content", "key": "admissions.class_capacity", "page": "admissions"},
   {"id": "content:admissions.session_description", "label": "Session Description", "help": "Shown On The Admissions Page Session Band And The Admissions Call-To-Action Band On Every Page.", "type": "textarea", "def": "Every class has a capacity of 36 seats. Some classes are already closed for the new admission session 2084, and only a few seats are available in other classes — please apply early.", "source": "content", "key": "admissions.session_description", "page": "admissions"},
   {"id": "content:home.cta.eyebrow", "label": "Cta Eyebrow", "help": "Shown On The Admissions Page Session Band And The Admissions Call-To-Action Band On Every Page.", "type": "text", "def": "Admissions Open — Session 2084", "source": "content", "key": "home.cta.eyebrow", "page": "home"},
   {"id": "content:home.cta.title", "label": "Admissions Band Heading", "help": "Shown On The Admissions Page Session Band And The Admissions Call-To-Action Band On Every Page.", "type": "text", "def": "Ready To Join The Apple Family?", "source": "content", "key": "home.cta.title", "page": "home"},
@@ -91,8 +89,8 @@ export const editorGroups: EditorGroup[] = [
   {"id": "settings:seasonal_banner_url", "label": "Homepage Campus Banner Image", "help": "Shown In The Homepage Campus Section. Upload A New Image Or Paste An Image Link.", "type": "image", "def": "", "source": "settings", "key": "seasonal_banner_url", "bucket": "banners"},
  ]},
  {id:"about",title:"About Us & Leadership",help:"Edit Principal And Coordinator Names And Messages, Mission, Vision And About Page Text.",preview:"/about",keywords:"principal coordinator mission vision history values leadership",fields:[
-  {"id": "content:about.principal.name", "label": "Principal Name", "help": "Shown On The About Us Page.", "type": "text", "def": "Tulasi Ram Kharel", "source": "content", "key": "about.principal.name", "page": "about"},
-  {"id": "content:about.coordinator.name", "label": "Coordinator Name", "help": "Shown On The About Us Page.", "type": "text", "def": "Hari Prasad Adhikari", "source": "content", "key": "about.coordinator.name", "page": "about"},
+  {"id": "content:about.principal.name", "label": "Principal Name", "help": "Shown on the About page. Clear it and save to restore the saved Principal name from school settings.", "type": "text", "def": "Tulasi Ram Kharel", "source": "content", "key": "about.principal.name", "page": "about"},
+  {"id": "content:about.coordinator.name", "label": "Coordinator Name", "help": "Shown on the About page. Clear it and save to restore the saved Coordinator name from school settings.", "type": "text", "def": "Hari Prasad Adhikari", "source": "content", "key": "about.coordinator.name", "page": "about"},
   {"id": "content:about.coordinator.message", "label": "Coordinator Message", "help": "Shown On The About Us Page.", "type": "text", "def": "Our coordinator's message will be shared here soon.", "source": "content", "key": "about.coordinator.message", "page": "about"},
   {"id": "content:about.affiliations.heading", "label": "Affiliations Heading", "help": "Shown On The About Us Page.", "type": "text", "def": "Our School Community", "source": "content", "key": "about.affiliations.heading", "page": "about"},
   {"id": "content:about.affiliations.label", "label": "Affiliations Label", "help": "Shown On The About Us Page.", "type": "text", "def": "Affiliations", "source": "content", "key": "about.affiliations.label", "page": "about"},
@@ -230,20 +228,20 @@ export const editorGroups: EditorGroup[] = [
   {"id": "content:calendar.entry_types", "label": "Calendar Entry Types List", "help": "Easier: Dashboard → Calendar → Manage Entry Types — add, rename, recolour and reorder choices there. This box holds the same list as text: one type per block with id, label_en, label_ne and colour. Keep the holiday id. Shown In The Calendar Legend And Add Entry Choices.", "type": "textarea", "def": "[\n {\n  \"id\": \"holiday\",\n  \"label_en\": \"Public / School Holiday\",\n  \"label_ne\": \"सार्वजनिक / विद्यालय बिदा\",\n  \"colour\": \"#dc2626\"\n },\n {\n  \"id\": \"event\",\n  \"label_en\": \"School Event\",\n  \"label_ne\": \"विद्यालय कार्यक्रम\",\n  \"colour\": \"#16a34a\"\n },\n {\n  \"id\": \"exam\",\n  \"label_en\": \"Examination\",\n  \"label_ne\": \"परीक्षा\",\n  \"colour\": \"#d97706\"\n },\n {\n  \"id\": \"ptm\",\n  \"label_en\": \"Parent–Teacher Meeting\",\n  \"label_ne\": \"अभिभावक–शिक्षक बैठक\",\n  \"colour\": \"#2563eb\"\n },\n {\n  \"id\": \"sports\",\n  \"label_en\": \"Sports\",\n  \"label_ne\": \"खेलकुद\",\n  \"colour\": \"#0891b2\"\n },\n {\n  \"id\": \"cultural\",\n  \"label_en\": \"Cultural Programme\",\n  \"label_ne\": \"सांस्कृतिक कार्यक्रम\",\n  \"colour\": \"#9333ea\"\n },\n {\n  \"id\": \"meeting\",\n  \"label_en\": \"Meeting\",\n  \"label_ne\": \"बैठक\",\n  \"colour\": \"#4f46e5\"\n },\n {\n  \"id\": \"working_day\",\n  \"label_en\": \"Working Day\",\n  \"label_ne\": \"कार्य दिन\",\n  \"colour\": \"#64748b\"\n }\n]", "source": "content", "key": "calendar.entry_types", "page": "calendar"},
  ]},
  {id:"branding",title:"School Details, Logo & Colours",help:"Edit School Name, Address, Phones, Email, Logo, Social Links, Colours And Theme.",preview:"/",keywords:"logo favicon phone email address maps directions location facebook instagram tiktok social colour theme branding banner",fields:[
-  {"id": "settings:school_name", "label": "School Name", "help": "Shown In The Header, Footer, About Page And Browser Title.", "type": "text", "def": "Apple International School", "source": "settings", "key": "school_name"},
-  {"id": "content:school.motto", "label": "School Motto", "help": "Shown On Its Own Line Under The School Name In The Footer And On The About Page. The School Name And Motto Always Appear On Two Separate Lines.", "type": "text", "def": "Education For Fruitful Life", "source": "content", "key": "school.motto", "page": "home"},
-  {"id": "settings:address", "label": "School Address", "help": "Shown In The Top Bar, Footer And Contact Page.", "type": "text", "def": "Gairigaun, Tinkune, Kathmandu, Nepal", "source": "settings", "key": "address"},
-  {"id": "content:school.maps_link", "label": "Google Maps Link", "help": "Opens When Parents Tap The School Address Or Get Directions In The Footer, Top Bar And Contact Page. Paste The Google Maps Share Link For The School. Clear It To Restore The School Map Link.", "type": "text", "def": "https://maps.app.goo.gl/TpTEo5ecFe7P6YwM6", "source": "content", "key": "school.maps_link", "page": "home"},
-  {"id": "settings:phone_primary", "label": "Main Phone Number", "help": "Shown In The Footer And Contact Page.", "type": "text", "def": "01-4112415", "source": "settings", "key": "phone_primary"},
-  {"id": "settings:phone_secondary", "label": "Mobile / WhatsApp Phone Number", "help": "Shown In The Top Bar, Footer, Admissions Band And Apple Hostel Call Button.", "type": "text", "def": "+977 9861371371", "source": "settings", "key": "phone_secondary"},
-  {"id": "settings:email", "label": "School Email Address", "help": "Shown In The Top Bar, Footer And Contact Page.", "type": "text", "def": "appleschoolkathmandu@gmail.com", "source": "settings", "key": "email"},
+  {"id": "settings:school_name", "label": "School Name", "help": "Shown in the header and footer. Clear it and save to restore: Apple International School.", "type": "text", "def": "Apple International School", "source": "settings", "key": "school_name"},
+  {"id": "content:school.motto", "label": "School Motto", "help": "Shown on its own line under the school name. Clear it and save to restore the default motto: Education For Fruitful Life.", "type": "text", "def": "Education For Fruitful Life", "source": "content", "key": "school.motto", "page": "home"},
+  {"id": "settings:address", "label": "School Address", "help": "Shown in the top bar, footer and contact page. Clear it and save to restore the default address.", "type": "text", "def": "Gairigaun, Tinkune, Kathmandu, Nepal", "source": "settings", "key": "address"},
+  {"id": "content:school.maps_link", "label": "Google Maps Link", "help": "Paste the Google Maps share link (must start with https://). Clear it and save to restore the school default map link.", "type": "text", "def": "https://maps.app.goo.gl/TpTEo5ecFe7P6YwM6", "source": "content", "key": "school.maps_link", "page": "home"},
+  {"id": "settings:phone_primary", "label": "Main Phone Number", "help": "Shown in the footer and contact page. Clear it and save to restore the default number.", "type": "text", "def": "01-4112415", "source": "settings", "key": "phone_primary"},
+  {"id": "settings:phone_secondary", "label": "Mobile / WhatsApp Phone Number", "help": "Shown in the top bar, footer and call buttons. Clear it and save to restore the default number.", "type": "text", "def": "+977 9861371371", "source": "settings", "key": "phone_secondary"},
+  {"id": "settings:email", "label": "School Email Address", "help": "Shown in the top bar, footer and contact page. Clear it and save to restore the default school email.", "type": "text", "def": "appleschoolkathmandu@gmail.com", "source": "settings", "key": "email"},
   {"id": "settings:logo_url", "label": "School Logo", "help": "Shown In The Header, Footer, Admissions Band And Staff Login. Upload A New Logo Or Paste An Image Link.", "type": "image", "def": "", "source": "settings", "key": "logo_url", "bucket": "branding"},
   {"id": "settings:favicon_url", "label": "Browser Tab Icon (Favicon)", "help": "The Small Icon Shown In The Browser Tab.", "type": "image", "def": "", "source": "settings", "key": "favicon_url", "bucket": "branding"},
   {"id": "settings:footer_text", "label": "Footer Short Text", "help": "Optional Short Text Shown In The Footer Under The School Name And Motto.", "type": "textarea", "def": "A joyful place to learn, grow and discover.", "source": "settings", "key": "footer_text"},
-  {"id": "social:Facebook", "label": "Facebook Page Link", "help": "Shown Beside Instagram In The Footer And On The Contact Page. Clear It To Restore The School Facebook Page.", "type": "text", "def": "https://www.facebook.com/ourappleourpride/", "source": "social", "key": "Facebook"},
-  {"id": "social:Instagram", "label": "Instagram Page Link", "help": "Shown Beside Facebook In The Footer And On The Contact Page. Clear It To Restore The School Instagram Page.", "type": "text", "def": "https://www.instagram.com/appleinternational.school/", "source": "social", "key": "Instagram"},
-  {"id": "social:TikTok", "label": "TikTok Page Link", "help": "Shown Beside Facebook And Instagram In The Footer And On The Contact Page. Clear It To Restore The School TikTok Page.", "type": "text", "def": "https://www.tiktok.com/@appleintl.school", "source": "social", "key": "TikTok"},
-  {"id": "social:YouTube", "label": "YouTube Page Link", "help": "Shown As A YouTube Link In The Footer. Leave Empty To Hide.", "type": "text", "def": "", "source": "social", "key": "YouTube"},
+  {"id": "social:Facebook", "label": "Facebook Page Link", "help": "Paste the full Facebook page link (must start with https://). Clear it and save to restore the school Facebook page.", "type": "text", "def": "https://www.facebook.com/ourappleourpride/", "source": "social", "key": "Facebook"},
+  {"id": "social:Instagram", "label": "Instagram Page Link", "help": "Paste the full Instagram link (must start with https://). Clear it and save to restore the school Instagram page.", "type": "text", "def": "https://www.instagram.com/appleinternational.school/", "source": "social", "key": "Instagram"},
+  {"id": "social:TikTok", "label": "TikTok Page Link", "help": "Paste the full TikTok link (must start with https://). Clear it and save to restore the school TikTok page.", "type": "text", "def": "https://www.tiktok.com/@appleintl.school", "source": "social", "key": "TikTok"},
+  {"id": "social:YouTube", "label": "YouTube Page Link", "help": "Paste the full YouTube link (must start with https://), or leave empty to hide YouTube.", "type": "text", "def": "", "source": "social", "key": "YouTube"},
   {"id": "settings:primary_color", "label": "Main Colour", "help": "The Main Website Colour.", "type": "color", "def": "#C00000", "source": "settings", "key": "primary_color"},
   {"id": "settings:secondary_color", "label": "Second Colour", "help": "The Second Website Colour.", "type": "color", "def": "#307030", "source": "settings", "key": "secondary_color"},
   {"id": "settings:accent_color", "label": "Accent Colour", "help": "The Accent Website Colour.", "type": "color", "def": "#E69A00", "source": "settings", "key": "accent_color"},
@@ -259,7 +257,7 @@ export const editorGroups: EditorGroup[] = [
  ]},
  {id:"whatsapp",title:"WhatsApp Chat Button",help:"Show A Floating WhatsApp Button So Parents Can Message The School Office Easily.",preview:"/",keywords:"whatsapp chat message phone contact",fields:[
   {"id": "content:whatsapp.enabled", "label": "Show WhatsApp Button", "help": "Turn On To Show The Floating WhatsApp Chat Button On Every Public Page.", "type": "toggle", "def": "true", "source": "content", "key": "whatsapp.enabled", "page": "whatsapp"},
-  {"id": "content:whatsapp.number", "label": "WhatsApp Number", "help": "The School WhatsApp Number With Country Code, For Example +977 9861371371.", "type": "text", "def": "+977 9861371371", "source": "content", "key": "whatsapp.number", "page": "whatsapp"},
+  {"id": "content:whatsapp.number", "label": "WhatsApp Number", "help": "The school WhatsApp number with country code, for example +977 9861371371. Digits, spaces and + only.", "type": "text", "def": "+977 9861371371", "source": "content", "key": "whatsapp.number", "page": "whatsapp"},
  ]},
  {id:"seat-availability",title:"Seat Availability",help:"Update Class-Wise Seats Left For Session 2084. Shown On The Admissions Page And Homepage.",preview:"/admissions#seats",keywords:"seats availability class closed few left session 2084",fields:[
   {"id": "content:seats.availability", "label": "Class-Wise Seats (Advanced List)", "help": "One List In This Exact Format: [{\"class\":\"Playgroup\",\"seats\":8,\"closed\":false},{\"class\":\"One\",\"seats\":3,\"closed\":false},{\"class\":\"Ten\",\"seats\":0,\"closed\":true}]. Classes: Playgroup, Nursery, L.K.G, U.K.G, One To Ten. Leave Empty To Show Only The General Message \u2014 No Seat Numbers Are Shown Until You Add Them.", "type": "textarea", "def": "", "source": "content", "key": "seats.availability", "page": "admissions"},
@@ -310,3 +308,124 @@ export const editorGroups: EditorGroup[] = [
   {"id": "content:analytics.id", "label": "Analytics ID Or Domain", "help": "For Google Analytics Paste The Measurement ID Like G-XXXXXXXXXX. For Plausible Paste The Website Domain. Leave Empty To Keep Analytics Off.", "type": "text", "def": "", "source": "content", "key": "analytics.id", "page": "analytics"},
  ]},
 ];
+
+/**
+ * Validation for Website Editor saves. Returns a plain-language error
+ * message, or null when the value is safe to save. Empty is allowed for
+ * most fields: the public site then shows its built-in default (or hides
+ * the item), and the editor reloads showing that default — see the help
+ * text on motto / social / maps / school-detail fields. Fields where an
+ * empty value would show a blank heading or a broken number are rejected.
+ */
+const NUMBER_RANGES: Record<string, { min: number; max: number }> = {
+  "hostel.total": { min: 0, max: 1000 },
+  "hostel.settled": { min: 0, max: 1000 },
+  "admissions.class_capacity": { min: 1, max: 200 },
+};
+const EMAIL_KEYS = new Set(["notifications.office_email", "email"]);
+const PHONE_KEYS = new Set(["phone_primary", "phone_secondary", "whatsapp.number"]);
+const JSON_LIST_KEYS = new Set(["seats.availability", "reviews.seed", "calendar.entry_types"]);
+
+function isHttpsUrl(value: string): boolean {
+  try { return new URL(value).protocol === "https:"; } catch { return false; }
+}
+
+export function validateEditorField(field: EditorField, rawValue: string, rawLink?: string): string | null {
+  const value = (rawValue ?? "").trim();
+  const label = field.label;
+  if (field.type === "number" || NUMBER_RANGES[field.key]) {
+    const range = NUMBER_RANGES[field.key] ?? { min: 0, max: 100000 };
+    if (!value) return `${label} cannot be empty. Type a whole number from ${range.min} to ${range.max}.`;
+    if (!/^\d+$/.test(value)) return `${label} must be a whole number (no decimals, letters or minus sign).`;
+    const n = Number(value);
+    if (n < range.min || n > range.max) return `${label} must be between ${range.min} and ${range.max}.`;
+  }
+  if (field.type === "color" && value && !/^#[0-9a-fA-F]{6}$/.test(value)) {
+    return `${label} must be a colour like #C00000.`;
+  }
+  if (field.type === "select" && field.options && value && !field.options.includes(value)) {
+    return `${label}: please choose one of ${field.options.join(", ")}.`;
+  }
+  if ((field.source === "section-title" || field.source === "section-description") && !value) {
+    return `${label} cannot be empty, or the homepage would show a blank heading. Type the words, or use Discard Changes to keep the current text.`;
+  }
+  if (EMAIL_KEYS.has(field.key) && value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+    return `${label} does not look like an email address. Check it, or clear it to use the default.`;
+  }
+  if (PHONE_KEYS.has(field.key) && value) {
+    if (!/^\+?[0-9][0-9\s\-()]*$/.test(value) || value.replace(/\D/g, "").length < 7) {
+      return `${label} does not look like a phone number. Use digits, spaces and an optional + country code.`;
+    }
+  }
+  if (field.source === "social" && value && !isHttpsUrl(value)) {
+    return `${label} must be a full link starting with https:// — copy it from the browser address bar, or clear it to restore the school page.`;
+  }
+  if (field.key === "school.maps_link" && value && !isHttpsUrl(value)) {
+    return `${label} must be a full Google Maps link starting with https:// — or clear it to restore the school default map.`;
+  }
+  if (field.type === "image" && value && !isHttpsUrl(value) && !value.startsWith("/")) {
+    return `${label}: paste a full image link starting with https://, or upload an image instead.`;
+  }
+  if (field.key === "analytics.provider" && value && !["none", "ga4", "plausible"].includes(value.toLowerCase())) {
+    return `${label}: choose none, ga4 or plausible.`;
+  }
+  if (JSON_LIST_KEYS.has(field.key) && value) {
+    let parsed: unknown;
+    try { parsed = JSON.parse(value); } catch {
+      return `${label} is not in the exact list format shown in its help text, so nothing was saved. Fix the brackets/quotes, or clear it to use the default.`;
+    }
+    if (!Array.isArray(parsed)) return `${label} must be a list starting with [ and ending with ].`;
+    if (field.key === "seats.availability") {
+      for (const item of parsed) {
+        const row = item as { class?: unknown; seats?: unknown; closed?: unknown };
+        if (!row || typeof row !== "object" || typeof row.class !== "string" || !row.class.trim()) {
+          return `${label}: every entry needs a class name, like {"class":"One","seats":3,"closed":false}.`;
+        }
+        if (row.seats !== undefined && row.seats !== null && (!Number.isInteger(row.seats) || (row.seats as number) < 0 || (row.seats as number) > 500)) {
+          return `${label}: seats for ${String(row.class)} must be a whole number from 0 to 500.`;
+        }
+      }
+    }
+    if (field.key === "reviews.seed") {
+      for (const item of parsed) {
+        const row = item as { person_name?: unknown; quote?: unknown; rating?: unknown };
+        if (!row || typeof row !== "object" || typeof row.person_name !== "string" || !row.person_name.trim() || typeof row.quote !== "string" || !row.quote.trim()) {
+          return `${label}: every review needs person_name and quote text.`;
+        }
+        if (row.rating !== undefined && (typeof row.rating !== "number" || row.rating < 1 || row.rating > 5)) {
+          return `${label}: rating for ${String(row.person_name)} must be from 1 to 5.`;
+        }
+      }
+    }
+  }
+  if (rawLink !== undefined) {
+    const link = rawLink.trim();
+    if (link && !link.startsWith("/") && !link.startsWith("#") && !isHttpsUrl(link) && !/^(mailto:|tel:)/i.test(link)) {
+      return `${label} link destination must start with / (a page on this website), # (a section on the page) or https:// (another website). Clear it to restore the usual destination.`;
+    }
+    if (/^javascript:/i.test(link)) return `${label} link destination is not allowed.`;
+  }
+  return null;
+}
+
+/** Cross-field checks that need more than one value from the same group. */
+export function validateEditorGroup(group: EditorGroup, values: Record<string, string>): { fieldId: string; message: string } | null {
+  if (group.id === "hostel-hours") {
+    const total = Number(values["content:hostel.total"]);
+    const settled = Number(values["content:hostel.settled"]);
+    if (Number.isInteger(total) && Number.isInteger(settled) && settled > total) {
+      return { fieldId: "content:hostel.settled", message: `Apple Hostel seats already settled (${settled}) cannot be more than total seats (${total}). Nothing was saved — fix the numbers and press Save again.` };
+    }
+  }
+  if (group.id === "analytics") {
+    const provider = (values["content:analytics.provider"] ?? "none").trim().toLowerCase();
+    const id = (values["content:analytics.id"] ?? "").trim();
+    if (provider === "ga4" && id && !/^G-[A-Z0-9]{4,}$/i.test(id)) {
+      return { fieldId: "content:analytics.id", message: "Google Analytics ID should look like G-XXXXXXXXXX. Nothing was saved." };
+    }
+    if (provider !== "none" && !id) {
+      return { fieldId: "content:analytics.id", message: "Analytics is turned on but the ID/domain is empty, so it would not count visitors. Add the ID, or set the provider to none." };
+    }
+  }
+  return null;
+}

@@ -72,6 +72,12 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   const [newType,setNewType] = useState({ label_en:"", label_ne:"", colour:"#16a34a" });
   const [typesError,setTypesError] = useState("");
   const [actionError,setActionError] = useState("");
+  const [actionNotice,setActionNotice] = useState("");
+  const [loadingEntries,setLoadingEntries] = useState(false);
+  const formSnapshotRef = useRef("");
+  const typesSnapshotRef = useRef("");
+  const formStateRef = useRef("");
+  const typesStateRef = useRef("");
   const loadSeq = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
   const typesRef = useRef<HTMLDivElement>(null);
@@ -80,6 +86,8 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   const activeType = resolveCalendarType(entryTypes, kind);
   /** Chips include the entry's own type even if an admin later deleted it from the list. */
   const chipTypes = entryTypes.some(t=>t.id===kind) ? entryTypes : [...entryTypes, activeType];
+  formStateRef.current=JSON.stringify({t:combinedTitle,d:description,k:kind,c:color,l:location,p:published});
+  typesStateRef.current=JSON.stringify({draft:draftTypes,new:newType});
 
   const first = NepaliDate.of(year,month,1);
   const cells = useMemo(() => {
@@ -102,7 +110,8 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   async function load() {
     const seq=++loadSeq.current;
     const sb=createClient();
-    if(!sb) return;
+    if(!sb) { setLoadError("Calendar settings are not available, so entries cannot be loaded."); return; }
+    setLoadingEntries(true);
     setLoadError("");
     const start=iso(NepaliDate.of(year,month,1));
     const end=iso(NepaliDate.of(year,month,1).addMonths(1).addDays(-1));
@@ -114,7 +123,8 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       eventQuery
     ]);
     if(seq!==loadSeq.current) return; // a newer month load superseded this one
-    if(calendarRows.error||eventRows.error) setLoadError("Some calendar entries could not be loaded. Please refresh the page.");
+    setLoadingEntries(false);
+    if(calendarRows.error||eventRows.error) setLoadError("Some calendar entries could not be loaded, so this month may look emptier than it is. Press Retry — nothing has been changed.");
     type HolidayRow={day:string;title:string;description:string|null;day_type:string;is_holiday:boolean;is_published?:boolean;color:string|null};
     type EventRow={id:string;title:string;description:string|null;category:string|null;starts_at:string;location:string|null;color:string|null;is_published?:boolean};
     const holidayEntries=((calendarRows.data??[]) as HolidayRow[]).filter(e=>canManage||e.is_published!==false).map(e=>({
@@ -153,7 +163,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     const firstField = root?.querySelector<HTMLElement>("[data-autofocus]") ?? focusables()[0];
     firstField?.focus();
     const onKey = (e:KeyboardEvent) => {
-      if (e.key === "Escape") { setShowForm(false); setShowTypes(false); }
+      if (e.key === "Escape") { if(showForm) closeForm(); else closeTypes(); }
       if (e.key !== "Tab") return;
       const items = focusables();
       if (!items.length) return;
@@ -174,20 +184,36 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   function openNew() {
     const def = entryTypes[0] ?? resolveCalendarType(entryTypes,"holiday");
     setEditingEntry(null);setTitleNe("");setTitleEn("");setDescription("");
-    setKind(def.id);setColor(def.colour);setLocation("");setPublished(true);setError("");setShowForm(true);
+    setKind(def.id);setColor(def.colour);setLocation("");setPublished(true);setError("");
+    formSnapshotRef.current=JSON.stringify({t:"",d:"",k:def.id,c:def.colour,l:"",p:true});
+    setShowForm(true);
+  }
+  function closeForm() {
+    if(busy) return;
+    const now=formStateRef.current;
+    if(formSnapshotRef.current&&now!==formSnapshotRef.current&&!window.confirm("You have unsaved changes to this calendar entry. Close without saving?")) return;
+    setShowForm(false);
+  }
+  function closeTypes() {
+    if(busy) return;
+    const now=typesStateRef.current;
+    if(typesSnapshotRef.current&&now!==typesSnapshotRef.current&&!window.confirm("You have unsaved entry-type changes. Close without saving?")) return;
+    setShowTypes(false);
   }
   function openEdit(entry:CalendarEntry) {
     const parts = splitTitle(entry.title);
     setEditingEntry(entry);setTitleNe(parts.ne);setTitleEn(parts.en);setDescription(entry.description??"");
     setKind(normalizeTypeId(entry.day_type)||"event");setColor(entry.color);
-    setLocation(entry.location??"");setPublished(entry.is_published!==false);setError("");setShowForm(true);
+    setLocation(entry.location??"");setPublished(entry.is_published!==false);setError("");
+    formSnapshotRef.current=JSON.stringify({t:entry.title,d:entry.description??"",k:normalizeTypeId(entry.day_type)||"event",c:entry.color,l:entry.location??"",p:entry.is_published!==false});
+    setShowForm(true);
   }
   function changeKind(value:string) {
     setKind(value);
     setColor(resolveCalendarType(entryTypes,value).colour);
   }
   async function saveEntry(e:React.FormEvent) {
-    e.preventDefault();setError("");
+    e.preventDefault();if(busy)return;setError("");setActionNotice("");
     if(!canManage){setError("Only Owners and Admins can change the calendar.");return;}
     if(!combinedTitle){setError("Please add a title in Nepali, English, or both.");return;}
     setBusy(true);
@@ -200,6 +226,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     if(recordType==="holiday") {
       /* Snapshot any holiday already on this day so a failed move can be rolled back. */
       const priorHoliday=entries.find(en=>en.source==="holiday"&&en.day===selected&&!(editingEntry?.source==="holiday"&&editingEntry.day===selected));
+      if(priorHoliday&&!window.confirm(`This day already has a holiday entry "${priorHoliday.title}". Saving will replace it. Continue?`)){setBusy(false);return;}
       const result=await sb.from("school_calendar_days").upsert({
         day:selected,bs_year:bs.year,bs_month:bs.month,bs_day:bs.day,
         bs_month_name:months[bs.month-1],title:combinedTitle,description,day_type:"holiday",
@@ -220,9 +247,10 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       const payload={title:combinedTitle,description,category:kind,starts_at:selected+"T00:00:00+05:45",location:location||null,color,is_published:published};
       const movingFromHoliday=editingEntry?.source==="holiday";
       const result=editingEntry?.source==="event"&&editingEntry.id
-        ? await sb.from("events").update(payload).eq("id",editingEntry.id)
+        ? await sb.from("events").update(payload).eq("id",editingEntry.id).select("id")
         : await sb.from("events").insert(payload).select("id").single();
       err=result.error;
+      if(!err&&editingEntry?.source==="event"&&!(result.data as unknown[]|null)?.length) err={message:"This entry could not be updated — it may have been deleted or you may not have permission. Your entries are still here; close, refresh and try again."};
       if(!err&&movingFromHoliday&&editingEntry) {
         const del=await sb.from("school_calendar_days").delete().eq("day",editingEntry.day);
         if(del.error) {
@@ -233,23 +261,29 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       }
     }
     } catch (e) { err={message:e instanceof Error?e.message:"Could not save this entry. Please try again."}; }
-    if(err) setError(err.message);
-    else {setShowForm(false);setEditingEntry(null);await load();}
+    if(err) setError(err.message+" Your entries are still here — fix and press Save again.");
+    else {formSnapshotRef.current="";setShowForm(false);setEditingEntry(null);setActionNotice(published?"Calendar entry saved and published — visitors can see it.":"Calendar entry saved as a draft — visitors cannot see it until it is published.");await load();}
     setBusy(false);
   }
   async function removeEntry(entry:CalendarEntry) {
-    const sb=createClient();if(!sb||!canManage)return;
-    if(!window.confirm("Remove this calendar entry?"))return;
-    const result=entry.source==="holiday"
-      ? await sb.from("school_calendar_days").delete().eq("day",entry.day)
-      : await sb.from("events").delete().eq("id",entry.id);
-    if(result.error)setActionError(`Could not remove this entry: ${result.error.message}`);else{setActionError("");await load();}
+    const sb=createClient();if(!sb||!canManage||busy)return;
+    if(!window.confirm(`Remove "${entry.title}" from the calendar permanently?${entry.is_published!==false?" Visitors will no longer see it.":""} This cannot be undone.`))return;
+    setBusy(true);setActionNotice("");
+    try{
+      const result=entry.source==="holiday"
+        ? await sb.from("school_calendar_days").delete().eq("day",entry.day).select("day")
+        : await sb.from("events").delete().eq("id",entry.id).select("id");
+      if(result.error||!result.data?.length)setActionError(`Could not remove this entry: ${result.error?.message??"it may already have been removed. Refresh to check."}`);
+      else{setActionError("");setActionNotice(`"${entry.title}" removed from the calendar.`);await load();}
+    }catch{setActionError("Could not remove this entry. Check your connection and try again.");}
+    finally{setBusy(false);}
   }
 
   const unpublished = entries.filter(e=>e.is_published===false);
   async function publishEntries(list:CalendarEntry[]) {
-    const sb=createClient();if(!sb||!canManage||!list.length)return;
-    setBusy(true);setError("");
+    const sb=createClient();if(!sb||!canManage||!list.length||busy)return;
+    if(list.length>1&&!window.confirm(`Publish all ${list.length} draft entries in this month? Visitors will see them on the public calendar.`))return;
+    setBusy(true);setError("");setActionNotice("");
     const holidays=list.filter(e=>e.source==="holiday"), events=list.filter(e=>e.source==="event");
     /* Sequential so a partial failure can be reported precisely (no silent half-publish). */
     let publishedCount=0; let err:{message:string}|null=null;
@@ -260,7 +294,8 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     if(err)setActionError(publishedCount>0
       ? `Published ${publishedCount} of ${list.length} entries, then stopped: ${err.message}. The rest are still drafts — press Publish again to retry.`
       : `Could not publish: ${err.message}. Nothing was published.`);
-    else setActionError("");
+    else if(publishedCount<list.length)setActionError(`Only ${publishedCount} of ${list.length} entries were published — the rest may have been changed by someone else. Refresh and press Publish again for the remaining drafts.`);
+    else{setActionError("");setActionNotice(list.length===1?"Entry published — visitors can now see it.":`${list.length} entries published — visitors can now see them.`);}
     await load();
     setBusy(false);
   }
@@ -272,8 +307,10 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     return counts;
   },[entries]);
   function openTypes() {
-    setDraftTypes(entryTypes.map(t=>({...t})));
+    const draft=entryTypes.map(t=>({...t}));
+    setDraftTypes(draft);
     setNewType({label_en:"",label_ne:"",colour:"#16a34a"});
+    typesSnapshotRef.current=JSON.stringify({draft,new:{label_en:"",label_ne:"",colour:"#16a34a"}});
     setTypesError("");setShowTypes(true);
   }
   function addDraftType() {
@@ -294,19 +331,30 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     if(type.id==="holiday"){setTypesError("The Public / School Holiday type cannot be deleted — holiday entries depend on it. You can rename it or change its colour.");return;}
     const used=typeUsage[type.id]??0;
     if(used>0){setTypesError(`“${type.label_en}” is used by ${used} ${used===1?"entry":"entries"} in this month, so it cannot be deleted yet. Change those entries to another type first.`);return;}
+    if(!window.confirm(`Remove the "${type.label_en}" entry type? Entries already using it in other months will keep a readable label, but it will no longer be a choice for new entries.`))return;
     setDraftTypes(draftTypes.filter(t=>t.id!==type.id));setTypesError("");
   }
   async function saveTypes() {
+    if(busy)return;
+    if(newType.label_en.trim()){setTypesError(`You typed a new type "${newType.label_en.trim()}" but have not added it yet. Press Add Type first, then Save Entry Types — otherwise it would be lost.`);return;}
     const cleaned=draftTypes.map(t=>({...t,label_en:t.label_en.trim(),label_ne:t.label_ne.trim()}));
     if(!cleaned.length||cleaned.some(t=>!t.label_en)){setTypesError("Every entry type needs an English name.");return;}
+    const names=cleaned.map(t=>t.label_en.toLowerCase());
+    if(new Set(names).size!==names.length){setTypesError("Two entry types have the same English name. Rename one so staff can tell them apart.");return;}
+    if(cleaned.some(t=>!/^#[0-9a-fA-F]{6}$/.test(t.colour))){setTypesError("Every entry type needs a valid colour.");return;}
     const sb=createClient();if(!sb){setTypesError("Supabase settings are not available.");return;}
     setBusy(true);setTypesError("");
-    const {error:err}=await sb.from("site_content").upsert({
-      content_key:CALENDAR_TYPES_KEY,page:"calendar",label:"Calendar Entry Types",
-      value:serializeCalendarTypes(cleaned),link_url:null,sort_order:0,is_active:true,
-    },{onConflict:"content_key"});
+    let err:{message:string}|null=null;
+    try{
+      const result=await sb.from("site_content").upsert({
+        content_key:CALENDAR_TYPES_KEY,page:"calendar",label:"Calendar Entry Types",
+        value:serializeCalendarTypes(cleaned),link_url:null,sort_order:0,is_active:true,
+      },{onConflict:"content_key"}).select("content_key");
+      err=result.error??(result.data?.length?null:{message:"Entry types could not be saved — you may not have permission. Your list is still here; try again."});
+    }catch(e){err={message:e instanceof Error?e.message:"Could not save entry types. Check your connection and try again."};}
     setBusy(false);
-    if(err){setTypesError(err.message);return;}
+    if(err){setTypesError(err.message+" Your list is still here — press Save Entry Types to retry.");return;}
+    typesSnapshotRef.current="";
     setShowTypes(false);
     setTypesNotice("Entry types saved. The legend, filters and Add Entry choices now use your list.");
   }
@@ -321,7 +369,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       <span><i className="dot weekend"/> Saturday</span>
     </div>
     {typesNotice&&<p className="calendar-types-notice" role="status">{typesNotice}</p>}
-    {loadError&&<p className="calendar-error" role="alert">{loadError}</p>}
+    {loadingEntries&&<p className="calendar-types-notice" role="status">Loading calendar entries…</p>}{loadError&&<p className="calendar-error" role="alert">{loadError} <button type="button" className="text-action" onClick={()=>void load()}>Retry</button></p>}{actionNotice&&<p className="calendar-types-notice" role="status">{actionNotice}</p>}
     {actionError&&<p className="calendar-error" role="alert">{actionError}</p>}
     {canManage&&unpublished.length>0&&<div className="calendar-publish-note" role="status">
       <span>{`${unpublished.length} ${unpublished.length===1?"entry in this month is":"entries in this month are"} not published yet, so visitors cannot see ${unpublished.length===1?"it":"them"} on the public calendar.`}</span>
@@ -334,7 +382,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
           <span className="event-pill" style={{backgroundColor:entry.color,color:"#fff"}}>{resolveCalendarType(entryTypes,entry.day_type).label_en}</span>
           <h4>{entry.title}</h4>{entry.description&&<p>{entry.description}</p>}{entry.location&&<p>{`📍 ${entry.location}`}</p>}
           {canManage&&entry.is_published===false&&<p className="unpublished-note">Not Published — Visitors Cannot See This Yet.</p>}
-          {canManage&&<div className="entry-actions">{entry.is_published===false&&<button disabled={busy} onClick={()=>void publishEntries([entry])}>Publish</button>}<button onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit Entry</button><button onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
+          {canManage&&<div className="entry-actions">{entry.is_published===false&&<button disabled={busy} onClick={()=>void publishEntries([entry])}>Publish</button>}<button disabled={busy} onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit Entry</button><button disabled={busy} onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
         </article>):<p className="muted">No school event or holiday has been scheduled for this day.</p>}
         {new Date(selected+"T12:00:00Z").getUTCDay()===6&&<p className="saturday-note">शनिबार — नियमित साप्ताहिक बिदा / Weekly Holiday</p>}
         {canManage&&<><button className="primary-btn calendar-add" onClick={openNew}><Plus size={16}/> Add Event / Holiday</button>
@@ -356,14 +404,14 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       </div>
     </div>
 
-    {showForm&&createPortal(<div className="modal-backdrop calendar-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowForm(false);}}>
+    {showForm&&createPortal(<div className="modal-backdrop calendar-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeForm();}}>
       <form ref={formRef} className="calendar-form calendar-modal" onSubmit={saveEntry} role="dialog" aria-modal="true" aria-labelledby="calendar-form-title">
         <div className="calendar-modal-head">
           <div>
             <h3 id="calendar-form-title">{editingEntry?"Edit Calendar Entry":"Add To School Calendar"}</h3>
             <span className="calendar-date-chip">{`${selectedBS} BS · ${selected}`}</span>
           </div>
-          <button type="button" className="modal-close" aria-label="Close" onClick={()=>setShowForm(false)}><X/></button>
+          <button type="button" className="modal-close" aria-label="Close" disabled={busy} onClick={closeForm}><X/></button>
         </div>
         <div className="calendar-modal-body">
           <fieldset className="calendar-type-field">
@@ -413,20 +461,20 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
           {error&&<p className="form-error" role="alert">{error}</p>}
         </div>
         <div className="calendar-modal-footer">
-          <button type="button" className="outline-btn" onClick={()=>setShowForm(false)}>Cancel</button>
+          <button type="button" className="outline-btn" disabled={busy} onClick={closeForm}>Cancel</button>
           <button className="primary-btn" disabled={busy}>{busy?"Saving…":editingEntry?"Save Changes":"Save Calendar Entry"}</button>
         </div>
       </form>
     </div>,document.body)}
 
-    {showTypes&&createPortal(<div className="modal-backdrop calendar-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowTypes(false);}}>
+    {showTypes&&createPortal(<div className="modal-backdrop calendar-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeTypes();}}>
       <div ref={typesRef} className="calendar-form calendar-modal calendar-types-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-types-title">
         <div className="calendar-modal-head">
           <div>
             <h3 id="calendar-types-title">Manage Entry Types</h3>
             <span className="calendar-date-chip">Choices Shown In Add Entry And The Legend</span>
           </div>
-          <button type="button" className="modal-close" aria-label="Close" onClick={()=>setShowTypes(false)}><X/></button>
+          <button type="button" className="modal-close" aria-label="Close" disabled={busy} onClick={closeTypes}><X/></button>
         </div>
         <div className="calendar-modal-body">
           <p className="field-hint">To add an option, write its name and colour under <b>Add A New Entry Type</b>, press <b>Add Type</b>, then <b>Save Entry Types</b>. Rename, recolour or reorder existing types below. A type used by entries this month cannot be deleted until those entries are changed.</p>
@@ -460,7 +508,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
           {typesError&&<p className="form-error" role="alert">{typesError}</p>}
         </div>
         <div className="calendar-modal-footer">
-          <button type="button" className="outline-btn" onClick={()=>setShowTypes(false)}>Cancel</button>
+          <button type="button" className="outline-btn" disabled={busy} onClick={closeTypes}>Cancel</button>
           <button type="button" className="primary-btn" disabled={busy} onClick={()=>void saveTypes()}>{busy?"Saving…":"Save Entry Types"}</button>
         </div>
       </div>

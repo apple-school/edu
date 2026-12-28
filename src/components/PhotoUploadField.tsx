@@ -30,6 +30,7 @@ export default function PhotoUploadField({
   const [focal, setFocal] = useState<"centre" | "top">("centre");
   const [working, setWorking] = useState(false);
   const [result, setResult] = useState("");
+  const [resultIsError, setResultIsError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const preset = category ? PHOTO_PRESETS[category] : null;
   const isImage = !!file && file.type.startsWith("image/");
@@ -37,15 +38,18 @@ export default function PhotoUploadField({
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   function chooseFile(f: File | null) {
-    setFile(f); setResult("");
+    setFile(f); setResult(""); setResultIsError(false);
     if (preview) URL.revokeObjectURL(preview);
     setPreview(f && f.type.startsWith("image/") ? URL.createObjectURL(f) : "");
   }
 
   async function upload() {
     if (!file || !category || !preset) return;
-    setWorking(true); setResult("");
+    setWorking(true); setResult(""); setResultIsError(false);
     try {
+      if (file.size > 20 * 1024 * 1024) {
+        throw new Error(`This File Is ${formatBytes(file.size)} — Too Large To Upload (Maximum 20 MB). Please Choose A Smaller Photo Or PDF.`);
+      }
       const processed = await processPhoto(file, preset, focal);
       await onUpload(processed, category);
       setResult(processed.passthrough
@@ -54,6 +58,7 @@ export default function PhotoUploadField({
       chooseFile(null);
       if (inputRef.current) inputRef.current.value = "";
     } catch (err) {
+      setResultIsError(true);
       setResult(err instanceof Error && err.message
         ? err.message
         : "Could Not Upload This Photo. Please Try A JPG, PNG Or WebP Image.");
@@ -63,7 +68,7 @@ export default function PhotoUploadField({
   return (
     <div className="photo-upload">
       <label className="photo-upload-category">
-        <span>1. Choose Photo Category First</span>
+        <span>{requireCategoryChoice ? "1. Choose Photo Category First" : "1. Photo Category (Fixed For This Place)"}</span>
         <select value={category} onChange={(e) => setCategory(e.target.value as PhotoCategoryId)} aria-label="Photo Category">
           <option value="">— Choose Category —</option>
           {categories.map((id) => (
@@ -90,7 +95,7 @@ export default function PhotoUploadField({
       )}
       {file && (
         <p className="photo-upload-meta">
-          {`${file.name} · ${formatBytes(file.size)}${isImage && preset?.crop ? " · Cropped To Fit The Display Shape" : ""}`}
+          {`${file.name} · ${formatBytes(file.size)}${file.type === "image/gif" || file.type === "image/svg+xml" ? " · Uploaded As-Is (Not Resized)" : isImage && preset?.crop ? " · Cropped To Fit The Display Shape" : ""}`}
         </p>
       )}
       {isImage && preset?.crop && (
@@ -103,7 +108,7 @@ export default function PhotoUploadField({
       <button type="button" className="primary-btn photo-upload-btn" disabled={!category || !file || busy || working} onClick={() => void upload()}>
         <Upload size={15} aria-hidden="true" /> {working ? "Resizing & Uploading…" : "3. Upload Photo"}
       </button>
-      {result && <p className="photo-upload-result" role="status">{result}</p>}
+      {result && <p className={`photo-upload-result ${resultIsError ? "is-error" : "is-ok"}`} role={resultIsError ? "alert" : "status"}>{result}</p>}
     </div>
   );
 }

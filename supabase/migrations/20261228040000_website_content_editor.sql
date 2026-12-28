@@ -139,3 +139,12 @@ insert into public.site_content(content_key,page,label,value,sort_order) values
 ('campus.intro','campus-life','Campus life introduction','Explore academics, creative arts, sports, leadership, life skills, culture and health-awareness activities.',20),
 ('campus.details','campus-life','Campus life details','Students take part in academic clubs, creative arts, sports, leadership, practical life skills, cultural heritage and health-awareness activities.',30)
 on conflict(content_key) do nothing;
+
+update public.site_content set link_url=case content_key
+when 'home.nav.about' then '/about' when 'home.nav.wings' then '#wings' when 'home.nav.staff' then '/staff'
+when 'home.nav.facilities' then '/facilities' when 'home.nav.stories' then '/testimonials' when 'home.nav.campus' then '#campus'
+when 'home.nav.notices' then '#notices' when 'home.nav.calendar' then '/calendar' when 'home.nav.gallery' then '/gallery'
+when 'home.nav.downloads' then '/downloads' when 'home.nav.fees' then '/fees' when 'home.nav.careers' then '/careers'
+when 'home.nav.contact' then '#contact' when 'home.footer.contact_button' then '/contact' when 'home.footer.admin' then '/admin'
+else link_url end
+where content_key like 'home.nav.%' or content_key in ('home.footer.contact_button','home.footer.admin');

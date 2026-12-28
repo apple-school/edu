@@ -31,7 +31,7 @@ export default function Home() {
     <header className="header">
       <a className="brand" href="#"><span className="brand-mark">a<span>✦</span></span><span><b>APPLE</b><small>INTERNATIONAL SCHOOL</small></span></a>
       <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation"><Menu/></button>
-      <nav className={menuOpen ? "nav open" : "nav"}><a href="#about">About</a><a href="#wings">Our Wings</a><a href="#notices">Notices</a><a href="#campus">Campus Life</a><a href="#contact">Contact</a><a className="nav-cta" href={sitePath("/admissions")}>Apply for Admission <ArrowRight size={15}/></a></nav>
+      <nav className={menuOpen ? "nav open" : "nav"}><a href="#about">About</a><a href="#wings">Our Wings</a><a href="#notices">Notices</a><a href={sitePath("/calendar")}>BS Calendar</a><a href="#campus">Campus Life</a><a href="#contact">Contact</a><a href={sitePath("/fees")}>Fees</a><a href={sitePath("/careers")}>Careers</a><a className="nav-cta" href={sitePath("/admissions")}>Apply for Admission <ArrowRight size={15}/></a></nav>
     </header>
 
     <section className="hero">

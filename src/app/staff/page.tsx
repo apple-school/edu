@@ -10,7 +10,7 @@ export default function Staff() {
       <main id="main-content" tabIndex={-1} className="public-content">
         <span className="eyebrow">{txt("staff.eyebrow", "The People Behind Apple")}</span>
         <h1>{txt("staff.title", "Our Faculty & Staff")}</h1>
-        <p className="staff-intro">{txt("staff.intro", "Meet The Teachers And Team Members Who Make Apple International School A Caring Place To Learn, Grow And Discover.")}</p>
+        <p className="staff-intro">{txt("staff.intro", "Meet the teachers and team members who make Apple International School a caring place to learn, grow and discover.")}</p>
         <StaffProfiles />
       </main>
     </PublicShell>

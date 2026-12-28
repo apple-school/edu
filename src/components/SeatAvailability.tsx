@@ -36,7 +36,7 @@ export default function SeatAvailability() {
                   <span
                     className={`feat-pill notice-tag ${row.seats <= 5 ? "feat-pill-gold" : "feat-pill-green"}`}
                   >
-                    {row.seats} {row.seats === 1 ? "Seat" : "Seats"} Left
+                    {`${row.seats} ${row.seats === 1 ? "Seat" : "Seats"} Left`}
                   </span>
                 ) : (
                   <span className="feat-pill feat-pill-green notice-tag">Few Seats Left</span>

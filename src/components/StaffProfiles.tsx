@@ -69,7 +69,7 @@ export default function StaffProfiles({ preview = false }: { preview?: boolean }
       <p className="staff-role">{p.role}</p>
       <div className="staff-badges">
         <span className="staff-group-chip">{p.group}</span>
-        {p.experience > 0 && <span className="staff-exp-chip">{p.experience} {p.experience === 1 ? "Year" : "Years"} Experience</span>}
+        {p.experience > 0 && <span className="staff-exp-chip">{`${p.experience} ${p.experience === 1 ? "Year" : "Years"} Experience`}</span>}
       </div>
     </article>
   );
@@ -79,10 +79,10 @@ export default function StaffProfiles({ preview = false }: { preview?: boolean }
       <div className="section-heading">
         <span className="eyebrow">The People Behind Apple</span>
         <h2 id="staff-preview-heading">Meet Our Teachers &amp; Staff</h2>
-        <p>{profiles.length} Dedicated Educators And Team Members Caring For Every Apple Learner.</p>
+        <p>{`${profiles.length} dedicated educators and team members caring for every Apple learner.`}</p>
       </div>
       <div className="staff-grid-new">{visible.map(card)}</div>
-      <p className="staff-preview-more"><a className="primary-btn" href={sitePath("/staff")}>Meet All {profiles.length} Staff Members</a></p>
+      <p className="staff-preview-more"><a className="primary-btn" href={sitePath("/staff")}>{`Meet All ${profiles.length} Staff Members`}</a></p>
     </section>
   );
 
@@ -100,10 +100,10 @@ export default function StaffProfiles({ preview = false }: { preview?: boolean }
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search By Name Or Role…" />
         </label>
       </div>
-      <p className="staff-count" role="status">Showing {visible.length} Of {profiles.length} Staff Members</p>
+      <p className="staff-count" role="status">{`Showing ${visible.length} Of ${profiles.length} Staff Members`}</p>
       {visible.length
         ? <div className="staff-grid-new">{visible.map(card)}</div>
-        : <p className="staff-empty">No Staff Members Match Your Search. Please Try Another Name Or Group.</p>}
+        : <p className="staff-empty">No staff members match your search. Please try another name or group.</p>}
     </>
   );
 }

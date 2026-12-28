@@ -28,6 +28,7 @@ const iso = (date:NepaliDate) => {
   return new Date(Date.UTC(g.year,g.month-1,g.day)).toISOString().slice(0,10);
 };
 const bsToday = () => iso(NepaliDate.today("Asia/Kathmandu"));
+const kathmanduDay = (value:string) => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kathmandu",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
 
 export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   const today = NepaliDate.today("Asia/Kathmandu");
@@ -81,7 +82,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       day_type:e.day_type,is_holiday:e.is_holiday,color:e.color||palette.holiday,source:"holiday" as EntrySource
     }));
     const eventEntries=(eventRows.data??[]).map((e:any)=>({
-      id:e.id,day:String(e.starts_at).slice(0,10),title:e.title,description:e.description,
+      id:e.id,day:kathmanduDay(e.starts_at),title:e.title,description:e.description,
       day_type:String(e.category??"event").toLowerCase(),is_holiday:false,
       color:e.color||palette[String(e.category??"event").toLowerCase()]||palette.event,
       source:"event" as EntrySource,location:e.location

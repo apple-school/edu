@@ -76,8 +76,8 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       sb.from("school_calendar_days").select("day,title,description,day_type,is_holiday,is_published,color").gte("day",start).lte("day",end).order("day"),
       sb.from("events").select("id,title,description,category,starts_at,location,color,is_published").eq("is_published",true).gte("starts_at",start+"T00:00:00+05:45").lte("starts_at",end+"T23:59:59+05:45")
     ]);
-    if(calendarRows.error) setLoadError(calendarRows.error.message);
-    const holidayEntries=(calendarRows.data??[]).map((e:any)=>({
+    if(calendarRows.error||eventRows.error) setLoadError("Some calendar entries could not be loaded. Please refresh the page.");
+    const holidayEntries=(calendarRows.data??[]).filter((e:{is_published?:boolean})=>canManage||e.is_published!==false).map((e:any)=>({
       id:String(e.day),day:String(e.day),title:e.title,description:e.description,
       day_type:e.day_type,is_holiday:e.is_holiday,color:e.color||palette.holiday,source:"holiday" as EntrySource
     }));
@@ -109,7 +109,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     setColor(palette[value]||palette.event);
   }
   async function saveEntry(e:React.FormEvent) {
-    e.preventDefault();setError("");setBusy(true);
+    e.preventDefault();setError("");if(!canManage){setError("Only Owners and Admins can change the calendar.");return;}setBusy(true);
     const sb=createClient();
     if(!sb){setError("Supabase settings are not available.");setBusy(false);return;}
     const [y,m,d]=selected.split("-").map(Number);

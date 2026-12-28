@@ -128,3 +128,31 @@ textarea{resize:vertical}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Accessibility, form and device refinements */
+.skip-link{position:fixed;left:12px;top:-60px;z-index:10000;background:var(--apple-burgundy,#600000);color:#fff;padding:12px 18px;border-radius:0 0 10px 10px;font-weight:750;transition:top .15s ease}
+.skip-link:focus{top:0;color:#fff;text-decoration:none}
+.language-switch-fallback{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:9998}
+.language-switch-fallback .language-switch{position:static}
+.form-hint{color:var(--muted,#6b7280);font-size:13px;line-height:1.5;margin:-4px 0 10px}
+.form-error{color:#9f0000;font-weight:650}
+input,select,textarea{font-size:16px} /* prevents iOS Safari zooming on focus */
+@media(min-width:761px){input,select,textarea{font-size:inherit}}
+a,button{-webkit-tap-highlight-color:rgba(192,0,0,.15)}
+::placeholder{color:#8a8f98;opacity:1}
+@media(forced-colors:active){
+ .skip-link,.language-switch,.primary-btn,.nav-cta{forced-color-adjust:none}
+ a,button,summary{outline-offset:2px}
+}
+@media print{
+ .topline,.header,.mobile-menu,.notification-center,.language-switch,.language-switch-fallback,.language-switch-desktop,.footer-contact,.social-links,.urgent-ticker{display:none!important}
+ body{background:#fff;color:#000}
+ main,section,article{box-shadow:none!important}
+ a{text-decoration:underline}
+ .hero,.wing-section,.values,.notices,.campus,.home-events,.public-content{padding:18px 0!important}
+ img,video{max-width:100%!important}
+}
+/* Minimum comfortable tap targets for small icon/colour controls */
+.bs-controls button,.color-presets button,.modal-close,.notification-panel-head>button,.vb-block-actions button{min-width:40px;min-height:40px}
+.record-fields input[type=checkbox]{width:22px;height:22px;accent-color:var(--apple-red,#c00000)}
+input[type=checkbox],input[type=radio]{accent-color:var(--apple-red,#c00000)}

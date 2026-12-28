@@ -25,7 +25,7 @@ At the top of the workspace, use **What do you want to edit?** and type an every
    - **Accountant** — finance and payment records.
    - **Admin** — school management and website editing.
    - **Owner** — only the Owner can assign this role.
-4. Select **Send invitation**. The staff member receives an email to finish setting up their account and password.
+4. Select **Send invitation**. The staff member receives an email; opening the invitation link takes them to a **Set your password** screen, then into their dashboard. They must set the password before signing out, otherwise they will need **Forgot password?** on the staff login to get back in. Teacher and Accountant invitees are taken to their own workspace automatically.
 5. Review existing accounts in the same section. Deactivate access when a staff member no longer needs it.
 
 Give each person their own account. Do not share the Owner login. Admins cannot create or modify Owner accounts.
@@ -88,3 +88,22 @@ The builder uploads images to the school's public Gallery storage bucket. The ex
 - Test saving a draft on an already-published page and confirm the live page does not change until Publish.
 - Test a custom page, navigation visibility and mobile layout.
 - Keep the Owner account secure and retain access to the GitHub repository and Supabase project for technical maintenance.
+
+
+## First-time setup, signing in and forgotten passwords
+- The four authorised Owner/Admin email addresses register once at `https://apple-school.github.io/edu/setup/`. If email confirmation is switched on in Supabase, they must open the confirmation email before they can sign in.
+- Staff sign in at `https://apple-school.github.io/edu/admin/` (Teachers and Accountants are redirected to their own workspace). Direct links also work: `/teacher/` and `/accountant/`.
+- If someone forgets their password, use **Forgot password?** on the staff login. The reset link in the email expires, so if it says the link is invalid or expired, request a new one.
+- If a signed-in person sees **Account not set up yet**, their email has no staff profile — invite that exact email address from **People → Staff accounts**.
+- If someone sees **Access removed**, their account was deactivated. An Owner/Admin must reactivate them before they can use the dashboard.
+- Keep at least two Owners with working logins, and keep the school's GitHub and Supabase accounts under school control, not a personal account. If the only Owner loses their email, recovery is very difficult.
+
+## Admissions, contact and job applications — check the dashboard
+- The website does **not** send an email when a family submits an admission inquiry, a contact message or a job application. These appear only in the dashboard (**Admissions** area), so check it regularly — ideally every school day.
+- Give families the tracking ID shown after they apply, and ask them to quote it when they phone the office. There is no public tracking lookup page yet.
+- Admission documents and CVs are private. Open them from the dashboard record; the viewing link expires after a few minutes.
+
+## Nepali language
+- Visitors can switch between English and नेपाली with the language button (top of the homepage, or bottom-right on other pages). The choice is remembered on that device.
+- The switch translates the website's built-in labels. Notices, fees, staff details and other content typed into the dashboard stay in the language they were typed in, so publish important notices in both languages if needed.
+- If you edit the English wording of a built-in label in **Website text & buttons**, its Nepali translation may stop matching and show in English. Ask a developer to update the translation when you change key labels.

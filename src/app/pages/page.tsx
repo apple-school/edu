@@ -18,5 +18,5 @@ export default function DynamicSchoolPage(){
   return()=>{void sb.removeChannel(channel);};
  },[]);
  useEffect(()=>{if(page?.title)document.title=page.title+" | Apple International School";},[page?.title]);
- return <main className="dynamic-school-page"><header><a href={sitePath("/")}>🍎 Apple International School</a><a href={sitePath("/")}>Home</a></header>{loading?<p className="dynamic-page-message">Loading page…</p>:page?<><PageBlocksRenderer blocks={(page.blocks??[]) as PageBlock[]}/></>:<section className="dynamic-page-message"><h1>Page unavailable</h1><p>{error}</p></section>}<footer><a href={sitePath("/")}>Apple International School</a><span>Gairigaun, Tinkune, Kathmandu, Nepal</span></footer></main>;
+ return <main id="main-content" className="dynamic-school-page"><header><a href={sitePath("/")}>🍎 Apple International School</a><a href={sitePath("/")}>Home</a></header>{loading?<p className="dynamic-page-message">Loading page…</p>:page?<><PageBlocksRenderer blocks={(page.blocks??[]) as PageBlock[]}/></>:<section className="dynamic-page-message"><h1>Page unavailable</h1><p>{error}</p></section>}<footer><a href={sitePath("/")}>Apple International School</a><span>Gairigaun, Tinkune, Kathmandu, Nepal</span></footer></main>;
 }

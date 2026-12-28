@@ -560,3 +560,150 @@ html[data-theme="dark"] .mobile-menu{background:#20262d;border-color:#343c45;col
   .header{gap:10px}
   .header .notification-trigger{padding:0 12px;font-size:12.5px}
 }
+
+/* ============================================================
+   Homepage polish from owner full-page screenshot:
+   feature sections use the same 1280px container/gutter and
+   section rhythm as hero, wings, values, ECA and events.
+   ============================================================ */
+.home-main>.feat-testimonials,
+.home-main>#results>.feat-results,
+.home-main>#seats>.feat-seats{
+  box-sizing:border-box;
+  margin:0;
+  padding:var(--space-section) var(--page-x);
+}
+.home-main .feat-section-head{
+  margin:0 auto var(--space-heading);
+  text-align:center;
+}
+.home-main .feat-testimonials-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:stretch;
+  gap:var(--space-gap);
+}
+.home-main .feat-testimonial-card{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 320px;
+  max-width:410px;
+  min-width:min(100%,300px);
+  height:auto;
+}
+.home-main .feat-testimonial-avatar,
+.home-main .feat-testimonial-initial{
+  align-self:center;
+  flex:0 0 auto;
+}
+.home-main .feat-testimonial-avatar{
+  width:84px;
+  height:84px;
+  object-fit:cover;
+  border-radius:50%;
+  margin:0 auto 12px;
+}
+.home-main .feat-testimonial-initial{
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center;
+}
+.home-main .feat-testimonial-quote{flex:1 1 auto}
+.home-main .feat-testimonial-card .star-rating{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  align-self:center;
+  gap:2px;
+  line-height:1;
+  margin-top:14px;
+}
+.home-main .feat-testimonial-name{
+  text-align:center;
+  margin:12px 0 10px;
+}
+.home-main .feat-testimonial-role{align-self:center}
+.home-main .feat-testimonials-more{
+  display:flex;
+  justify-content:center;
+  margin:28px 0 0;
+  text-align:center;
+}
+.home-main .feat-testimonials-more .all-link{
+  margin:0;
+  text-transform:none;
+}
+.home-main .feat-seats-empty{
+  max-width:860px;
+  margin:0 auto;
+}
+.home-main .feat-seat-chips{justify-content:center}
+.home-main .feat-seats-actions{
+  justify-content:center;
+  text-align:center;
+}
+.home-main .feat-results-grid{
+  margin:0;
+  justify-content:center;
+}
+
+/* One notice should read as a balanced two-column section,
+   not a lone card floating beside a large empty gutter. */
+.home-main .notices-count-1{
+  grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);
+  gap:clamp(32px,4vw,56px);
+  align-items:center;
+}
+.home-main .notices-count-1 .section-heading.left{
+  align-self:center;
+  max-width:520px;
+}
+.home-main .notices-count-1 .notice-list{
+  width:100%;
+  align-self:center;
+}
+.home-main .notices-count-1 .notice{
+  min-height:76px;
+  font-size:15px;
+}
+
+/* The generic campus-poster image rule is for a seasonal banner.
+   Keep the fallback logo contained in a framed medallion instead
+   of stretching/cropping it into a giant cropped letter. */
+.home-main .campus-poster>img{
+  width:100%;
+  aspect-ratio:12/5;
+  height:auto;
+  object-fit:cover;
+}
+.home-main .campus-poster .campus-visual img{
+  width:112px;
+  height:112px;
+  aspect-ratio:1;
+  object-fit:contain;
+  padding:14px;
+  box-sizing:border-box;
+  background:#fff;
+  border:2px solid #f0dfc4;
+  border-radius:28px;
+  box-shadow:0 14px 32px rgba(96,0,0,.12);
+}
+
+@media(max-width:1024px){
+  .home-main .notices-count-1{grid-template-columns:1fr}
+  .home-main .notices-count-1 .section-heading.left{max-width:680px}
+}
+@media(max-width:760px){
+  .home-main>.feat-testimonials,
+  .home-main>#results>.feat-results,
+  .home-main>#seats>.feat-seats{
+    padding-left:var(--gutter);
+    padding-right:var(--gutter);
+  }
+  .home-main .feat-testimonial-card{
+    flex-basis:100%;
+    max-width:none;
+  }
+  .home-main .feat-seats-actions .feat-btn{flex:1 1 220px}
+}

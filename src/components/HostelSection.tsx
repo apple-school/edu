@@ -8,7 +8,7 @@
  * Remaining seats and the progress bar are derived, so the owner
  * only ever edits those two numbers. No facilities/prices invented.
  */
-import { BedDouble, Phone } from "lucide-react";
+import { ArrowRight, BedDouble, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSiteContent } from "@/lib/site-content";
 import { createClient } from "@/lib/supabase/client";
@@ -70,12 +70,14 @@ export default function HostelSection({ compact = false }: { compact?: boolean }
         <p className="hostel-progress-text">
           <span>{`${text("hostel.progress_label", "Hostel Seats Settled")} ${settled} / ${total}`}</span>
         </p>
-        <a className="primary-btn hostel-call" href={`tel:${String(phone).replace(/[^+\d]/g,"")}`}>
-          <Phone size={15} aria-hidden="true" /> {`${text("hostel.cta", "Call The Office To Reserve")}: ${phone}`}
-        </a>
-        <a className="outline-btn hostel-page-link" href={sitePath("/hostel")}>
-          {text("hostel.page_link", "Explore Apple Hostel")}
-        </a>
+        <div className="hostel-actions">
+          <a className="primary-btn hostel-call" href={`tel:${String(phone).replace(/[^+\d]/g,"")}`}>
+            <Phone size={15} aria-hidden="true" /> {`${text("hostel.cta", "Call The Office To Reserve")}: ${phone}`}
+          </a>
+          <a className="outline-btn hostel-page-link" href={sitePath("/hostel")}>
+            {text("hostel.page_link", "Visit Apple Hostel")} <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

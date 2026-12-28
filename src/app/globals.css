@@ -172,3 +172,22 @@ input[type=checkbox],input[type=radio]{accent-color:var(--apple-red,#c00000)}
   background:var(--apple-burgundy,#600000);color:#fff;padding:12px 18px;
   border-radius:0 0 12px 12px;font-weight:750;transition:transform .15s ease}
 .skip-link:focus,.skip-link:focus-visible{transform:translateY(0);top:0;color:#fff;text-decoration:none;outline:3px solid #e69a00;outline-offset:2px}
+
+/* ===== Topbar control alignment (Updates / language / user / Sign Out) =====
+   One shared spec so every pill in a header row is the same height, radius
+   and centre line. The language button is portalled inside
+   .notification-center, so that container must be a centred flex row —
+   otherwise the two buttons align on their text baseline and their tops
+   and bottoms sit at different heights. */
+:root{--topbar-control-h:46px}
+.notification-center{display:inline-flex;align-items:center;gap:10px}
+.language-switch-desktop{display:inline-flex;align-items:center;margin-left:0}
+.notification-trigger,
+.language-switch-desktop .language-switch{
+  box-sizing:border-box;height:var(--topbar-control-h);min-height:var(--topbar-control-h);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:0 16px;border:2px solid #ecdcc0;border-radius:999px;background:#fffdf8;
+  color:#600000;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;
+}
+.notification-trigger svg{flex:0 0 auto;display:block}
+.notification-trigger:hover,.language-switch-desktop .language-switch:hover{background:#fff5f5;transform:none}

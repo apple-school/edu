@@ -643,3 +643,53 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
  .workspace-sidebar nav button{min-height:34px;padding:6px 11px}
  .sidebar-bottom button,.sidebar-bottom a{min-height:36px;padding:8px 12px}
 }
+
+/* ===== Topbar alignment: user chip, Updates, नेपाली, Sign Out on one line =====
+   All four controls share --topbar-control-h (46px), pill radius, 2px border,
+   centred content and equal 10px gaps. Previously: user chip ~47px
+   (34px avatar + padding + border), Updates min-height 44px, language
+   ~40px with 9px radius and an 8px margin, Sign Out padding-sized —
+   and the language button sat inside .notification-center, which was not
+   a flex row, so it baseline-aligned instead of centre-aligning. */
+.workspace-top{align-items:center}
+.workspace-top-actions{display:flex;align-items:center;gap:10px}
+.workspace .topbar-user{
+  box-sizing:border-box;height:var(--topbar-control-h);min-height:var(--topbar-control-h);
+  display:inline-flex;align-items:center;gap:10px;padding:4px 15px 4px 5px;
+  border:2px solid #f0dfc2;border-radius:999px;line-height:1;
+}
+.workspace .topbar-user .avatar{width:34px;height:34px;flex:0 0 34px;line-height:1}
+.workspace .topbar-user-text{justify-content:center;gap:2px;line-height:1.15}
+.workspace .notification-center{display:inline-flex;align-items:center;gap:10px}
+.workspace .notification-trigger,
+.workspace .language-switch-desktop .language-switch,
+.workspace-top-actions .outline-btn{
+  box-sizing:border-box;height:var(--topbar-control-h);min-height:var(--topbar-control-h);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:0 17px;border:2px solid #ecdcc0;border-radius:999px;background:#fffdf8;
+  color:#600000;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;
+}
+.workspace .notification-trigger svg,.workspace-top-actions .outline-btn svg{flex:0 0 auto;display:block}
+.workspace .language-switch-desktop{margin-left:0}
+@media(max-width:1100px){
+  .workspace-top-actions{flex-wrap:wrap;align-items:center}
+}
+@media(max-width:650px){
+  .workspace-top-actions{gap:8px}
+  .workspace .notification-center{gap:8px}
+  .workspace .notification-trigger{width:var(--topbar-control-h);padding:0}
+  .workspace-top-actions .outline-btn{padding:0 14px;font-size:12.5px}
+  .workspace .topbar-user{padding:4px 5px}
+}
+
+/* Sidebar profile + role pill: centred against the avatar, pill text centred */
+.profile-chip{align-items:center}
+.profile-chip>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.profile-chip b{line-height:1.2}
+.profile-chip small{display:inline-flex;align-items:center;margin-top:0;padding:3px 10px;line-height:1.25}
+.workspace .role-pill{display:inline-flex;align-items:center;line-height:1.25}
+
+/* Stat cards: icon chip and label share one centre line */
+.workspace .stat-card{align-items:center}
+.workspace .stat-card svg{display:block;align-self:center}
+.workspace .stat-card span{align-self:center;line-height:1.3}

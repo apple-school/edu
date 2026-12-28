@@ -7,6 +7,7 @@ import LanguageProvider from "@/components/LanguageProvider";
 import SiteTheme from "@/components/SiteTheme";
 
 const siteUrl = "https://apple-school.github.io/edu/";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -21,6 +22,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   keywords: ["Apple International School", "Apple Montessori School", "school in Kathmandu", "school admissions Nepal", "Tinkune", "Gairigaun"],
   robots: { index: true, follow: true },
+  icons: {
+    icon: `${basePath}/images/apple-logo.webp`,
+    apple: `${basePath}/images/apple-touch-icon.png`,
+  },
   openGraph: {
     title: "Apple International School",
     description: "A joyful place to learn, grow and discover.",
@@ -28,9 +33,11 @@ export const metadata: Metadata = {
     locale: "en_NP",
     url: siteUrl,
     siteName: "Apple International School",
+    images: [{ url: `${basePath}/images/welcome-banner.webp`, width: 1920, height: 480, alt: "Welcome to Apple International School" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: [`${basePath}/images/welcome-banner.webp`],
     title: "Apple International School",
     description: "A joyful place to learn, grow and discover.",
   },

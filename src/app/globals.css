@@ -9,7 +9,9 @@
   --muted: #6B7280;
   --background: #fff;
   --foreground: var(--ink);
-  --site-font: Arial, Helvetica, sans-serif;
+  --site-font: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --gold: #E69A00;
+  --cream: #FFFAF1;
   --site-radius: 10px;
 }
 * { box-sizing: border-box; }

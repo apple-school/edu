@@ -383,3 +383,10 @@ footer{padding:56px var(--page-x) 0}
 /* Footer brand visibility fix */
 .footer-brand b{color:#fff}
 .footer-brand small{color:#cfe8c6}
+
+/* Home link in main nav (homepage + inner pages via PublicShell) */
+.nav-home{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;font-weight:800;color:var(--apple-burgundy,#600000);white-space:nowrap;transition:background .18s ease,color .18s ease}
+.nav-home:hover{background:var(--gold-soft,#fff3d6);text-decoration:none}
+.nav-home:focus-visible{outline:3px solid #d99b32;outline-offset:2px}
+@media(max-width:680px){.nav-home{justify-content:flex-start;padding:12px 6px;font-size:15px}}
+html[data-theme="dark"] .nav-home{color:#ffb3a7}

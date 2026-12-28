@@ -1,8 +1,8 @@
 "use client";
+import PublicShell from "@/components/PublicShell";
 import {useEffect,useState} from "react";
 import {createClient} from "@/lib/supabase/client";
 import PageBlocksRenderer,{PageBlock} from "@/components/PageBlocksRenderer";
-import {sitePath} from "@/lib/paths";
 
 export default function DynamicSchoolPage(){
  const [page,setPage]=useState<any>(null);
@@ -18,5 +18,5 @@ export default function DynamicSchoolPage(){
   return()=>{void sb.removeChannel(channel);};
  },[]);
  useEffect(()=>{if(page?.title)document.title=page.title+" | Apple International School";},[page?.title]);
- return <main id="main-content" className="dynamic-school-page"><header><a href={sitePath("/")}>🍎 Apple International School</a><a href={sitePath("/")}>Home</a></header>{loading?<p className="dynamic-page-message">Loading page…</p>:page?<><PageBlocksRenderer blocks={(page.blocks??[]) as PageBlock[]}/></>:<section className="dynamic-page-message"><h1>Page unavailable</h1><p>{error}</p></section>}<footer><a href={sitePath("/")}>Apple International School</a><span>Gairigaun, Tinkune, Kathmandu, Nepal</span></footer></main>;
+ return <PublicShell crumb={page?.title??"Page"}><main id="main-content" className="dynamic-school-page">{loading?<p className="dynamic-page-message">Loading page…</p>:page?<><PageBlocksRenderer blocks={(page.blocks??[]) as PageBlock[]}/></>:<section className="dynamic-page-message"><h1>Page unavailable</h1><p>{error}</p></section>}</main></PublicShell>;
 }

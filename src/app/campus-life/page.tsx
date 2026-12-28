@@ -1,4 +1,5 @@
 "use client";
+import PublicShell from "@/components/PublicShell";
 
 import EcaSection from "@/components/EcaSection";
 import { useSiteContent } from "@/lib/site-content";
@@ -8,8 +9,7 @@ import { ArrowRight, Images, Landmark } from "lucide-react";
 export default function CampusLifePage() {
   const { text: txt } = useSiteContent();
   return (
-    <main id="main-content" className="public-content campus-life-page">
-      <a href={sitePath("/")}>← Home</a>
+    <PublicShell crumb="Campus Life"><main id="main-content" className="public-content campus-life-page">
       <span className="eyebrow">Life at Apple</span>
       <h1>{txt("campus.title", "Campus Life at Apple")}</h1>
       <p>
@@ -55,6 +55,6 @@ export default function CampusLifePage() {
           </em>
         </a>
       </div>
-    </main>
+    </main></PublicShell>
   );
 }

@@ -20,6 +20,21 @@ export default function Home() {
   const [slides, setSlides] = useState<Slide[]>([]);
   const [slideIndex, setSlideIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const closePopups = (event: PointerEvent) => {
+      if ((event.target as HTMLElement | null)?.closest(".header")) return;
+      document.querySelectorAll("details.nav-group[open]").forEach((node) => node.removeAttribute("open"));
+      setMenuOpen(false);
+    };
+    const closeEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      document.querySelectorAll("details.nav-group[open]").forEach((node) => node.removeAttribute("open"));
+      setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", closePopups);
+    document.addEventListener("keydown", closeEscape);
+    return () => { document.removeEventListener("pointerdown", closePopups); document.removeEventListener("keydown", closeEscape); };
+  }, []);
   const [settings, setSettings] = useState<any>(null);
   const [homeSections, setHomeSections] = useState<any[]>([]);
   const [events, setEvents] = useState<any[]>([]);

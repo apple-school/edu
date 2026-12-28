@@ -1,0 +1,62 @@
+# Apple International School — Website Admin Handover
+
+## Sign in
+1. Open https://apple-school.github.io/edu/
+2. Choose **Admin access** and sign in with your own school account.
+3. Only users with the **Owner** or **Admin** role can edit public website content and design.
+
+Do not share one administrator password among staff. Create a separate login for each person and assign the lowest role they need.
+
+## Edit existing website content
+Open **Website** in the left workspace menu. Use the website modules to manage:
+- Website text & buttons — prepared page headings, descriptions, navigation labels, footer text, button labels and link destinations.
+- Site settings & theme — school contact details, logo, favicon, social links, footer text, colours, fonts, button shape and header style.
+- Hero slider — homepage banner images/videos, titles and CTA links.
+- Homepage sections — show/hide and edit the existing homepage section data.
+- Faculty, facilities, testimonials, notices, events, downloads and gallery — manage the records and media shown by those pages.
+
+Save each record after editing. Public content changes are read from Supabase; normal content edits do not require a GitHub deployment.
+
+## Use the visual page builder
+1. Select **Website** in the left menu.
+2. Select **Visual page builder** using the button in the top bar or the website module tabs.
+3. Select **Home page** or choose **New** to create another page.
+4. Add a section: Hero / banner, Text section, Image section, Feature cards, Photo gallery, Call-to-action or Spacer.
+5. Drag section cards to reorder them. The up/down arrows are also available for keyboard, touch and precise movement.
+6. Select a section to edit its text, image, button destination, colours, alignment and spacing.
+7. Use the Desktop and Mobile preview controls before publishing.
+
+### Safe draft and publishing workflow
+- **Save draft** stores private edits. If a page is already live, visitors continue seeing the current published version.
+- **Publish page** makes the edited version public.
+- **View live page** opens the currently published page; the editor canvas previews your unsaved/draft changes.
+- **Unpublish page** removes the page from public view. Its saved draft remains in the editor.
+- **Delete page** permanently removes a custom page. The Home page cannot be deleted.
+
+For the Home page, leave **Use this design instead of the current homepage sections** unchecked until the new layout is ready. When checked and published, the new block layout replaces the existing homepage sections between the website header and footer. The current header and footer remain in place.
+
+## Create a custom page
+1. In the builder, select **New**.
+2. Enter a title and a lowercase URL slug using letters, numbers and hyphens (for example, `school-life`).
+3. Add and arrange sections, then **Save draft** to keep a private copy.
+4. Review the canvas and select **Publish page** when ready.
+5. Tick **Show this page in website navigation** before publishing if it should appear under the public **Resources** menu.
+
+Custom pages use this public URL format:
+`https://apple-school.github.io/edu/pages/?slug=your-page-slug`
+
+## Photos and media
+The builder uploads images to the school's public Gallery storage bucket. The existing Hero slider, Faculty, Facilities and Gallery modules have their own upload controls. Use appropriately compressed JPG, PNG or WebP images, write meaningful alt text, and obtain parent/guardian permission before publishing identifiable student photos.
+
+## Important limits
+- The visual builder is a **section/block-based editor**, not a free-form pixel canvas. It supports adding, removing, editing, styling and dragging sections into a new order; it does not let an administrator write arbitrary HTML, JavaScript or CSS or move every element freely.
+- The prepared text editor covers common public-facing content. Some fixed form labels, validation messages, calendar controls and parts of the staff/admin interface remain part of the application code.
+- Creating new custom pages does not create a new GitHub Pages folder for every slug. They are served through the shared `/pages/?slug=...` route.
+- Changing code, adding new block types or changing the underlying page structure still requires a developer and a successful GitHub Pages build.
+
+## Before handing access to staff
+- Test an Owner account and a separate Admin account.
+- Confirm that a teacher/accountant account cannot access website design tools.
+- Test saving a draft on an already-published page and confirm the live page does not change until Publish.
+- Test a custom page, navigation visibility and mobile layout.
+- Keep the Owner account secure and retain access to the GitHub repository and Supabase project for technical maintenance.

@@ -2,69 +2,7 @@
 
 import { useSiteContent } from "@/lib/site-content";
 import { sitePath } from "@/lib/paths";
-
-/**
- * Seat availability for new admission.
- * Site content key: seats.availability — a JSON array, for example:
- *   [{"class":"Playgroup","seats":8,"closed":false},{"class":"One","seats":0,"closed":true}]
- * Classes: Playgroup, Nursery, L.K.G, U.K.G, One, Two, … Ten.
- * When the key is empty or invalid, only the general message is shown —
- * no seat numbers are ever invented here.
- */
-const CLASS_ORDER = [
-  "Playgroup",
-  "Nursery",
-  "L.K.G",
-  "U.K.G",
-  "One",
-  "Two",
-  "Three",
-  "Four",
-  "Five",
-  "Six",
-  "Seven",
-  "Eight",
-  "Nine",
-  "Ten",
-];
-
-type SeatRow = { class: string; seats: number | null; closed: boolean };
-
-function parseSeats(raw: string): SeatRow[] {
-  if (!raw.trim()) return [];
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const rows: SeatRow[] = [];
-    for (const item of parsed) {
-      if (!item || typeof item !== "object") continue;
-      const record = item as Record<string, unknown>;
-      const name = typeof record.class === "string" ? record.class.trim() : "";
-      if (!name) continue;
-      const seats =
-        typeof record.seats === "number" && Number.isFinite(record.seats)
-          ? Math.max(0, Math.floor(record.seats))
-          : null;
-      rows.push({ class: name, seats, closed: record.closed === true });
-    }
-    const rank = (name: string) => {
-      const index = CLASS_ORDER.findIndex(
-        (c) => c.toLowerCase() === name.toLowerCase().replace(/^class\s+/i, ""),
-      );
-      return index === -1 ? CLASS_ORDER.length : index;
-    };
-    return rows.sort((a, b) => rank(a.class) - rank(b.class));
-  } catch {
-    return [];
-  }
-}
-
-function displayName(name: string): string {
-  const bare = name.replace(/^class\s+/i, "");
-  return /^(one|two|three|four|five|six|seven|eight|nine|ten)$/i.test(bare)
-    ? `Class ${bare[0].toUpperCase()}${bare.slice(1).toLowerCase()}`
-    : name;
-}
+import { displayClassLabel, parseSeats } from "@/lib/seats";
 
 export default function SeatAvailability() {
   const { text: txt } = useSiteContent();
@@ -90,7 +28,7 @@ export default function SeatAvailability() {
                 key={row.class}
                 className={`feat-seat-chip ${closed ? "feat-seat-chip-full" : "feat-seat-chip-left"}`}
               >
-                <small className="feat-seat-class">{displayName(row.class)}</small>
+                <small className="feat-seat-class">{displayClassLabel(row.class)}</small>
                 <b aria-hidden="true">{closed ? "Full" : row.seats ?? "Few"}</b>
                 {closed ? (
                   <span className="feat-pill feat-pill-red notice-tag">Admission Closed</span>

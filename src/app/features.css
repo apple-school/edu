@@ -611,3 +611,68 @@ button.feat-chip.active {
   box-shadow: none;
   opacity: 0;
 }
+
+/* ---------- Chip picker (class / relationship / time / sort) ---------- */
+.chip-picker { border: 0; margin: 0; padding: 0; min-width: 0; }
+.chip-picker legend {
+  font-size: 13px; font-weight: 700; color: #5c5348;
+  padding: 0; margin-bottom: 9px;
+}
+.public-form .chip-picker legend { font-size: 12px; color: #555; }
+.chip-picker-options { display: flex; flex-wrap: wrap; gap: 9px; }
+.chip-picker-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+}
+.chip-option {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 5px; min-height: 50px; padding: 10px 14px;
+  border: 2px solid #ecdcc0; border-radius: 14px; background: #fffdf8;
+  font-size: 14px; font-weight: 700; color: #4a4238; text-align: center;
+  cursor: pointer; user-select: none;
+  transition: border-color .16s ease, background .16s ease, color .16s ease,
+    box-shadow .16s ease, transform .16s ease;
+}
+.chip-option:hover { border-color: var(--gold, #e69a00); transform: translateY(-1px); }
+.chip-option input {
+  position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer;
+}
+.chip-option:has(input:focus-visible) {
+  outline: 3px solid #8a5a00; outline-offset: 3px;
+}
+.chip-option-selected {
+  background: linear-gradient(135deg, #8f0000, var(--apple-burgundy, #600000));
+  border-color: var(--gold, #e69a00); color: #fff;
+  box-shadow: 0 10px 24px rgba(96, 0, 0, .28);
+}
+.chip-option-disabled {
+  background: #f4efe8; border-color: #e3d9c8; color: #a79a86;
+  cursor: not-allowed; box-shadow: none;
+}
+.chip-option-disabled:hover { border-color: #e3d9c8; transform: none; }
+.chip-option-disabled .chip-option-label { text-decoration: line-through; }
+.chip-option-disabled input { cursor: not-allowed; }
+.chip-option-badge {
+  font-size: 10.5px; font-weight: 800; letter-spacing: .02em;
+  padding: 2px 8px; border-radius: 999px; line-height: 1.5; white-space: nowrap;
+}
+.chip-badge-red { background: #fbe3e0; color: #a00000; }
+.chip-badge-gold { background: #fdf0d3; color: #8a5a00; }
+.chip-badge-green { background: #e2f2df; color: #256b25; }
+.chip-option-selected .chip-option-badge { background: rgba(255, 255, 255, .92); }
+.chip-picker-hint { display: block; margin-top: 8px; font-size: 12.5px; color: #8a7a63; }
+@media (max-width: 560px) {
+  .chip-picker-grid { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); }
+  .chip-option { min-height: 48px; padding: 9px 8px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-option { transition: none; }
+  .chip-option:hover { transform: none; }
+}
+
+/* ---------- Styled native select (long lists only, e.g. Careers position) ---------- */
+.public-form select.styled-select, .feat-field select.styled-select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 44px; font-weight: 600; color: #27352a; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23600000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 15px center;
+}

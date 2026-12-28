@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import ListSkeleton from "@/components/ListSkeleton";
 import ReviewForm from "@/components/ReviewForm";
+import { ChipPicker } from "@/components/ChipPicker";
 import StarRating from "@/components/StarRating";
 import { parseSeedReviews } from "@/lib/seedReviews";
 type Review = { id: string; person_name: string; person_role?: string | null; quote: string; photo_url?: string | null; rating?: number | null; created_at?: string | null };
@@ -47,12 +48,16 @@ export default function Testimonials() {
                 <span>{count}</span>
               </div>))}
             </div>
-            <label>Sort Reviews{" "}
-              <select value={sort} onChange={(e) => setSort(e.target.value as "highest" | "newest")}>
-                <option value="highest">Highest Rated First</option>
-                <option value="newest">Newest First</option>
-              </select>
-            </label>
+            <ChipPicker
+              legend="Sort Reviews"
+              name="review-sort"
+              value={sort}
+              onChange={(value) => setSort(value as "highest" | "newest")}
+              options={[
+                { value: "highest", label: "Highest Rated First" },
+                { value: "newest", label: "Newest First" },
+              ]}
+            />
           </section>
         )}
         <div className="public-cards">

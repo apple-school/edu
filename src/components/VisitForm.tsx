@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
+import { ChipPicker, ClassPicker } from "@/components/ChipPicker";
 
 /**
  * "Book A School Visit" form. Saves into contact_messages (same columns as
@@ -10,24 +11,6 @@ import { sitePath } from "@/lib/paths";
  * "[School Visit]" subject, then best-effort emails the office through the
  * notify-school-message function. The office confirms the visit by phone.
  */
-const CLASSES = [
-  "Playgroup",
-  "Nursery",
-  "L.K.G",
-  "U.K.G",
-  "Class One",
-  "Class Two",
-  "Class Three",
-  "Class Four",
-  "Class Five",
-  "Class Six",
-  "Class Seven",
-  "Class Eight",
-  "Class Nine",
-  "Class Ten",
-  "Not Sure Yet",
-];
-
 const TIMES = ["Morning", "Midday", "Afternoon"];
 
 type Fields = {
@@ -168,32 +151,27 @@ export default function VisitForm() {
               onChange={set("phone")}
             />
           </label>
-          <label className="feat-field">
-            Class For Admission
-            <select value={fields.className} onChange={set("className")}>
-              <option value="">Choose A Class</option>
-              {CLASSES.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <ClassPicker
+            legend="Class For Admission"
+            name="visit-class"
+            value={fields.className}
+            onChange={(className) => setFields((current) => ({ ...current, className }))}
+            extraOption={{ value: "Not Sure Yet", label: "Not Sure Yet" }}
+          />
           <label className="feat-field">
             Preferred Visit Date
             <input type="date" value={fields.date} onChange={set("date")} />
           </label>
-          <label className="feat-field">
-            Preferred Time
-            <select value={fields.time} onChange={set("time")}>
-              <option value="">Any Time In School Hours</option>
-              {TIMES.map((time) => (
-                <option key={time} value={time}>
-                  {time}
-                </option>
-              ))}
-            </select>
-          </label>
+          <ChipPicker
+            legend="Preferred Time"
+            name="visit-time"
+            value={fields.time}
+            onChange={(time) => setFields((current) => ({ ...current, time }))}
+            options={[
+              { value: "", label: "Any Time In School Hours" },
+              ...TIMES.map((time) => ({ value: time, label: time })),
+            ]}
+          />
           <label className="feat-field">
             Your Message (Optional)
             <textarea

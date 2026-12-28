@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./workspace.css";
+import "./public.css";
 import { brand } from "@/lib/branding";
 
 export const metadata: Metadata = {

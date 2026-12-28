@@ -721,3 +721,102 @@ html[data-theme="dark"] .mobile-menu{background:#20262d;border-color:#343c45;col
   align-items:center;
 }
 .admissions-cta-actions{align-items:stretch}
+
+/* ============================================================
+   Footer redesign (owner feedback): balanced columns, one link
+   rhythm, no dead burgundy space, WhatsApp never covers the
+   bottom bar. Shared by homepage + PublicShell via SiteFooter.
+   ============================================================ */
+footer{padding:48px var(--page-x) 0}
+footer .footer-main{
+  display:grid;
+  grid-template-columns:1.35fr 1.05fr .85fr 1.05fr;
+  gap:clamp(28px,3.5vw,48px);
+  align-items:start;
+  padding-bottom:36px;
+}
+footer .footer-col{min-width:0}
+footer .footer-heading{
+  display:block;
+  min-height:20px;
+  margin:0 0 16px;
+  color:#ffd98a;
+  font-size:13px;
+  font-weight:850;
+  letter-spacing:.4px;
+  line-height:1.45;
+  text-transform:none;
+}
+/* Brand column: about + mini-CTA + social fill the column height */
+footer .footer-col-brand{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+footer .footer-brand{margin:0}
+footer .footer-about{margin:0;max-width:300px;color:#f3e3d3;font-size:13.5px;line-height:1.65}
+footer .footer-mini-cta{
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  width:100%;max-width:320px;
+  padding:16px 18px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;
+}
+footer .footer-mini-cta-title{color:#ffe9b8;font-size:12.5px;font-weight:850;letter-spacing:.3px;line-height:1.45}
+footer .footer-hostel-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#ffb400,#e69a00);color:#4a1c00;
+  font-size:12.5px;font-weight:850;line-height:1.3;
+  padding:8px 14px;border-radius:999px;
+  transition:transform .18s ease;
+}
+footer .footer-hostel-chip:hover{transform:translateY(-1px);text-decoration:none}
+footer .footer-apply-link{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:13px;font-weight:800}
+footer .footer-apply-link:hover{color:#ffd98a;text-decoration:none}
+footer .social-links{margin:0;gap:10px}
+/* One link rhythm for both link columns */
+footer .footer-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+footer .footer-links a{
+  display:block;padding:5px 0;
+  color:#f3e3d3;font-size:13.5px;line-height:1.5;
+  transition:color .15s ease,transform .15s ease;
+}
+footer .footer-links a:hover{color:#ffd98a;text-decoration:none;transform:translateX(3px)}
+/* Visit Us: icon contact rows at the same density */
+footer .footer-contact-list{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:14px}
+footer .footer-contact-list li{display:flex;gap:10px;align-items:flex-start;color:#f3e3d3;font-size:13.5px;line-height:1.6}
+footer .footer-contact-list svg{flex:0 0 auto;margin-top:3px;color:#ffd98a}
+footer .footer-contact-list a{color:#f3e3d3;overflow-wrap:anywhere}
+footer .footer-contact-list a:hover{color:#ffd98a;text-decoration:none}
+footer .footer-hours-label{color:#ffd98a;font-weight:800;font-size:12px;letter-spacing:.3px}
+footer .footer-contact{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;
+  color:#fff;font-size:13px;font-weight:800;
+  transition:background .18s ease,border-color .18s ease;
+}
+footer .footer-contact:hover{background:rgba(255,255,255,.14);border-color:#ffd98a;text-decoration:none}
+/* Bottom bar: Admin Access sits clear of the floating WhatsApp
+   button (28px offset + ~180px wide on desktop, icon-only
+   below 1100px) instead of hiding underneath it. */
+footer .footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.22);
+  padding:18px 208px 22px 0;
+  color:#e8d9c8;font-size:12px;line-height:1.6;
+}
+footer .footer-bottom a{color:#fff;font-weight:700;white-space:nowrap}
+footer .footer-bottom a:hover{color:#ffd98a;text-decoration:none}
+@media(max-width:1100px){
+  footer .footer-bottom{padding-right:96px}
+}
+@media(max-width:1024px){
+  footer .footer-main{grid-template-columns:1fr 1fr;gap:36px 32px}
+  footer .footer-about,footer .footer-mini-cta{max-width:none}
+}
+@media(max-width:560px){
+  footer{padding-top:40px}
+  footer .footer-main{grid-template-columns:1fr;gap:32px;padding-bottom:32px}
+  footer .footer-bottom{padding-right:88px}
+}
+@media(prefers-reduced-motion:reduce){
+  footer .footer-links a,footer .footer-hostel-chip{transition:none}
+  footer .footer-links a:hover,footer .footer-hostel-chip:hover{transform:none}
+}

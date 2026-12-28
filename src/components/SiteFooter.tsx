@@ -1,0 +1,185 @@
+"use client";
+
+/**
+ * Shared site footer — one component for the homepage and every
+ * PublicShell inner page so the two can never drift apart.
+ *
+ * Balanced four-column rhythm: brand + about + Session 2084 /
+ * hostel mini-CTA + social | Visit Us (contact icons + hours) |
+ * Explore (8 links) | Admissions & Resources (8 links). Link lists
+ * are real <ul>s with one shared line-height/gap so every column
+ * reads at the same density and headings align at the top.
+ */
+import { ArrowRight, BedDouble, Clock, Facebook, Mail, MapPin, Phone } from "lucide-react";
+import { brand } from "@/lib/branding";
+import { sitePath } from "@/lib/paths";
+
+type FooterSettings = {
+  school_name?: string | null;
+  address?: string | null;
+  phone_primary?: string | null;
+  phone_secondary?: string | null;
+  email?: string | null;
+  logo_url?: string | null;
+  footer_text?: string | null;
+  social_links?: Record<string, string> | null;
+} | null;
+
+export default function SiteFooter({
+  settings,
+  copy,
+  contentHref,
+  hostelLeft,
+}: {
+  settings: FooterSettings;
+  copy: (key: string, fallback: string) => string;
+  contentHref: (key: string, fallback: string) => string;
+  hostelLeft: number;
+}) {
+  const logo = settings?.logo_url || sitePath("/images/apple-logo.webp");
+  const schoolShort = (settings?.school_name ?? "Apple International School")
+    .replace(/ International School$/i, "")
+    .toUpperCase();
+  const phonePrimary = settings?.phone_primary ?? brand.phones[0];
+  const phoneSecondary = settings?.phone_secondary ?? brand.phones[1];
+  const email = settings?.email ?? brand.email;
+  const tel = (value: string) => `tel:${String(value).replace(/[^+\d]/g, "")}`;
+  const safeHref = (value: string) =>
+    value.startsWith("/") && !value.startsWith("//")
+      ? sitePath(value)
+      : /^(https?:|mailto:|tel:|#)/i.test(value)
+        ? value
+        : "#";
+  const socialLinks = Object.entries(settings?.social_links ?? {});
+  const hasFacebook = socialLinks.some(([label]) => label.toLowerCase().includes("facebook"));
+
+  const exploreLinks: Array<[string, string]> = [
+    [sitePath("/"), copy("home.nav.home", "Home")],
+    [sitePath("/about"), copy("home.nav.about", "About")],
+    [sitePath("/wings/montessori"), "Apple Montessori"],
+    [sitePath("/wings/international"), "Apple International"],
+    [sitePath("/staff"), copy("home.nav.staff", "Staff")],
+    [sitePath("/facilities"), copy("home.nav.facilities", "Facilities")],
+    [sitePath("/hostel"), copy("home.nav.hostel", "Apple Hostel")],
+    [sitePath("/campus-life"), copy("home.nav.campus", "Campus Life")],
+  ];
+  const admissionsLinks: Array<[string, string]> = [
+    [sitePath("/admissions"), copy("home.admission.button", "Apply For Admission")],
+    [sitePath("/track-admission"), copy("home.nav.track_admission", "Track Admission")],
+    [sitePath("/contact#visit"), copy("home.nav.book_visit", "Book A Visit")],
+    [sitePath("/admissions#seats"), copy("home.nav.seat_availability", "Seat Availability")],
+    [sitePath("/fees"), copy("home.nav.fees", "Fees")],
+    [sitePath("/downloads"), copy("home.nav.downloads", "Downloads")],
+    [sitePath("/parent-corner"), copy("home.nav.parent_corner", "Parent Corner")],
+    [sitePath("/notices"), copy("home.nav.notices", "Notices")],
+  ];
+
+  return (
+    <footer id="contact">
+      <div className="footer-main">
+        <div className="footer-col footer-col-brand">
+          <a className="brand footer-brand" href={sitePath("/")} aria-label="Apple International School — home">
+            {/* Plain img: CMS logo URLs are arbitrary hosts, matching the homepage. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="brand-logo" src={logo} alt="Apple International School logo" width={512} height={512} loading="lazy" decoding="async" />
+            <span>
+              <b>{schoolShort}</b>
+              <small>International School</small>
+            </span>
+          </a>
+          <p className="footer-about">
+            {settings?.footer_text ?? "A joyful place to learn, grow and discover."}
+          </p>
+          <div className="footer-mini-cta">
+            <span className="footer-mini-cta-title">
+              {copy("home.cta.eyebrow", "Admissions Open — Session 2084")}
+            </span>
+            <a className="footer-hostel-chip" href={sitePath("/hostel")}>
+              <BedDouble size={14} aria-hidden="true" />
+              <span>
+                {hostelLeft > 0
+                  ? `${copy("home.nav.hostel", "Apple Hostel")} — ${hostelLeft} ${copy("hostel.seats_left", "Seats Left")}`
+                  : `${copy("home.nav.hostel", "Apple Hostel")} — ${copy("hostel.full", "Hostel Full")}`}
+              </span>
+              <ArrowRight size={13} aria-hidden="true" />
+            </a>
+            <a className="footer-apply-link" href={contentHref("home.admission.button", "/admissions")}>
+              {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="social-links">
+            {!hasFacebook && (
+              <a href="https://www.facebook.com/ourappleourpride/" target="_blank" rel="noopener noreferrer">
+                <Facebook size={13} aria-hidden="true" /> Facebook
+              </a>
+            )}
+            {socialLinks.map(([label, url]) => (
+              <a key={label} href={safeHref(String(url))} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <nav className="footer-col" aria-label={copy("home.footer.visit", "Visit Us")}>
+          <b className="footer-heading">{copy("home.footer.visit", "Visit Us")}</b>
+          <ul className="footer-contact-list">
+            <li>
+              <MapPin size={15} aria-hidden="true" />
+              <span>{settings?.address ?? brand.location}</span>
+            </li>
+            <li>
+              <Phone size={15} aria-hidden="true" />
+              <span>
+                <a href={tel(phonePrimary)}>{phonePrimary}</a>
+                <br />
+                <a href={tel(phoneSecondary)}>{phoneSecondary}</a>
+              </span>
+            </li>
+            <li>
+              <Mail size={15} aria-hidden="true" />
+              <a href={`mailto:${email}`}>{email}</a>
+            </li>
+            <li>
+              <Clock size={15} aria-hidden="true" />
+              <span>
+                <span className="footer-hours-label">{copy("school.hours_label", "School Hours")}</span>
+                <br />
+                {copy("school.hours", "Monday–Friday · 9:20 AM – 3:20 PM")}
+              </span>
+            </li>
+          </ul>
+          <a className="footer-contact" href={contentHref("home.footer.contact_button", "/contact")}>
+            {copy("home.footer.contact_button", "Send An Inquiry")} <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </nav>
+
+        <nav className="footer-col" aria-label={copy("home.footer.explore", "Explore")}>
+          <b className="footer-heading">{copy("home.footer.explore", "Explore")}</b>
+          <ul className="footer-links">
+            {exploreLinks.map(([href, label]) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav className="footer-col" aria-label={copy("home.footer.admissions_resources", "Admissions & Resources")}>
+          <b className="footer-heading">{copy("home.footer.admissions_resources", "Admissions & Resources")}</b>
+          <ul className="footer-links">
+            {admissionsLinks.map(([href, label]) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div className="footer-bottom">
+        <span>{`© ${new Date().getFullYear()} Apple International School. All rights reserved.`}</span>
+        <a href={contentHref("home.footer.admin", "/admin")}>{copy("home.footer.admin", "Admin Access")}</a>
+      </div>
+    </footer>
+  );
+}

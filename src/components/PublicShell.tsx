@@ -11,10 +11,11 @@
  */
 import { useEffect, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, ChevronRight, Facebook, Home, Menu, Phone } from "lucide-react";
+import { ArrowRight, ChevronRight, Home, Menu, Phone } from "lucide-react";
 import Image from "next/image";
 import NotificationCenter from "@/components/NotificationCenter";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import SiteFooter from "@/components/SiteFooter";
 import { useAutoHideHeader } from "@/components/useAutoHideHeader";
 import { brand } from "@/lib/branding";
 import { createClient } from "@/lib/supabase/client";
@@ -249,76 +250,7 @@ export default function PublicShell({
         </section>
       )}
 
-      <footer id="contact">
-        <div className="footer-main">
-          <div>
-            <a className="brand footer-brand" href={sitePath("/")} aria-label="Apple International School — home">
-              <Image className="brand-logo" src={logo} alt="Apple International School logo" width={512} height={512} />
-              <span>
-                <b>{schoolShort}</b>
-                <small>International School</small>
-              </span>
-            </a>
-            <p>{settings?.footer_text ?? "A joyful place to learn, grow and discover."}</p>
-          </div>
-          <div>
-            <b>{copy("home.footer.visit", "Visit Us")}</b>
-            <p>{settings?.address ?? brand.location}</p>
-            <p>
-              <a href={`tel:${String(settings?.phone_primary ?? brand.phones[0]).replace(/[^+\d]/g,"")}`}>{settings?.phone_primary ?? brand.phones[0]}</a>
-              <br />
-              <a href={`tel:${String(settings?.phone_secondary ?? brand.phones[1]).replace(/[^+\d]/g,"")}`}>{settings?.phone_secondary ?? brand.phones[1]}</a>
-            </p>
-            <p className="footer-hours">
-              <span>{`${copy("school.hours_label", "School Hours")} `}</span>
-              <br />
-              {copy("school.hours", "Monday–Friday · 9:20 AM – 3:20 PM")}
-            </p>
-          </div>
-          <div>
-            <b>{copy("home.footer.explore", "Explore")}</b>
-            <p><a href={sitePath("/")}>{copy("home.nav.home", "Home")}</a></p>
-            <p><a href={sitePath("/about")}>{copy("home.nav.about", "About")}</a></p>
-            <p><a href={sitePath("/wings/montessori")}>Apple Montessori</a></p>
-            <p><a href={sitePath("/wings/international")}>Apple International</a></p>
-            <p><a href={sitePath("/staff")}>{copy("home.nav.staff", "Staff")}</a></p>
-            <p><a href={sitePath("/facilities")}>{copy("home.nav.facilities", "Facilities")}</a></p>
-            <p><a href={sitePath("/hostel")}>{copy("home.nav.hostel", "Apple Hostel")}</a></p>
-            <p><a href={sitePath("/campus-life")}>{copy("home.nav.campus", "Campus Life")}</a></p>
-          </div>
-          <div>
-            <b>{copy("home.footer.admissions_resources", "Admissions & Resources")}</b>
-            <p><a href={sitePath("/admissions")}>{copy("home.admission.button", "Apply For Admission")}</a></p>
-            <p><a href={sitePath("/track-admission")}>{copy("home.nav.track_admission", "Track Admission")}</a></p>
-            <p><a href={sitePath("/contact#visit")}>{copy("home.nav.book_visit", "Book A Visit")}</a></p>
-            <p><a href={sitePath("/admissions#seats")}>{copy("home.nav.seat_availability", "Seat Availability")}</a></p>
-            <p><a href={sitePath("/fees")}>{copy("home.nav.fees", "Fees")}</a></p>
-            <p><a href={sitePath("/downloads")}>{copy("home.nav.downloads", "Downloads")}</a></p>
-            <p><a href={sitePath("/parent-corner")}>{copy("home.nav.parent_corner", "Parent Corner")}</a></p>
-            <p><a href={sitePath("/notices")}>{copy("home.nav.notices", "Notices")}</a></p>
-            <p><a href={`mailto:${settings?.email ?? brand.email}`}>{settings?.email ?? brand.email}</a></p>
-            <a className="footer-contact" href={contentHref("home.footer.contact_button", "/contact")}>
-              {copy("home.footer.contact_button", "Send An Inquiry")} <ArrowRight size={15} />
-            </a>
-            <div className="social-links">
-              {!Object.keys(settings?.social_links ?? {}).some((label) => label.toLowerCase().includes("facebook")) && (
-                <a href="https://www.facebook.com/ourappleourpride/" target="_blank" rel="noopener noreferrer">
-                  <Facebook size={13} /> Facebook
-                </a>
-              )}
-              {Object.entries(settings?.social_links ?? {}).map(([label, url]) => (
-                <a key={label} href={safeHref(String(url))} target="_blank" rel="noopener noreferrer">
-                  {label}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <span>{`© ${new Date().getFullYear()} Apple International School. All rights reserved.`}</span>
-          <a href={contentHref("home.footer.admin", "/admin")}>{copy("home.footer.admin", "Admin Access")}</a>
-        </div>
-      </footer>
+      <SiteFooter settings={settings} copy={copy} contentHref={contentHref} hostelLeft={hostelLeft} />
       <WhatsAppButton />
     </div>
   );

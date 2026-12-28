@@ -1,72 +1,20 @@
 "use client";
-
-import { useEffect, useState } from "react";
-import { Bell, BellRing, CalendarDays, FileText } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
-import { sitePath } from "@/lib/paths";
-
-type AlertItem = { id:string; title:string; detail:string; href:string; type:"notice"|"event"; created:string };
-
-export default function NotificationCenter() {
-  const [items,setItems] = useState<AlertItem[]>([]);
-  const [open,setOpen] = useState(false);
-  const [permission,setPermission] = useState("unsupported");
-  const [message,setMessage] = useState("");
-
-  useEffect(() => {
-    if(typeof window!=="undefined" && "Notification" in window) setPermission(Notification.permission);
-    const sb=createClient();
-    if(!sb) return;
-    let active=true;
-    const load=async()=>{
-      const [notices,events]=await Promise.all([
-        sb.from("notices").select("id,title,category,slug,created_at").eq("is_published",true).order("created_at",{ascending:false}).limit(5),
-        sb.from("events").select("id,title,category,starts_at").eq("is_published",true).gte("starts_at",new Date().toISOString()).order("starts_at").limit(5)
-      ]);
-      if(!active)return;
-      const next:AlertItem[]=[
-        ...(notices.data??[]).map((x:any)=>({id:"n-"+x.id,title:x.title,detail:x.category||"School notice",href:"/notices",type:"notice" as const,created:x.created_at})),
-        ...(events.data??[]).map((x:any)=>({id:"e-"+x.id,title:x.title,detail:x.category||"Upcoming school event",href:"/calendar",type:"event" as const,created:x.starts_at}))
-      ].sort((a,b)=>new Date(b.created).getTime()-new Date(a.created).getTime()).slice(0,8);
-      setItems(next);
-    };
-    void load();
-    const announce=(title:string,body:string,url:string)=>{
-      const type:AlertItem["type"]=url==="/calendar"?"event":"notice";
-      setItems(current=>[{id:"live-"+Date.now(),title,detail:body,href:url,type,created:new Date().toISOString()},...current].slice(0,8));
-      if("Notification" in window && Notification.permission==="granted") new Notification(title,{body});
-    };
-    const channel=sb.channel("apple-school-live-alerts")
-      .on("postgres_changes",{event:"*",schema:"public",table:"notices"},payload=>{
-        const row=payload.new as any;if(row?.is_published)announce(row.title||"New school notice",row.category||"A new notice has been published.","/notices");
-      })
-      .on("postgres_changes",{event:"*",schema:"public",table:"events"},payload=>{
-        const row=payload.new as any;if(row?.is_published)announce(row.title||"New school event",row.category||"A new event has been added.","/calendar");
-      }).subscribe();
-    return()=>{active=false;void sb.removeChannel(channel);};
-  },[]);
-
-  async function enable() {
-    if(!("Notification" in window)){setMessage("This browser does not support notifications.");return;}
-    const result=await Notification.requestPermission();
-    setPermission(result);
-    setMessage(result==="granted"?"Browser alerts are enabled while this website is open.": "Notifications were not allowed. You can change this in your browser settings.");
-  }
-
-  return <div className="notification-center">
-    <button type="button" className="notification-trigger" aria-label="School notifications" aria-expanded={open} onClick={()=>setOpen(!open)}>
-      {items.length?<BellRing size={17}/>:<Bell size={17}/>}<span>Updates</span>{items.length>0&&<i>{items.length}</i>}
-    </button>
-    {open&&<div className="notification-panel">
-      <div className="notification-panel-head"><div><b>School updates</b><small>Notices and upcoming events</small></div><button type="button" onClick={()=>setOpen(false)}>×</button></div>
-      {permission!=="granted"&&<div className="notification-enable"><span>Get browser alerts for new notices and events.</span><button type="button" onClick={()=>void enable()}>Enable alerts</button></div>}
-      {message&&<p className="notification-message">{message}</p>}
-      <div className="notification-list">{items.map(item=><a href={sitePath(item.href)} key={item.id} onClick={()=>setOpen(false)}>
-        <span className={"notification-icon "+item.type}>{item.type==="notice"?<FileText size={15}/>:<CalendarDays size={15}/>}</span>
-        <span className="notification-copy"><b>{item.title}</b><small>{item.detail}</small></span>
-      </a>)}
-      {!items.length&&<p className="notification-empty">No recent updates yet.</p>}</div>
-      <a className="notification-all" href={sitePath("/notices")} onClick={()=>setOpen(false)}>View all school notices →</a>
-    </div>}
-  </div>;
+import {useEffect,useRef,useState} from "react";
+import {Bell,BellRing,CalendarDays,FileText} from "lucide-react";
+import {createClient} from "@/lib/supabase/client";
+import {sitePath} from "@/lib/paths";
+type AlertItem={id:string;title:string;detail:string;href:string;type:"notice"|"event";created:string};
+const SEEN_KEY="apple-school-updates-seen-at";
+export default function NotificationCenter(){
+ const [items,setItems]=useState<AlertItem[]>([]),[open,setOpen]=useState(false),[permission,setPermission]=useState("unsupported"),[message,setMessage]=useState(""),[seenAt,setSeenAt]=useState(0);
+ const rootRef=useRef<HTMLDivElement>(null);
+ useEffect(()=>{try{setSeenAt(Number(localStorage.getItem(SEEN_KEY)||0));}catch{}if("Notification"in window)setPermission(Notification.permission);const sb=createClient();if(!sb)return;let active=true;
+ const load=async()=>{const [n,e]=await Promise.all([sb.from("notices").select("id,title,category,slug,created_at").eq("is_published",true).order("created_at",{ascending:false}).limit(5),sb.from("events").select("id,title,category,starts_at").eq("is_published",true).gte("starts_at",new Date().toISOString()).order("starts_at").limit(5)]);if(!active)return;setItems([...(n.data??[]).map((x:any)=>({id:"n-"+x.id,title:x.title,detail:x.category||"School notice",href:"/notices",type:"notice" as const,created:x.created_at})),...(e.data??[]).map((x:any)=>({id:"e-"+x.id,title:x.title,detail:x.category||"Upcoming school event",href:"/calendar",type:"event" as const,created:x.starts_at}))].sort((a,b)=>new Date(b.created).getTime()-new Date(a.created).getTime()).slice(0,8));};void load();
+ const announce=(title:string,body:string,url:string)=>{const type:AlertItem["type"]=url==="/calendar"?"event":"notice",created=new Date().toISOString();setItems(cur=>[{id:"live-"+Date.now(),title,detail:body,href:url,type,created},...cur].slice(0,8));if("Notification"in window&&Notification.permission==="granted")new Notification(title,{body});};
+ const channel=sb.channel("apple-school-live-alerts").on("postgres_changes",{event:"*",schema:"public",table:"notices"},p=>{const r=p.new as any;if(r?.is_published)announce(r.title||"New school notice",r.category||"A new notice has been published.","/notices");}).on("postgres_changes",{event:"*",schema:"public",table:"events"},p=>{const r=p.new as any;if(r?.is_published)announce(r.title||"New school event",r.category||"A new event has been added.","/calendar");}).subscribe();return()=>{active=false;void sb.removeChannel(channel);};},[]);
+ useEffect(()=>{if(!open)return;const outside=(e:PointerEvent)=>{if(rootRef.current&&!rootRef.current.contains(e.target as Node))setOpen(false);};const esc=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false);};document.addEventListener("pointerdown",outside);document.addEventListener("keydown",esc);return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",esc);};},[open]);
+ function toggle(){const now=Date.now();setSeenAt(now);try{localStorage.setItem(SEEN_KEY,String(now));}catch{}setOpen(v=>!v);}
+ async function enable(){if(!("Notification"in window)){setMessage("This browser does not support notifications.");return;}const p=await Notification.requestPermission();setPermission(p);setMessage(p==="granted"?"Browser alerts are enabled while this website is open.":"Notifications were not allowed. You can change this in your browser settings.");}
+ const unread=items.filter(x=>new Date(x.created).getTime()>seenAt).length;
+ return <div className="notification-center" ref={rootRef}><button type="button" className="notification-trigger" aria-label="School notifications" aria-expanded={open} onClick={toggle}>{unread>0?<BellRing size={17}/>:<Bell size={17}/>}<span>Updates</span>{unread>0&&<i>{unread}</i>}</button>{open&&<div className="notification-panel"><div className="notification-panel-head"><div><b>School updates</b><small>Notices and upcoming events</small></div><button type="button" aria-label="Close updates" onClick={()=>setOpen(false)}>×</button></div>{permission!=="granted"&&<div className="notification-enable"><span>Get browser alerts for new notices and events.</span><button type="button" onClick={()=>void enable()}>Enable alerts</button></div>}{message&&<p className="notification-message">{message}</p>}<div className="notification-list">{items.map(item=><a href={sitePath(item.href)} key={item.id} onClick={()=>setOpen(false)}><span className={"notification-icon "+item.type}>{item.type==="notice"?<FileText size={15}/>:<CalendarDays size={15}/>}</span><span className="notification-copy"><b>{item.title}</b><small>{item.detail}</small></span></a>)}{!items.length&&<p className="notification-empty">No recent updates yet.</p>}</div><a className="notification-all" href={sitePath("/notices")} onClick={()=>setOpen(false)}>View all school notices →</a></div>}</div>;
 }

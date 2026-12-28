@@ -17,7 +17,7 @@ type CalendarEntry = {
   source: EntrySource;
   location?: string | null;
 };
-const months = ["Baisakh","Jestha","Ashadh","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"];
+const months = ["वैशाख / Baisakh","जेठ / Jestha","असार / Ashadh","साउन / Shrawan","भदौ / Bhadra","असोज / Ashwin","कार्तिक / Kartik","मंसिर / Mangsir","पुष / Poush","माघ / Magh","फागुन / Falgun","चैत / Chaitra"];
 const weekdays = ["आइत","सोम","मंगल","बुध","बिही","शुक्र","शनि"];
 const palette: Record<string,string> = {
   holiday:"#dc2626", event:"#16a34a", exam:"#d97706", ptm:"#2563eb",
@@ -144,7 +144,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
 
   return <section className="bs-calendar">
     <div className="calendar-head">
-      <div><span className="eyebrow">APPLE INTERNATIONAL SCHOOL · SCHOOL YEAR</span><h2>Apple Calendar {year}</h2><p>National festivals, public holidays, school events, examinations and parent meetings.</p></div>
+      <div><span className="eyebrow">APPLE INTERNATIONAL SCHOOL · SCHOOL YEAR</span><h2>Apple Calendar {year.toLocaleString("ne-NP")} / {year}</h2><p>National festivals, public holidays, school events, examinations and parent meetings.</p></div>
       <div className="bs-controls"><button onClick={()=>shift(-1)} aria-label="Previous month"><ChevronLeft/></button><b>{months[month-1]} {year}</b><button onClick={()=>shift(1)} aria-label="Next month"><ChevronRight/></button></div>
     </div>
     <div className="calendar-legend">

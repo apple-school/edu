@@ -145,7 +145,7 @@
 .workspace{background:linear-gradient(160deg,#fffaf1,#fdf3e3 55%,#f3f7ec);color:#2b2118;font-family:var(--site-font,"Trebuchet MS","Segoe UI",system-ui,Arial,sans-serif)}
 .workspace .eyebrow,.staff-login .eyebrow{text-transform:none;letter-spacing:.05em}
 .workspace .builder-eyebrow{text-transform:none;letter-spacing:.05em}
-.workspace :focus-visible,.staff-login :focus-visible{outline:3px solid #e69a00;outline-offset:2px;border-radius:6px}
+.workspace :focus-visible,.staff-login :focus-visible{outline:3px solid #8a5a00;outline-offset:2px;border-radius:6px}
 .workspace button,.workspace a,.staff-login button,.staff-login a{min-height:44px}
 .workspace .primary-btn{background:linear-gradient(135deg,#d90404,#c00000 55%,#600000);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;display:inline-flex;align-items:center;gap:8px;justify-content:center;box-shadow:0 10px 24px rgba(192,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
 .workspace .primary-btn:hover:not(:disabled){transform:translateY(-2px)}
@@ -467,7 +467,7 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
 .editor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .editor-field{display:flex;flex-direction:column;gap:8px;min-width:0;background:#fffdf8;border:1.5px solid #f6e7cf;border-radius:16px;padding:14px}
 .editor-field.span-two{grid-column:1/-1}
-.editor-field-highlight{outline:3px solid #e69a00;outline-offset:2px}
+.editor-field-highlight{outline:3px solid #8a5a00;outline-offset:2px}
 .editor-field-label{font-size:13px;font-weight:850;color:#4a3f33}
 .editor-field input[type=text],.editor-field input[type=number],.editor-field select,.editor-field textarea{width:100%;box-sizing:border-box;border:2px solid #ecdcc0;border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;font-weight:450;background:#fff;color:#2b2118;min-height:46px}
 .editor-field textarea{line-height:1.6;resize:vertical}
@@ -483,7 +483,7 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
 .switch-track:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .18s ease}
 .switch input:checked+.switch-track{background:#307030}
 .switch input:checked+.switch-track:after{transform:translateX(22px)}
-.switch input:focus-visible+.switch-track{outline:3px solid #e69a00;outline-offset:2px}
+.switch input:focus-visible+.switch-track{outline:3px solid #8a5a00;outline-offset:2px}
 .number-stepper{display:flex;align-items:stretch;gap:8px}
 .number-stepper button{width:46px;border:2px solid #ecdcc0;background:#fff3d6;border-radius:12px;font-size:20px;font-weight:850;cursor:pointer;color:#600000}
 .number-stepper input{text-align:center}
@@ -578,7 +578,7 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
 .bs-calendar .calendar-empty{background:repeating-linear-gradient(45deg,#fffdf8,#fffdf8 8px,#fdf6ea 8px,#fdf6ea 16px);border-style:dashed}
 .bs-calendar .calendar-day{display:flex;flex-direction:column;align-items:stretch;gap:2px;cursor:pointer;font:inherit;color:#3d3833;overflow:hidden;outline:none}
 .bs-calendar .calendar-day:hover{border-color:#e8cf9f;background:#fffdf8}
-.bs-calendar .calendar-day:focus-visible{outline:3px solid #e69a00;outline-offset:2px}
+.bs-calendar .calendar-day:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}
 .bs-calendar .day-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .bs-calendar .calendar-day strong{font-size:19px;line-height:1.15}
 .bs-calendar .calendar-day small{font-size:10.5px;color:#9a8d7c;margin:0}
@@ -721,7 +721,7 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
 .calendar-type-chip small{font-size:11.5px;font-weight:650;color:#8a7a66}
 .calendar-type-chip:hover{border-color:#e8cf9f;background:#fffdf6}
 .calendar-type-chip.selected{box-shadow:0 8px 20px rgba(96,0,0,.12)}
-.calendar-type-chip:focus-visible,.calendar-switch:focus-visible,.calendar-manage-types:focus-visible{outline:3px solid #e69a00;outline-offset:2px}
+.calendar-type-chip:focus-visible,.calendar-switch:focus-visible,.calendar-manage-types:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}
 .calendar-title-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .calendar-modal .color-presets{display:flex;gap:10px;flex-wrap:wrap}
 .calendar-modal .color-presets button{width:38px;height:38px;border:3px solid #fff;outline:1.5px solid #d8c9a8;border-radius:50%;cursor:pointer;padding:0}

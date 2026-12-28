@@ -69,7 +69,7 @@ export default function HostelSection({ compact = false }: { compact?: boolean }
         <p className="hostel-progress-text">
           <span>{`${text("hostel.progress_label", "Hostel Seats Settled")} ${settled} / ${total}`}</span>
         </p>
-        <a className="primary-btn hostel-call" href={`tel:${phone}`}>
+        <a className="primary-btn hostel-call" href={`tel:${String(phone).replace(/[^+\d]/g,"")}`}>
           <Phone size={15} aria-hidden="true" /> {`${text("hostel.cta", "Call The Office To Reserve")}: ${phone}`}
         </a>
       </div>

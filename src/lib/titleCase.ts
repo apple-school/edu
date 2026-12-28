@@ -8,7 +8,7 @@
  */
 const ACRONYMS = new Set([
   "ECA", "BS", "CSV", "CRM", "PG", "ICT", "GK", "AM", "PM", "NPR", "CV", "ID",
-  "L.K.G", "U.K.G", "LKG", "UKG", "URL", "PDF", "SMS", "PTM",
+  "L.K.G", "U.K.G", "LKG", "UKG", "URL", "PDF", "SMS", "PTM", "MB", "GB", "SEE", "NEB", "SLC", "GPS", "IT",
 ]);
 
 export function titleCase(input: string): string {

@@ -35,7 +35,7 @@ a { color: inherit; text-decoration: none; }
 
 .language-switch{position:fixed;right:18px;bottom:18px;z-index:9999;border:0;border-radius:999px;background:#c00000;color:#fff;padding:12px 18px;font-weight:800;font-size:13px;box-shadow:0 8px 28px #0003;cursor:pointer}
 .language-switch:hover{background:#800000;transform:translateY(-2px)}
-a{cursor:pointer}a:hover{text-decoration:underline}button:not(:disabled){cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d99b32;outline-offset:3px}
+a{cursor:pointer}a:hover{text-decoration:underline}button:not(:disabled){cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8a5a00;outline-offset:3px}
 
 /* Site-wide appearance controls managed from the owner/admin website editor */
 button,.primary-btn,.outline-btn,.nav-cta,.record-modal,input,select,textarea{border-radius:var(--site-radius,10px)}
@@ -54,7 +54,7 @@ html[data-theme="system"] body{background:Canvas;color:CanvasText}
 
 /* Language control: beside Updates on desktop, in the Resources/More menu on mobile */
 .language-switch-desktop{display:inline-flex;align-items:center;margin-left:8px}.language-switch-desktop .language-switch{position:static;z-index:auto;border:1px solid #eadada;border-radius:9px;background:#fff;color:#9f0000;padding:10px 14px;font-size:12px;box-shadow:none;white-space:nowrap}.language-switch-desktop .language-switch:hover{background:#fff5f5;transform:none}.language-switch-mobile{display:none}
-@media(max-width:760px){.language-switch-desktop{display:none!important}.language-switch-mobile{display:flex!important;align-items:center;justify-content:space-between;padding:13px 16px;margin:4px 0;border-top:1px solid #eee;color:var(--apple-red,#c00000);font-weight:750;font-size:14px}.language-switch-mobile span{font-size:17px}}
+@media(max-width:760px){.language-switch-desktop{display:inline-flex!important}.language-switch-mobile{display:flex!important;align-items:center;justify-content:space-between;padding:13px 16px;margin:4px 0;border-top:1px solid #eee;color:var(--apple-red,#c00000);font-weight:750;font-size:14px}.language-switch-mobile span{font-size:17px}}
 
 /* Current school logo in staff login and every role portal */
 .login-brand img{display:block;width:auto;height:auto;max-width:190px;max-height:88px;object-fit:contain;margin:0 auto 10px}.workspace-brand img{width:42px;height:42px;object-fit:contain;border-radius:9px;flex:0 0 auto}
@@ -171,7 +171,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--apple-red,#c00000)}
 .skip-link{position:fixed;left:12px;top:0;transform:translateY(-110%);z-index:10000;
   background:var(--apple-burgundy,#600000);color:#fff;padding:12px 18px;
   border-radius:0 0 12px 12px;font-weight:750;transition:transform .15s ease}
-.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);top:0;color:#fff;text-decoration:none;outline:3px solid #e69a00;outline-offset:2px}
+.skip-link:focus,.skip-link:focus-visible{transform:translateY(0);top:0;color:#fff;text-decoration:none;outline:3px solid #8a5a00;outline-offset:2px}
 
 /* ===== Topbar control alignment (Updates / language / user / Sign Out) =====
    One shared spec so every pill in a header row is the same height, radius
@@ -214,7 +214,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--apple-red,#c00000)}
 .skip-link:focus-visible{
   width:auto;height:auto;padding:12px 18px;margin:0;overflow:visible;
   clip-path:none;z-index:1002;border-radius:0 0 12px 12px;
-  color:#fff;text-decoration:none;outline:3px solid #e69a00;outline-offset:2px;
+  color:#fff;text-decoration:none;outline:3px solid #8a5a00;outline-offset:2px;
 }
 
 /* ===== Auto-hiding header (public header + dashboard topbar) =====

@@ -35,11 +35,11 @@ export const metadata: Metadata = {
     locale: "en_NP",
     url: siteUrl,
     siteName: "Apple International School",
-    images: [{ url: `${basePath}/images/welcome-banner.webp`, width: 1920, height: 480, alt: "Welcome to Apple International School" }],
+    images: [{ url: "images/welcome-banner.webp", width: 1920, height: 480, alt: "Welcome to Apple International School" }],
   },
   twitter: {
     card: "summary_large_image",
-    images: [`${basePath}/images/welcome-banner.webp`],
+    images: ["images/welcome-banner.webp"],
     title: "Apple International School",
     description: "A joyful place to learn, grow and discover.",
   },
@@ -57,7 +57,11 @@ const organization = {
     addressCountry: "NP"
   },
   telephone: brand.phones,
-  email: brand.email
+  email: brand.email,
+  logo: `${siteUrl}images/apple-logo.webp`,
+  image: `${siteUrl}images/welcome-banner.webp`,
+  openingHours: "Mo-Fr 09:20-15:20",
+  sameAs: ["https://www.facebook.com/ourappleourpride/"]
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

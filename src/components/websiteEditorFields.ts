@@ -91,8 +91,8 @@ export const editorGroups: EditorGroup[] = [
   {"id": "settings:seasonal_banner_url", "label": "Homepage Campus Banner Image", "help": "Shown In The Homepage Campus Section. Upload A New Image Or Paste An Image Link.", "type": "image", "def": "", "source": "settings", "key": "seasonal_banner_url", "bucket": "banners"},
  ]},
  {id:"about",title:"About Us & Leadership",help:"Edit Principal And Coordinator Names And Messages, Mission, Vision And About Page Text.",preview:"/about",keywords:"principal coordinator mission vision history values leadership",fields:[
-  {"id": "content:about.principal.name", "label": "Principal Name", "help": "Shown On The About Us Page.", "type": "text", "def": "", "source": "content", "key": "about.principal.name", "page": "about"},
-  {"id": "content:about.coordinator.name", "label": "Coordinator Name", "help": "Shown On The About Us Page.", "type": "text", "def": "", "source": "content", "key": "about.coordinator.name", "page": "about"},
+  {"id": "content:about.principal.name", "label": "Principal Name", "help": "Shown On The About Us Page.", "type": "text", "def": "Tulasi Ram Kharel", "source": "content", "key": "about.principal.name", "page": "about"},
+  {"id": "content:about.coordinator.name", "label": "Coordinator Name", "help": "Shown On The About Us Page.", "type": "text", "def": "Hari Prasad Adhikari", "source": "content", "key": "about.coordinator.name", "page": "about"},
   {"id": "content:about.coordinator.message", "label": "Coordinator Message", "help": "Shown On The About Us Page.", "type": "text", "def": "Our coordinator's message will be shared here soon.", "source": "content", "key": "about.coordinator.message", "page": "about"},
   {"id": "content:about.affiliations.heading", "label": "Affiliations Heading", "help": "Shown On The About Us Page.", "type": "text", "def": "Our School Community", "source": "content", "key": "about.affiliations.heading", "page": "about"},
   {"id": "content:about.affiliations.label", "label": "Affiliations Label", "help": "Shown On The About Us Page.", "type": "text", "def": "Affiliations", "source": "content", "key": "about.affiliations.label", "page": "about"},

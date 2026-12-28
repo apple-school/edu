@@ -81,7 +81,7 @@ export default function Gallery() {
   const current = lightbox !== null ? photos[lightbox] : null;
   return (
     <PublicShell crumb="Gallery">
-      <main id="main-content" className="public-content gallery-page">
+      <main id="main-content" tabIndex={-1} className="public-content gallery-page">
         <span className="eyebrow">{txt("gallery.eyebrow", "Moments At Apple")}</span>
         <h1>{txt("gallery.title", "Photo & Video Gallery")}</h1>
         {!active && (

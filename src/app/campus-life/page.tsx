@@ -9,7 +9,7 @@ import { ArrowRight, Images, Landmark } from "lucide-react";
 export default function CampusLifePage() {
   const { text: txt } = useSiteContent();
   return (
-    <PublicShell crumb="Campus Life"><main id="main-content" className="public-content campus-life-page">
+    <PublicShell crumb="Campus Life"><main id="main-content" tabIndex={-1} className="public-content campus-life-page">
       <span className="eyebrow">Life At Apple</span>
       <h1>{txt("campus.title", "Campus Life At Apple")}</h1>
       <p>

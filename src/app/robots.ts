@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin/", "/teacher/", "/accountant/", "/setup/", "/reset-password/"],
+      disallow: ["/edu/admin/", "/edu/teacher/", "/edu/accountant/", "/edu/setup/", "/edu/reset-password/"],
     },
     sitemap: "https://apple-school.github.io/edu/sitemap.xml",
   };

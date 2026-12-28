@@ -130,7 +130,7 @@ export default function PublicShell({
       )}
       <div className="topline">
         <span>{settings?.address ?? brand.location}</span>
-        <a href={`tel:${settings?.phone_secondary ?? brand.phones[1]}`}>
+        <a href={`tel:${String(settings?.phone_secondary ?? brand.phones[1]).replace(/[^+\d]/g,"")}`}>
           <Phone size={13} /> {settings?.phone_secondary ?? brand.phones[1]}
         </a>
         <a href={`mailto:${settings?.email ?? brand.email}`}>{settings?.email ?? brand.email}</a>
@@ -226,7 +226,7 @@ export default function PublicShell({
             <a className="primary-btn" href={contentHref("home.admission.button", "/admissions")}>
               {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={16} />
             </a>
-            <a className="cta-call" href={`tel:${settings?.phone_secondary ?? brand.phones[1]}`}>
+            <a className="cta-call" href={`tel:${String(settings?.phone_secondary ?? brand.phones[1]).replace(/[^+\d]/g,"")}`}>
               <Phone size={15} /> {settings?.phone_secondary ?? brand.phones[1]}
             </a>
           </div>
@@ -249,9 +249,9 @@ export default function PublicShell({
             <b>{copy("home.footer.visit", "Visit Us")}</b>
             <p>{settings?.address ?? brand.location}</p>
             <p>
-              <a href={`tel:${settings?.phone_primary ?? brand.phones[0]}`}>{settings?.phone_primary ?? brand.phones[0]}</a>
+              <a href={`tel:${String(settings?.phone_primary ?? brand.phones[0]).replace(/[^+\d]/g,"")}`}>{settings?.phone_primary ?? brand.phones[0]}</a>
               <br />
-              <a href={`tel:${settings?.phone_secondary ?? brand.phones[1]}`}>{settings?.phone_secondary ?? brand.phones[1]}</a>
+              <a href={`tel:${String(settings?.phone_secondary ?? brand.phones[1]).replace(/[^+\d]/g,"")}`}>{settings?.phone_secondary ?? brand.phones[1]}</a>
             </p>
             <p className="footer-hours">
               <span>{`${copy("school.hours_label", "School Hours")} `}</span>

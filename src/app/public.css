@@ -400,7 +400,7 @@ html[data-theme="dark"] .dynamic-page-message{background:#20262d;border-color:#3
 }
 .public-content .filter-row{justify-content:center}
 .public-content .filter-row button{min-height:44px}
-.public-content .filter-row button:focus-visible{outline:3px solid #d99b32;outline-offset:2px}
+.public-content .filter-row button:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}
 
 /* ---- Staff cards ---- */
 .public-content .staff-grid{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
@@ -812,7 +812,7 @@ html[data-theme="dark"] .hostel-feature .hostel-card{background:linear-gradient(
 .lightbox-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,233,201,.45);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer}
 .lightbox-btn:hover{background:#a00000}
 .lightbox-close{position:absolute;top:18px;right:18px}
-.lightbox-btn:focus-visible,.lightbox-actions a:focus-visible,.lightbox-actions button:focus-visible,.gallery-page .gallery-tile-btn:focus-visible,.gallery-page .gallery-filters button:focus-visible{outline:3px solid #e69a00;outline-offset:3px}
+.lightbox-btn:focus-visible,.lightbox-actions a:focus-visible,.lightbox-actions button:focus-visible,.gallery-page .gallery-tile-btn:focus-visible,.gallery-page .gallery-filters button:focus-visible{outline:3px solid #8a5a00;outline-offset:3px}
 /* Uniform default sizes everywhere else */
 .public-content .staff-grid img{width:150px;height:150px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:4px solid #f7ead2;box-shadow:0 14px 30px rgba(96,0,0,.16)}
 .public-content .public-cards article>img{width:100%;aspect-ratio:8/5;height:auto;object-fit:cover;border-radius:16px}
@@ -837,3 +837,13 @@ html[data-theme="dark"] .hostel-feature .hostel-card{background:linear-gradient(
  .gallery-page .gallery-tile:hover img{transform:none}
  .gallery-shimmer i{animation:none}
 }
+
+/* Audit fixes 2026-12-28 */
+@media(max-width:640px){.notification-panel{position:fixed;left:12px;right:12px;top:76px;width:auto}}
+.public-content .public-cards article a.notice-photo{background:none;border:0;padding:0}
+.public-calendar-page{padding-left:var(--gutter,22px);padding-right:var(--gutter,22px)}
+@media(max-width:760px){.public-calendar-page{padding-left:var(--gutter,14px);padding-right:var(--gutter,14px)}}
+.public-content .public-form input,.public-content .public-form select,.public-content .public-form textarea{font-size:16px}
+.not-found-page{text-align:center;padding-top:64px;padding-bottom:64px}
+.not-found-page h1{font-size:clamp(34px,5vw,52px)}
+.footer-main a,.footer-bottom a{overflow-wrap:anywhere}

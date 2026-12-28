@@ -39,8 +39,8 @@ export default function About() {
     });
   }, []);
 
-  const principalName = txt("about.principal.name", s?.principal_name ?? "");
-  const coordinatorName = txt("about.coordinator.name", s?.coordinator_name ?? "");
+  const principalName = txt("about.principal.name", s?.principal_name || "Tulasi Ram Kharel");
+  const coordinatorName = txt("about.coordinator.name", s?.coordinator_name || "Hari Prasad Adhikari");
   const coordinatorMessage = txt(
     "about.coordinator.message",
     s?.coordinator_message ?? "Our coordinator's message will be shared here soon.",
@@ -48,7 +48,7 @@ export default function About() {
 
   return (
     <PublicShell crumb="About Us">
-      <main id="main-content" className="public-content about-page">
+      <main id="main-content" tabIndex={-1} className="public-content about-page">
         <section className="about-hero">
           <div>
             <span className="eyebrow">

@@ -46,7 +46,13 @@ export function useAutoHideHeader(lockedOpen = false) {
       hoverRef.current ||
       focusRef.current ||
       !!document.querySelector(
-        "details.nav-group[open], .nav.open, .notification-panel, .modal-backdrop, [role='dialog']",
+        ".nav.open, .notification-panel, .modal-backdrop, [role='dialog']",
+      ) ||
+      Array.from(document.querySelectorAll("details.nav-group[open]")).some(
+        (d) => {
+          const nav = d.closest(".nav");
+          return !nav || nav.classList.contains("open") || window.innerWidth > 1100;
+        },
       ),
     [],
   );

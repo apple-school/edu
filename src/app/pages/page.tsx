@@ -18,5 +18,5 @@ export default function DynamicSchoolPage(){
   return()=>{if(channel)try{void sb.removeChannel(channel);}catch{}};
  },[]);
  useEffect(()=>{if(page?.title)document.title=page.title+" | Apple International School";},[page?.title]);
- return <PublicShell crumb={page?.title??"Page"}><main id="main-content" className="dynamic-school-page">{loading?<p className="dynamic-page-message">Loading page…</p>:page?<><PageBlocksRenderer blocks={(page.blocks??[]) as PageBlock[]}/></>:<section className="dynamic-page-message"><h1>Page Unavailable</h1><p>{error}</p></section>}</main></PublicShell>;
+ return <PublicShell crumb={page?.title??"Page"}><main id="main-content" tabIndex={-1} className="dynamic-school-page">{loading?<p className="dynamic-page-message">Loading page…</p>:page?<><PageBlocksRenderer blocks={(page.blocks??[]) as PageBlock[]}/></>:<section className="dynamic-page-message"><h1>Page Unavailable</h1><p>{error}</p></section>}</main></PublicShell>;
 }

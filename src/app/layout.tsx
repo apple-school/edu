@@ -64,7 +64,7 @@ const organization = {
   logo: `${siteUrl}images/apple-logo.webp`,
   image: `${siteUrl}images/welcome-banner.webp`,
   openingHours: "Mo-Fr 09:20-15:20",
-  sameAs: ["https://www.facebook.com/ourappleourpride/"]
+  sameAs: [brand.socials.facebook, brand.socials.instagram, brand.socials.tiktok]
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

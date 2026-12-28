@@ -10,7 +10,8 @@
  * are real <ul>s with one shared line-height/gap so every column
  * reads at the same density and headings align at the top.
  */
-import { ArrowRight, BedDouble, Clock, Facebook, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, BedDouble, Clock, Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import TikTokIcon from "@/components/TikTokIcon";
 import { brand } from "@/lib/branding";
 import { sitePath } from "@/lib/paths";
 
@@ -58,8 +59,16 @@ export default function SiteFooter({
   // ("Apple International School · Education for fruitful life");
   // the identity block below replaces that combined line.
   const footerTextIsIdentity = !!footerText && /education\s+for\s+fruitful\s+life/i.test(footerText);
-  const socialLinks = Object.entries(settings?.social_links ?? {});
-  const hasFacebook = socialLinks.some(([label]) => label.toLowerCase().includes("facebook"));
+  const socialLinks = Object.entries(settings?.social_links ?? {}).filter(([, url]) => String(url).trim());
+  const socialUrl = (label: string, fallback = "") =>
+    socialLinks.find(([key]) => key.trim().toLowerCase() === label.toLowerCase())?.[1] ?? fallback;
+  const facebookUrl = socialUrl("Facebook", brand.socials.facebook);
+  const instagramUrl = socialUrl("Instagram", brand.socials.instagram);
+  const tiktokUrl = socialUrl("TikTok", brand.socials.tiktok);
+  const youtubeUrl = socialUrl("YouTube");
+  const otherSocialLinks = socialLinks.filter(
+    ([label]) => !["facebook", "instagram", "tiktok", "youtube"].includes(label.trim().toLowerCase()),
+  );
 
   const exploreLinks: Array<[string, string]> = [
     [sitePath("/"), copy("home.nav.home", "Home")],
@@ -121,13 +130,22 @@ export default function SiteFooter({
               {copy("home.admission.button", "Apply For Admission")} <ArrowRight size={14} aria-hidden="true" />
             </a>
           </div>
-          <div className="social-links">
-            {!hasFacebook && (
-              <a href="https://www.facebook.com/ourappleourpride/" target="_blank" rel="noopener noreferrer">
-                <Facebook size={13} aria-hidden="true" /> Facebook
+          <div className="social-links" aria-label="Social Media Links">
+            <a className="social-facebook" href={safeHref(String(facebookUrl))} target="_blank" rel="noopener noreferrer">
+              <Facebook size={13} aria-hidden="true" /> Facebook
+            </a>
+            <a className="social-instagram" href={safeHref(String(instagramUrl))} target="_blank" rel="noopener noreferrer">
+              <Instagram size={13} aria-hidden="true" /> Instagram
+            </a>
+            <a className="social-tiktok" href={safeHref(String(tiktokUrl))} target="_blank" rel="noopener noreferrer">
+              <TikTokIcon size={13} /> TikTok
+            </a>
+            {youtubeUrl && (
+              <a className="social-youtube" href={safeHref(String(youtubeUrl))} target="_blank" rel="noopener noreferrer">
+                <Youtube size={13} aria-hidden="true" /> YouTube
               </a>
             )}
-            {socialLinks.map(([label, url]) => (
+            {otherSocialLinks.map(([label, url]) => (
               <a key={label} href={safeHref(String(url))} target="_blank" rel="noopener noreferrer">
                 {label}
               </a>

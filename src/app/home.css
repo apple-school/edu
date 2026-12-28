@@ -825,3 +825,9 @@ footer .footer-bottom a:hover{color:#ffd98a;text-decoration:none}
 footer .footer-identity{margin:0;display:flex;flex-direction:column;gap:3px}
 footer .footer-school-name{display:block;color:#fff7e8;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:.01em}
 footer .footer-motto{display:block;color:#ffd98a;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px;line-height:1.45}
+
+/* Social links: same pill style, brand-coloured hover each */
+footer .social-links a.social-facebook:hover{background:#1877f2;color:#fff}
+footer .social-links a.social-instagram:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+footer .social-links a.social-tiktok:hover{background:#000;color:#fff;box-shadow:2px 2px 0 #25f4ee,-2px -2px 0 #fe2c55}
+footer .social-links a.social-youtube:hover{background:#ff0000;color:#fff}

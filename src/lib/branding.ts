@@ -4,6 +4,11 @@ export const brand = {
   location: "Gairigaun, Tinkune, Kathmandu, Nepal",
   phones: ["01-4112415", "+977 9861371371"],
   email: "appleschoolkathmandu@gmail.com",
+  socials: {
+    facebook: "https://www.facebook.com/ourappleourpride/",
+    instagram: "https://www.instagram.com/appleinternational.school/",
+    tiktok: "https://www.tiktok.com/@appleintl.school",
+  },
   colors: {
     apple: "#C00000",
     leaf: "#307030",

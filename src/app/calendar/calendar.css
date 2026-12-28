@@ -416,3 +416,33 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
 .calendar-publish-note .primary-btn{flex:0 0 auto}
 .unpublished-note{margin:8px 0;padding:8px 12px;border-radius:10px;background:#fff3d6;color:#7a5a12;font-size:12.5px;font-weight:800}
 .summary-unpublished{display:block;margin-top:2px;color:#a16207;font-size:11px;font-weight:800}
+
+/* ===== Public calendar layout fix (2026-12-28): panel/grid overlap =====
+   Root cause: the earlier QA layout made .bs-calendar a grid with named
+   areas (head/legend/detail/grid) and .calendar-layout display:contents.
+   The remake switched to .calendar-layout as the grid, but the stale
+   grid-area names on .calendar-detail/.calendar-grid then referred to
+   named lines that do not exist inside .calendar-layout, so panel and
+   grid were auto-placed into the same cell and overlapped.
+   This block is last + most specific: explicit columns, no named areas. */
+.public-calendar-page .bs-calendar{display:block}
+.public-calendar-page .bs-calendar .calendar-head,
+.public-calendar-page .bs-calendar .calendar-legend{grid-area:auto}
+.public-calendar-page .bs-calendar .calendar-layout{
+  display:grid;grid-template-areas:none;
+  grid-template-columns:minmax(270px,340px) minmax(0,1fr);
+  gap:22px;align-items:start}
+.public-calendar-page .bs-calendar .calendar-detail{
+  grid-area:auto;grid-column:1;grid-row:1;min-width:0;z-index:1}
+.public-calendar-page .bs-calendar .calendar-grid{
+  grid-area:auto;grid-column:2;grid-row:1;min-width:0;z-index:1;
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.public-calendar-page .bs-calendar .calendar-grid .weekday{display:block;visibility:visible}
+@media(max-width:1080px){
+  .public-calendar-page .bs-calendar .calendar-layout{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}
+}
+@media(max-width:900px){
+  .public-calendar-page .bs-calendar .calendar-layout{grid-template-columns:minmax(0,1fr)}
+  .public-calendar-page .bs-calendar .calendar-detail{grid-column:1;grid-row:1;position:static}
+  .public-calendar-page .bs-calendar .calendar-grid{grid-column:1;grid-row:2}
+}

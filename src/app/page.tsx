@@ -42,7 +42,8 @@ export default function Home() {
   const palette = settings?.brand_colors ?? {};
   const themeStyle = {"--apple-red":palette.primary??"#C00000","--apple-green":palette.secondary??"#307030","--apple-burgundy":palette.accent??"#600000"} as CSSProperties;
   return <main style={themeStyle}>
-    {settings?.urgent_ticker_enabled&&settings?.urgent_ticker_text&&<div className="urgent-ticker">{settings.urgent_ticker_text}</div>}\n    <div className="topline"><span>{settings?.address??brand.location}</span><a href={`tel:${settings?.phone_secondary??brand.phones[1]}`}><Phone size={13}/> {settings?.phone_secondary??brand.phones[1]}</a><a href={`mailto:${settings?.email??brand.email}`}>{settings?.email??brand.email}</a></div>
+    {settings?.urgent_ticker_enabled&&settings?.urgent_ticker_text&&<div className="urgent-ticker">{settings.urgent_ticker_text}</div>}
+    <div className="topline"><span>{settings?.address??brand.location}</span><a href={`tel:${settings?.phone_secondary??brand.phones[1]}`}><Phone size={13}/> {settings?.phone_secondary??brand.phones[1]}</a><a href={`mailto:${settings?.email??brand.email}`}>{settings?.email??brand.email}</a></div>
     <header className="header">
       <a className="brand" href="#">{settings?.logo_url?<img className="brand-logo" src={settings.logo_url} alt="Apple School logo"/>:<span className="brand-mark">a<span>✦</span></span>}<span><b>APPLE</b><small>INTERNATIONAL SCHOOL</small></span></a>
       <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation"><Menu/></button>
@@ -75,9 +76,9 @@ export default function Home() {
         <div><span className="wing-kicker">{wing === "montessori" ? "A GENTLE START. A STRONG FOUNDATION." : "THINK BIG. LEARN DEEPLY. LEAD FORWARD."}</span><h3>{selected.name}</h3><p>{wing === "montessori" ? "A warm, playful and nurturing environment where young children build confidence through exploration, purposeful play and hands-on discovery." : "A structured, inspiring academic environment that develops knowledge, critical thinking, creativity, leadership and future-ready skills."}</p><a href={sitePath(`/wings/${wing}`)} className="panel-link">Discover this wing <ArrowRight size={16}/></a></div>
         <div className="grade-list"><span>OUR GRADES</span>{selected.grades.map((grade) => <b key={grade}>{grade}</b>)}</div>
       </div>
-    </section>
+    </section>}
 
-    <section className="values" id="about"><div><BookOpen/><h3>Meaningful learning</h3><p>Strong foundations and learning that connects with life.</p></div><div><Trophy/><h3>Beyond academics</h3><p>Sports, arts, culture and practical life skills.</p></div><div><HeartHandshake/><h3>Care & belonging</h3><p>A supportive school community where every learner matters.</p></div><div><GraduationCap/><h3>Future ready</h3><p>Confidence, character and curiosity for tomorrow.</p></div></section>
+    {sectionEnabled("learning")&&<section className="values" id="about"><div><BookOpen/><h3>Meaningful learning</h3><p>Strong foundations and learning that connects with life.</p></div><div><Trophy/><h3>Beyond academics</h3><p>Sports, arts, culture and practical life skills.</p></div><div><HeartHandshake/><h3>Care & belonging</h3><p>A supportive school community where every learner matters.</p></div><div><GraduationCap/><h3>Future ready</h3><p>Confidence, character and curiosity for tomorrow.</p></div></section>
 
     <section className="notices" id="notices"><div className="section-heading left"><span className="eyebrow">STAY CONNECTED</span><h2>{section("notices")?.title??"School notices"}</h2><p>{section("notices")?.content?.description??"Important updates and announcements from our school."}</p></div><div className="notice-list">{notices.length ? notices.map(n => <a className="notice" key={n.id} href={sitePath("/notices")}><span className="notice-tag">{n.category}</span><b>{n.title}</b><ArrowRight size={17}/></a>) : <div className="empty-notice">New announcements will appear here. Please check back soon.</div>}<a className="all-link" href={sitePath("/notices")}>View all notices <ArrowRight size={16}/></a></div></section>
 

@@ -1,1 +1,2 @@
-export default function AdminPage() { return <main style={{maxWidth:760,margin:"5rem auto",padding:"1.5rem"}}><a href="/">← Home</a><h1>Apple CMS</h1><p>Secure administrator sign-in and role-gated content management are part of the next implementation phase.</p></main>; }
+import Workspace from "@/components/Workspace";
+export default function AdminPage(){return <Workspace portal="admin"/>;}

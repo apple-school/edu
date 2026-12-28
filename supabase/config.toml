@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.notify-school-message]
 verify_jwt = false
+
+[functions.track-admission]
+verify_jwt = false

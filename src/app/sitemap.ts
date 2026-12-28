@@ -20,12 +20,15 @@ const routes = [
   "/careers/",
   "/contact/",
   "/campus-life/",
+  "/hostel/",
+  "/track-admission/",
+  "/parent-corner/",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${base}${route}`,
     changeFrequency: route === "" || route === "/notices/" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/admissions/" ? 0.9 : 0.7,
+    priority: route === "" ? 1 : route === "/admissions/" ? 0.9 : route === "/hostel/" || route === "/track-admission/" || route === "/parent-corner/" ? 0.8 : 0.7,
   }));
 }

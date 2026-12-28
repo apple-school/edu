@@ -14,6 +14,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, ChevronRight, Facebook, Home, Menu, Phone } from "lucide-react";
 import Image from "next/image";
 import NotificationCenter from "@/components/NotificationCenter";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { useAutoHideHeader } from "@/components/useAutoHideHeader";
 import { brand } from "@/lib/branding";
 import { createClient } from "@/lib/supabase/client";
@@ -168,10 +169,20 @@ export default function PublicShell({
               <a onClick={close} href={sitePath("/#wings")}>{copy("home.nav.wings", "Our Wings")}</a>
               <a onClick={close} href={contentHref("home.nav.staff", "/staff")}>{copy("home.nav.staff", "Staff")}</a>
               <a onClick={close} href={contentHref("home.nav.facilities", "/facilities")}>{copy("home.nav.facilities", "Facilities")}</a>
-              <a onClick={close} href={contentHref("home.nav.stories", "/testimonials")}>{copy("home.nav.stories", "Stories")}</a>
+              <a className="nav-hostel" onClick={close} href={sitePath("/hostel")}>{`${copy("home.nav.hostel", "Apple Hostel")} `}<span className="nav-badge">{hostelBadge}</span></a>
               <a onClick={close} href={contentHref("home.nav.campus", "/campus-life")}>{copy("home.nav.campus", "Campus Life")}</a>
               <a onClick={close} href={sitePath("/#eca")}>{copy("home.nav.eca", "ECA Clubs")}</a>
-              <a className="nav-hostel" onClick={close} href={sitePath("/#hostel")}>{`${copy("home.nav.hostel", "Apple Hostel")} `}<span className="nav-badge">{hostelBadge}</span></a>
+              <a onClick={close} href={contentHref("home.nav.stories", "/testimonials")}>{copy("home.nav.stories", "Stories")}</a>
+            </div>
+          </details>
+          <details className="nav-group">
+            <summary>{copy("home.nav.admissions", "Admissions")}</summary>
+            <div className="nav-dropdown">
+              <a onClick={close} href={contentHref("home.admission.button", "/admissions")}>{copy("home.admission.button", "Apply For Admission")}</a>
+              <a onClick={close} href={sitePath("/track-admission")}>{copy("home.nav.track_admission", "Track Admission")}</a>
+              <a onClick={close} href={sitePath("/contact#visit")}>{copy("home.nav.book_visit", "Book A Visit")}</a>
+              <a onClick={close} href={contentHref("home.nav.fees", "/fees")}>{copy("home.nav.fees", "Fees")}</a>
+              <a onClick={close} href={sitePath("/admissions#seats")}>{copy("home.nav.seat_availability", "Seat Availability")}</a>
             </div>
           </details>
           <details className="nav-group">
@@ -180,13 +191,15 @@ export default function PublicShell({
               <a onClick={close} href={contentHref("home.nav.notices", "/notices")}>{copy("home.nav.notices", "Notices")}</a>
               <a onClick={close} href={contentHref("home.nav.calendar", "/calendar")}>{copy("home.nav.calendar", "BS Calendar")}</a>
               <a onClick={close} href={contentHref("home.nav.gallery", "/gallery")}>{copy("home.nav.gallery", "Gallery")}</a>
+              <a onClick={close} href={sitePath("/#results")}>{copy("home.nav.results", "Results")}</a>
             </div>
           </details>
           <details className="nav-group">
             <summary>{copy("home.nav.resources", "Resources")}</summary>
             <div className="nav-dropdown">
               <a onClick={close} href={contentHref("home.nav.downloads", "/downloads")}>{copy("home.nav.downloads", "Downloads")}</a>
-              <a onClick={close} href={contentHref("home.nav.fees", "/fees")}>{copy("home.nav.fees", "Fees")}</a>
+              <a onClick={close} href={sitePath("/parent-corner")}>{copy("home.nav.parent_corner", "Parent Corner")}</a>
+              <a onClick={close} href={sitePath("/track-admission")}>{copy("home.nav.track_admission", "Track Admission")}</a>
               <a onClick={close} href={contentHref("home.nav.careers", "/careers")}>{copy("home.nav.careers", "Careers")}</a>
               <a onClick={close} href={contentHref("home.nav.contact", "/contact")}>{copy("home.nav.contact", "Contact")}</a>
               {customNavPages.map((p: NavPage) => (
@@ -265,13 +278,24 @@ export default function PublicShell({
           <div>
             <b>{copy("home.footer.explore", "Explore")}</b>
             <p><a href={sitePath("/")}>{copy("home.nav.home", "Home")}</a></p>
+            <p><a href={sitePath("/about")}>{copy("home.nav.about", "About")}</a></p>
             <p><a href={sitePath("/wings/montessori")}>Apple Montessori</a></p>
             <p><a href={sitePath("/wings/international")}>Apple International</a></p>
-            <p><a href={sitePath("/admissions")}>Admissions</a></p>
-            <p><a href={sitePath("/#hostel")}>{copy("home.nav.hostel", "Apple Hostel")}</a></p>
+            <p><a href={sitePath("/staff")}>{copy("home.nav.staff", "Staff")}</a></p>
+            <p><a href={sitePath("/facilities")}>{copy("home.nav.facilities", "Facilities")}</a></p>
+            <p><a href={sitePath("/hostel")}>{copy("home.nav.hostel", "Apple Hostel")}</a></p>
+            <p><a href={sitePath("/campus-life")}>{copy("home.nav.campus", "Campus Life")}</a></p>
           </div>
           <div>
-            <b>{copy("home.footer.contact", "Get In Touch")}</b>
+            <b>{copy("home.footer.admissions_resources", "Admissions & Resources")}</b>
+            <p><a href={sitePath("/admissions")}>{copy("home.admission.button", "Apply For Admission")}</a></p>
+            <p><a href={sitePath("/track-admission")}>{copy("home.nav.track_admission", "Track Admission")}</a></p>
+            <p><a href={sitePath("/contact#visit")}>{copy("home.nav.book_visit", "Book A Visit")}</a></p>
+            <p><a href={sitePath("/admissions#seats")}>{copy("home.nav.seat_availability", "Seat Availability")}</a></p>
+            <p><a href={sitePath("/fees")}>{copy("home.nav.fees", "Fees")}</a></p>
+            <p><a href={sitePath("/downloads")}>{copy("home.nav.downloads", "Downloads")}</a></p>
+            <p><a href={sitePath("/parent-corner")}>{copy("home.nav.parent_corner", "Parent Corner")}</a></p>
+            <p><a href={sitePath("/notices")}>{copy("home.nav.notices", "Notices")}</a></p>
             <p><a href={`mailto:${settings?.email ?? brand.email}`}>{settings?.email ?? brand.email}</a></p>
             <a className="footer-contact" href={contentHref("home.footer.contact_button", "/contact")}>
               {copy("home.footer.contact_button", "Send An Inquiry")} <ArrowRight size={15} />
@@ -295,6 +319,7 @@ export default function PublicShell({
           <a href={contentHref("home.footer.admin", "/admin")}>{copy("home.footer.admin", "Admin Access")}</a>
         </div>
       </footer>
+      <WhatsAppButton />
     </div>
   );
 }

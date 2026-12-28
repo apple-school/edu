@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { useSiteContent } from "@/lib/site-content";
 import { createClient } from "@/lib/supabase/client";
 import { brand } from "@/lib/branding";
+import { sitePath } from "@/lib/paths";
 
 export default function HostelSection({ compact = false }: { compact?: boolean }) {
   const { text } = useSiteContent();
@@ -71,6 +72,9 @@ export default function HostelSection({ compact = false }: { compact?: boolean }
         </p>
         <a className="primary-btn hostel-call" href={`tel:${String(phone).replace(/[^+\d]/g,"")}`}>
           <Phone size={15} aria-hidden="true" /> {`${text("hostel.cta", "Call The Office To Reserve")}: ${phone}`}
+        </a>
+        <a className="outline-btn hostel-page-link" href={sitePath("/hostel")}>
+          {text("hostel.page_link", "Explore Apple Hostel")}
         </a>
       </div>
     </section>

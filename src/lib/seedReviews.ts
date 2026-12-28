@@ -1,0 +1,10 @@
+export type SeedReview={id:string;person_name:string;person_role:string;quote:string;photo_url:null;rating:number;created_at?:string|null};
+export const SEED_REVIEWS:SeedReview[]=[
+{id:"seed-ram",person_name:"Ram Narayan",person_role:"Parent",rating:5,photo_url:null,quote:"The teachers know my son by name and by nature. When he struggled with maths, his class teacher called us, made a simple plan, and within a term his confidence came back. That personal care is why we chose Apple."},
+{id:"seed-prakriti",person_name:"Prakriti Sharma",person_role:"Parent",rating:5,photo_url:null,quote:"My daughter runs to school happily every morning. The Montessori teachers are patient and joyful, and the ECA clubs — dance, art and sports — have made her confident on stage and in class."},
+{id:"seed-prakash",person_name:"Prakash Khadka",person_role:"Parent",rating:4.5,photo_url:null,quote:"Discipline with warmth. Homework, notices and exam routines are clear, and the office always responds when we call. My child has become regular, respectful and much better in English."},
+{id:"seed-maya",person_name:"Maya Devi Karki",person_role:"Parent",rating:5,photo_url:null,quote:"Our son stays in Apple Hostel and we live outside Kathmandu, so trust matters most. The hostel care, food and study routine are well managed, and teachers keep us informed like family."},
+{id:"seed-selmon",person_name:"Selmon Poudel",person_role:"Parent",rating:4.5,photo_url:null,quote:"A clean campus, caring teachers and so many activities beyond books. Cricket, public speaking and cultural programmes helped my child discover talents we never knew she had."},
+];
+export function parseSeedReviews(raw:string):SeedReview[]{try{const v=JSON.parse(raw);if(Array.isArray(v))return v.filter(r=>r&&r.person_name&&r.quote).map((r,i)=>({id:String(r.id||`seed-${i}`),person_name:String(r.person_name),person_role:String(r.person_role||"Parent"),quote:String(r.quote),photo_url:null,rating:Number(r.rating)||5}));}catch{}return SEED_REVIEWS;}
+export function stars(rating:number){const full=Math.floor(rating);return "★".repeat(full)+(rating-full>=0.5?"½":"");}

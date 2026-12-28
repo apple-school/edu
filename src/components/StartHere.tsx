@@ -198,7 +198,7 @@ const MODULE_GUIDES: Record<string, string> = {
   hero_slides: "Homepage top banners. Choose the Hero Banner photo category (1920×1080) — larger photos are resized automatically. Keep titles short.",
   gallery_albums: "Create an album first and choose its category (Events, Classroom, Sports & ECA, Apple Hostel, Campus), then add photos to it. The cover photo category must match the album category.",
   gallery_media: "Add photos or videos to an album. Choose the album first, then the matching photo category — the size is set automatically (1600×1200).",
-  staff: "Faculty directory shown on the website. Staff Portrait photos are square (800×800) — use Top (Faces) crop so heads are not cut off.",
+  staff: "Faculty Directory shown on the Staff page. The site currently shows 40 starter profiles (Principal and Coordinator are real) — replace the starter names with real staff here: add Full Name, Position, Department (Leadership / Montessori / Primary / Secondary / ECA & Sports / Admin & Support), upload a round Staff Portrait photo (800×800, Top/Faces crop), write experience like \"12 Years\" in Qualifications, then Publish. Real published staff appear first automatically; when the real directory is complete, turn off Show Starter Staff Profiles in Website Editor → Staff Profiles.",
   facilities: "Facility cards on the website. Facility Photos are 1600×1000 and resized automatically when you upload.",
   testimonials: "Parent reviews sent from the website wait here for approval — approve genuine reviews, reject spam. Approved reviews appear on the website.",
   download_items: "Documents families can download (forms, calendars, lists). Upload the PDF or document file and give it a clear title.",

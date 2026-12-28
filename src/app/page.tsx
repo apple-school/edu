@@ -9,6 +9,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SeatAvailability from "@/components/SeatAvailability";
 import ResultsSection from "@/components/ResultsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import StaffProfiles from "@/components/StaffProfiles";
 import { useAutoHideHeader } from "@/components/useAutoHideHeader";
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
@@ -140,6 +141,8 @@ export default function Home() {
     <EcaSection/>
 
     <div id="results"><ResultsSection/></div>
+
+    <StaffProfiles preview/>
 
     <TestimonialsSection/>
 

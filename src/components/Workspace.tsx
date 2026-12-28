@@ -9,7 +9,7 @@ import { BookOpen, CalendarDays, CircleDollarSign, ClipboardList, FileText, Grad
 import { sitePath } from "@/lib/paths";
 
 type Role="owner"|"admin"|"teacher"|"accountant"|"public";
-type Field={key:string;label:string;type?:"text"|"textarea"|"number"|"date"|"datetime"|"boolean"|"select"|"json"|"file";required?:boolean;options?:string[];ref?:string;upload?:string};
+type Field={key:string;label:string;type?:"text"|"textarea"|"number"|"date"|"datetime"|"boolean"|"select"|"json"|"file"|"color";required?:boolean;options?:string[];ref?:string;upload?:string};
 type Module={key:string;title:string;table:string;group:string;fields:Field[];readOnly?:boolean;ownerOnly?:boolean;roles?:Role[];order?:string};
 
 const modules:Module[]=[

@@ -18,3 +18,8 @@
 .saturday-note{background:#fff1ef;border-radius:8px;padding:9px 10px;color:#a32720!important;font-size:10px!important}
 .calendar-error{font-size:11px;color:#a00000;background:#fff1f1;border-radius:8px;padding:10px}
 @media(max-width:650px){.calendar-entry{padding:10px 0}.entry-actions button{font-size:9px}.weekend-tag{font-size:7px}.calendar-day .day-marker{font-size:7px}}
+
+.public-calendar-page>footer a{color:#9f1010;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.public-calendar-page>footer a:hover{color:#5f0808}
+.nav-group>summary:focus-visible,.nav-dropdown a:focus-visible{outline:2px solid #b00000;outline-offset:3px;border-radius:5px}
+.site-dark .nav-group>summary{color:#f5f5f5}

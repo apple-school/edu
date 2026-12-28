@@ -1,28 +1,51 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Plus, CalendarDays, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, X, Pencil, Trash2 } from "lucide-react";
 import { NepaliDate } from "nepdate-core";
 import { createClient } from "@/lib/supabase/client";
 
-type CalendarEntry = { day:string; title:string; description:string|null; day_type:string; is_holiday:boolean; wing_id:string|null; is_published:boolean };
+type EntrySource = "holiday" | "event";
+type CalendarEntry = {
+  id: string;
+  day: string;
+  title: string;
+  description: string | null;
+  day_type: string;
+  is_holiday: boolean;
+  color: string;
+  source: EntrySource;
+  location?: string | null;
+};
 const months = ["Baisakh","Jestha","Ashadh","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"];
 const weekdays = ["आइत","सोम","मंगल","बुध","बिही","शुक्र","शनि"];
-const iso = (date:NepaliDate) => { const g=date.toGregorian(); return new Date(Date.UTC(g.year,g.month-1,g.day)).toISOString().slice(0,10); };
+const palette: Record<string,string> = {
+  holiday:"#dc2626", event:"#16a34a", exam:"#d97706", ptm:"#2563eb",
+  sports:"#0891b2", cultural:"#9333ea", meeting:"#4f46e5", working_day:"#64748b"
+};
+const iso = (date:NepaliDate) => {
+  const g=date.toGregorian();
+  return new Date(Date.UTC(g.year,g.month-1,g.day)).toISOString().slice(0,10);
+};
+const bsToday = () => iso(NepaliDate.today("Asia/Kathmandu"));
 
 export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
   const today = NepaliDate.today("Asia/Kathmandu");
   const [year,setYear] = useState(today.year);
   const [month,setMonth] = useState(today.month);
   const [entries,setEntries] = useState<CalendarEntry[]>([]);
-  const [selected,setSelected] = useState(iso(today));
+  const [selected,setSelected] = useState(bsToday());
   const [showForm,setShowForm] = useState(false);
+  const [editingEntry,setEditingEntry] = useState<CalendarEntry|null>(null);
   const [title,setTitle] = useState("");
-  const [kind,setKind] = useState("holiday");
   const [description,setDescription] = useState("");
-  const [isHoliday,setIsHoliday] = useState(true);
+  const [kind,setKind] = useState("holiday");
+  const [recordType,setRecordType] = useState<EntrySource>("holiday");
+  const [color,setColor] = useState(palette.holiday);
+  const [location,setLocation] = useState("");
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
+  const [loadError,setLoadError] = useState("");
 
   const first = NepaliDate.of(year,month,1);
   const cells = useMemo(() => {
@@ -30,64 +53,139 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
     return [...Array(start.weekday).fill(null), ...Array.from({length:start.monthLength},(_,i)=>i+1)];
   },[year,month]);
   const dateForDay = (d:number) => iso(NepaliDate.of(year,month,d));
-  const map = useMemo(()=>new Map(entries.map(e=>[e.day,e])),[entries]);
-  const selectedEntry = map.get(selected);
-  const selectedBS = useMemo(()=> {
+  const byDay = useMemo(() => {
+    const result = new Map<string,CalendarEntry[]>();
+    entries.forEach(entry => result.set(entry.day,[...(result.get(entry.day)??[]),entry]));
+    return result;
+  },[entries]);
+  const selectedEntries = byDay.get(selected) ?? [];
+  const selectedBS = useMemo(() => {
     const [y,m,d] = selected.split("-").map(Number);
-    try { const n = NepaliDate.fromGregorian({year:y,month:m,day:d}); return n.long({weekday:true}); } catch { return ""; }
+    try { return NepaliDate.fromGregorian({year:y,month:m,day:d}).long({weekday:true}); }
+    catch { return ""; }
   },[selected]);
 
   async function load() {
-    const sb=createClient(); if(!sb) return;
+    const sb=createClient();
+    if(!sb) return;
+    setLoadError("");
     const start=iso(NepaliDate.of(year,month,1));
     const end=iso(NepaliDate.of(year,month,1).addMonths(1).addDays(-1));
     const [calendarRows,eventRows]=await Promise.all([
-      sb.from("school_calendar_days").select("day,title,description,day_type,is_holiday,wing_id,is_published").gte("day",start).lte("day",end).order("day"),
-      sb.from("events").select("title,description,category,starts_at,wing_id,is_published").eq("is_published",true).gte("starts_at",start+"T00:00:00").lte("starts_at",end+"T23:59:59")
+      sb.from("school_calendar_days").select("day,title,description,day_type,is_holiday,is_published,color").gte("day",start).lte("day",end).order("day"),
+      sb.from("events").select("id,title,description,category,starts_at,location,color,is_published").eq("is_published",true).gte("starts_at",start+"T00:00:00+05:45").lte("starts_at",end+"T23:59:59+05:45")
     ]);
-    const eventEntries=(eventRows.data??[]).map((e:any)=>({day:String(e.starts_at).slice(0,10),title:e.title,description:e.description,day_type:String(e.category??"event").toLowerCase().includes("exam")?"exam":String(e.category??"").toLowerCase().includes("holiday")?"holiday":String(e.category??"").toLowerCase().includes("ptm")?"ptm":"event",is_holiday:String(e.category??"").toLowerCase().includes("holiday"),wing_id:e.wing_id,is_published:true}));
-    if(calendarRows.data) setEntries([...eventEntries,...calendarRows.data] as CalendarEntry[]);
+    if(calendarRows.error) setLoadError(calendarRows.error.message);
+    const holidayEntries=(calendarRows.data??[]).map((e:any)=>({
+      id:String(e.day),day:String(e.day),title:e.title,description:e.description,
+      day_type:e.day_type,is_holiday:e.is_holiday,color:e.color||palette.holiday,source:"holiday" as EntrySource
+    }));
+    const eventEntries=(eventRows.data??[]).map((e:any)=>({
+      id:e.id,day:String(e.starts_at).slice(0,10),title:e.title,description:e.description,
+      day_type:String(e.category??"event").toLowerCase(),is_holiday:false,
+      color:e.color||palette[String(e.category??"event").toLowerCase()]||palette.event,
+      source:"event" as EntrySource,location:e.location
+    }));
+    setEntries([...holidayEntries,...eventEntries]);
   }
   useEffect(()=>{void load();},[year,month]);
   function shift(delta:number) {
     const next=first.addMonths(delta);
     setYear(next.year); setMonth(next.month);
   }
-  async function saveDay(e:React.FormEvent) {
-    e.preventDefault(); setError(""); setBusy(true);
-    const sb=createClient(); if(!sb){setError("Add Supabase settings in the GitHub repository environment.");setBusy(false);return;}
+  function openNew() {
+    setEditingEntry(null);setTitle("");setDescription("");setKind("holiday");
+    setRecordType("holiday");setColor(palette.holiday);setLocation("");setError("");setShowForm(true);
+  }
+  function openEdit(entry:CalendarEntry) {
+    setEditingEntry(entry);setTitle(entry.title);setDescription(entry.description??"");
+    setKind(entry.day_type);setRecordType(entry.source);setColor(entry.color);
+    setLocation(entry.location??"");setError("");setShowForm(true);
+  }
+  function changeKind(value:string) {
+    setKind(value);
+    setRecordType(value==="holiday"?"holiday":"event");
+    setColor(palette[value]||palette.event);
+  }
+  async function saveEntry(e:React.FormEvent) {
+    e.preventDefault();setError("");setBusy(true);
+    const sb=createClient();
+    if(!sb){setError("Supabase settings are not available.");setBusy(false);return;}
     const [y,m,d]=selected.split("-").map(Number);
     const bs=NepaliDate.fromGregorian({year:y,month:m,day:d});
-    const {error:err}=await sb.from("school_calendar_days").upsert({
-      day:selected,bs_year:bs.year,bs_month:bs.month,bs_day:bs.day,bs_month_name:months[bs.month-1],
-      title,description,day_type:kind,is_holiday:isHoliday,is_published:true
-    });
-    if(err) setError(err.message); else {setTitle("");setDescription("");setShowForm(false);await load();}
+    let err:any=null;
+    if(recordType==="holiday") {
+      const result=await sb.from("school_calendar_days").upsert({
+        day:selected,bs_year:bs.year,bs_month:bs.month,bs_day:bs.day,
+        bs_month_name:months[bs.month-1],title,description,day_type:"holiday",
+        is_holiday:true,color,is_published:true
+      });
+      err=result.error;
+    } else {
+      const payload={title,description,category:kind,starts_at:selected+"T00:00:00+05:45",location:location||null,color,is_published:true};
+      const result=editingEntry?.source==="event"&&editingEntry.id
+        ? await sb.from("events").update(payload).eq("id",editingEntry.id)
+        : await sb.from("events").insert(payload);
+      err=result.error;
+    }
+    if(err) setError(err.message);
+    else {setShowForm(false);setEditingEntry(null);await load();}
     setBusy(false);
   }
-  async function removeDay() {
-    const sb=createClient(); if(!sb||!canManage) return;
-    const {error:err}=await sb.from("school_calendar_days").delete().eq("day",selected);
-    if(err) setError(err.message); else await load();
+  async function removeEntry(entry:CalendarEntry) {
+    const sb=createClient();if(!sb||!canManage)return;
+    if(!window.confirm("Remove this calendar entry?"))return;
+    const result=entry.source==="holiday"
+      ? await sb.from("school_calendar_days").delete().eq("day",entry.day)
+      : await sb.from("events").delete().eq("id",entry.id);
+    if(result.error)setError(result.error.message);else await load();
   }
 
   return <section className="bs-calendar">
-    <div className="calendar-head"><div><span className="eyebrow">APPLE INTERNATIONAL SCHOOL · SCHOOL YEAR</span><h2>Apple Calendar {year}</h2><p>Events, examinations, parent meetings and school holidays in Bikram Sambat.</p></div><div className="bs-controls"><button onClick={()=>shift(-1)} aria-label="Previous month"><ChevronLeft/></button><b>{months[month-1]} {year}</b><button onClick={()=>shift(1)} aria-label="Next month"><ChevronRight/></button></div></div>
-    <div className="calendar-legend"><span><i className="dot holiday"/> Holiday</span><span><i className="dot exam"/> Exam</span><span><i className="dot event"/> Event</span><span><i className="dot ptm"/> PTM / Meeting</span></div>
+    <div className="calendar-head">
+      <div><span className="eyebrow">APPLE INTERNATIONAL SCHOOL · SCHOOL YEAR</span><h2>Apple Calendar {year}</h2><p>National festivals, public holidays, school events, examinations and parent meetings.</p></div>
+      <div className="bs-controls"><button onClick={()=>shift(-1)} aria-label="Previous month"><ChevronLeft/></button><b>{months[month-1]} {year}</b><button onClick={()=>shift(1)} aria-label="Next month"><ChevronRight/></button></div>
+    </div>
+    <div className="calendar-legend">
+      <span><i className="dot holiday"/> Public holiday</span><span><i className="dot event"/> School event</span>
+      <span><i className="dot exam"/> Examination</span><span><i className="dot ptm"/> Meeting</span>
+      <span><i className="dot cultural"/> Cultural / festival</span><span><i className="dot weekend"/> Saturday</span>
+    </div>
+    {loadError&&<p className="calendar-error">{loadError}</p>}
     <div className="calendar-layout">
       <div className="calendar-grid">
-        {weekdays.map(d=><div className="weekday" key={d}>{d}</div>)}
-        {cells.map((d,i)=>d===null?<div className="calendar-empty" key={"e"+i}/>:<button key={d} className={`calendar-day ${selected===dateForDay(d)?"selected":""} ${dateForDay(d)===iso(today)?"today":""} ${map.get(dateForDay(d))?.is_holiday?"holiday":""}`} onClick={()=>setSelected(dateForDay(d))}>
-          <strong>{d.toLocaleString("ne-NP")}</strong><small>{new Date(dateForDay(d)+"T12:00:00").getDate()}</small>
-          {map.get(dateForDay(d))&&<span className={`day-marker ${map.get(dateForDay(d))?.day_type}`}>{map.get(dateForDay(d))?.title}</span>}
-        </button>)}
+        {weekdays.map((d,i)=><div className={"weekday "+(i===6?"saturday":"")} key={d}>{d}</div>)}
+        {cells.map((d,i)=>d===null?<div className="calendar-empty" key={"e"+i}/>:(()=>{
+          const date=dateForDay(d);const dayEntries=byDay.get(date)??[];const isSaturday=new Date(date+"T12:00:00Z").getUTCDay()===6;
+          return <button key={d} className={"calendar-day "+(selected===date?"selected ":"")+(date===bsToday()?"today ":"")+(isSaturday?"weekend ":"")+(dayEntries.some(e=>e.is_holiday)?"holiday":"")} onClick={()=>setSelected(date)}>
+            <strong>{d.toLocaleString("ne-NP")}</strong><small>{new Date(date+"T12:00:00Z").getUTCDate()}</small>
+            {isSaturday&&<span className="weekend-tag">शनिबार</span>}
+            {dayEntries.slice(0,2).map(entry=><span key={entry.source+entry.id} className="day-marker" style={{backgroundColor:entry.color,color:"#fff"}}>{entry.title}</span>)}
+            {dayEntries.length>2&&<span className="more-events">+{dayEntries.length-2} more</span>}
+          </button>;
+        })())}
       </div>
       <aside className="calendar-detail">
         <span className="eyebrow">SELECTED DATE</span><h3>{selectedBS}</h3><p className="ad-date">{selected}</p>
-        {selectedEntry?<><span className={`event-pill ${selectedEntry.is_holiday?"holiday":selectedEntry.day_type}`}>{selectedEntry.is_holiday?"School Holiday":selectedEntry.day_type}</span><h4>{selectedEntry.title}</h4><p>{selectedEntry.description}</p>{canManage&&<button className="danger-link" onClick={()=>void removeDay()}>Remove calendar entry</button>}</>:<p className="muted">No school event or holiday has been scheduled for this day.</p>}
-        {canManage&&<button className="primary-btn calendar-add" onClick={()=>setShowForm(true)}><Plus size={16}/> Add event / holiday</button>}
+        {selectedEntries.length?selectedEntries.map(entry=><article className="calendar-entry" key={entry.source+entry.id}>
+          <span className="event-pill" style={{backgroundColor:entry.color,color:"#fff"}}>{entry.is_holiday?"Public holiday":entry.day_type.replaceAll("_"," ")}</span>
+          <h4>{entry.title}</h4>{entry.description&&<p>{entry.description}</p>}{entry.location&&<p>📍 {entry.location}</p>}
+          {canManage&&<div className="entry-actions"><button onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit / colour</button><button onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
+        </article>):<p className="muted">No school event or holiday has been scheduled for this day.</p>}
+        {canManage&&<button className="primary-btn calendar-add" onClick={openNew}><Plus size={16}/> Add event / holiday</button>}
+        {new Date(selected+"T12:00:00Z").getUTCDay()===6&&<p className="saturday-note">शनिबार — नियमित साप्ताहिक बिदा / Weekly holiday</p>}
       </aside>
     </div>
-    {showForm&&<div className="modal-backdrop"><form className="calendar-form" onSubmit={saveDay}><button type="button" className="modal-close" onClick={()=>setShowForm(false)}><X/></button><h3>Add to school calendar</h3><p>{selected} · {selectedBS} BS</p><label>Title<input required value={title} onChange={e=>setTitle(e.target.value)} placeholder="e.g. Dashain Holiday"/></label><label>Category<select value={kind} onChange={e=>setKind(e.target.value)}><option value="holiday">Holiday</option><option value="event">School event</option><option value="exam">Examination</option><option value="ptm">Parent–Teacher Meeting</option><option value="sports">Sports</option><option value="cultural">Cultural programme</option><option value="meeting">Meeting</option><option value="working_day">Working day</option></select></label><label>Description<textarea value={description} onChange={e=>setDescription(e.target.value)}/></label><label className="check-row"><input type="checkbox" checked={isHoliday} onChange={e=>setIsHoliday(e.target.checked)}/> Mark this day as a school holiday</label>{error&&<p className="form-error">{error}</p>}<button className="primary-btn" disabled={busy}>{busy?"Saving…":"Save calendar entry"}</button></form></div>}
+    {showForm&&<div className="modal-backdrop"><form className="calendar-form" onSubmit={saveEntry}>
+      <button type="button" className="modal-close" onClick={()=>setShowForm(false)}><X/></button>
+      <h3>{editingEntry?"Edit calendar entry":"Add to school calendar"}</h3><p>{selected} · {selectedBS} BS</p>
+      <label>Entry type<select value={kind} onChange={e=>changeKind(e.target.value)}><option value="holiday">Public / school holiday</option><option value="event">School event</option><option value="exam">Examination</option><option value="ptm">Parent–Teacher Meeting</option><option value="sports">Sports</option><option value="cultural">Cultural programme</option><option value="meeting">Meeting</option><option value="working_day">Working day</option></select></label>
+      <label>Title (Nepali / English)<input required value={title} onChange={e=>setTitle(e.target.value)} placeholder="e.g. दशैँ बिदा / Dashain Holiday"/></label>
+      <label>Description<textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="Add details in Nepali and/or English"/></label>
+      {recordType==="event"&&<label>Location<input value={location} onChange={e=>setLocation(e.target.value)} placeholder="School premises"/></label>}
+      <label className="color-field">Calendar colour <span><input type="color" value={color} onChange={e=>setColor(e.target.value)}/><code>{color}</code></span></label>
+      <div className="color-presets">{Object.entries(palette).map(([name,value])=><button type="button" key={name} title={name} style={{backgroundColor:value}} onClick={()=>setColor(value)} aria-label={"Choose "+name+" colour"}/>)}</div>
+      {error&&<p className="form-error">{error}</p>}<button className="primary-btn" disabled={busy}>{busy?"Saving…":"Save calendar entry"}</button>
+    </form></div>}
   </section>;
 }

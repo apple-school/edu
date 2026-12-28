@@ -14,6 +14,7 @@ export default function Home() {
   const [wing, setWing] = useState<"montessori" | "international">("montessori");
   const [notices, setNotices] = useState<Notice[]>([]);
   const [slides, setSlides] = useState<Slide[]>([]);
+  const [slideIndex, setSlideIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -25,7 +26,10 @@ export default function Home() {
       .then(({ data }) => { if (data) setSlides(data as Slide[]); });
   }, []);
 
+  useEffect(() => { if (slides.length < 2) return; const timer = window.setInterval(() => setSlideIndex(i => (i + 1) % slides.length), 6000); return () => window.clearInterval(timer); }, [slides.length]);
+
   const selected = wings.find(item => item.id === wing)!;
+  const activeSlide = slides[slideIndex];
   return <main>
     <div className="topline"><span>Gairigaun, Tinkune, Kathmandu</span><a href="tel:+9779861371371"><Phone size={13}/> +977 9861371371</a><a href="mailto:appleschoolkathmandu@gmail.com">appleschoolkathmandu@gmail.com</a></div>
     <header className="header">
@@ -43,11 +47,11 @@ export default function Home() {
         <div className="hero-proof"><span><b>Two</b> learning pathways</span><i/><span><b>PG–10</b> learning journey</span><i/><span><b>One</b> Apple family</span></div>
       </div>
       <div className="hero-art">
-        <div className="hero-image"><img src={sitePath("/branding/welcome-banner.webp")} alt="Welcome to Apple International School banner" /></div>
+        <div className="hero-image">{activeSlide?.media_type === "video" ? <video src={activeSlide.media_url} autoPlay muted loop playsInline/> : activeSlide?.media_url ? <img src={activeSlide.media_url} alt={activeSlide.title}/> : <div className="hero-placeholder"><span>🍎</span><b>WELCOME TO APPLE</b><small>LEARN · GROW · DISCOVER</small></div>}<div className="hero-slide-caption">{activeSlide&&<><b>{activeSlide.title}</b><span>{activeSlide.subtitle}</span>{activeSlide.cta_label&&activeSlide.cta_url&&<a href={activeSlide.cta_url}>{activeSlide.cta_label} →</a>}</>}</div>{slides.length>1&&<div className="hero-slide-controls"><button onClick={()=>setSlideIndex((slideIndex-1+slides.length)%slides.length)} aria-label="Previous banner">‹</button><span>{slideIndex+1} / {slides.length}</span><button onClick={()=>setSlideIndex((slideIndex+1)%slides.length)} aria-label="Next banner">›</button></div>}</div>
         <div className="floating-note"><span className="note-icon"><HeartHandshake size={19}/></span><span><b>Learning with care</b><small>Every child matters</small></span></div>
         <div className="leaf-orb orb-one"/><div className="leaf-orb orb-two"/>
       </div>
-      {slides.length > 0 && <div className="live-slide" aria-live="polite">{slides[0].title} — {slides[0].subtitle}</div>}
+      
     </section>
 
     <section className="wing-section" id="wings">

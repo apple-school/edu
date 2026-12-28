@@ -1,0 +1,26 @@
+"use client";
+import { useEffect } from "react";
+import { createClient } from "@/lib/supabase/client";
+
+const fonts:Record<string,string>={modern:"Arial, Helvetica, sans-serif",elegant:"Georgia, 'Times New Roman', serif",rounded:"'Trebuchet MS', Arial, sans-serif"};
+const radii:Record<string,string>={rounded:"10px",square:"2px",pill:"999px"};
+export default function SiteTheme(){
+ useEffect(()=>{
+  const sb=createClient();if(!sb)return;
+  const apply=(s:any)=>{
+   const root=document.documentElement;const colors=s?.brand_colors??{};
+   root.style.setProperty("--apple-red",colors.primary??"#C00000");
+   root.style.setProperty("--apple-green",colors.secondary??"#307030");
+   root.style.setProperty("--apple-burgundy",colors.accent??"#600000");
+   root.style.setProperty("--site-font",fonts[s?.font_family]??fonts.modern);
+   root.style.setProperty("--site-radius",radii[s?.button_style]??radii.rounded);
+   root.dataset.theme=s?.theme_mode==="dark"?"dark":s?.theme_mode==="system"?"system":"light";
+   root.dataset.headerStyle=["minimal","bold"].includes(s?.header_style)?s.header_style:"classic";
+   if(s?.favicon_url){let link=document.querySelector("link[rel~='icon']") as HTMLLinkElement|null;if(!link){link=document.createElement("link");link.rel="icon";document.head.appendChild(link);}link.href=s.favicon_url;}
+  };
+  void sb.from("site_settings").select("brand_colors,theme_mode,font_family,button_style,header_style,favicon_url").eq("id",true).maybeSingle().then(({data})=>{if(data)apply(data);});
+  const channel=sb.channel("public-site-theme").on("postgres_changes",{event:"*",schema:"public",table:"site_settings"},payload=>apply(payload.new)).subscribe();
+  return()=>{void sb.removeChannel(channel);};
+ },[]);
+ return null;
+}

@@ -1,0 +1,71 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowRight, BookOpen, CalendarDays, ChevronRight, GraduationCap, HeartHandshake, Menu, Phone, Sparkles, Trophy } from "lucide-react";
+import { brand, wings } from "@/lib/branding";
+import { createClient } from "@/lib/supabase/client";
+
+type Notice = { id: string; title: string; category: string; published_at: string | null };
+type Slide = { id: string; title: string; subtitle: string | null; media_url: string; cta_label: string | null; cta_url: string | null };
+
+export default function Home() {
+  const [wing, setWing] = useState<"montessori" | "international">("montessori");
+  const [notices, setNotices] = useState<Notice[]>([]);
+  const [slides, setSlides] = useState<Slide[]>([]);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const supabase = createClient();
+    if (!supabase) return;
+    void supabase.from("notices").select("id,title,category,published_at").eq("is_published", true).order("published_at", { ascending: false }).limit(4)
+      .then(({ data }) => { if (data) setNotices(data as Notice[]); });
+    void supabase.from("hero_slides").select("id,title,subtitle,media_url,cta_label,cta_url").eq("is_published", true).order("sort_order")
+      .then(({ data }) => { if (data) setSlides(data as Slide[]); });
+  }, []);
+
+  const selected = wings.find(item => item.id === wing)!;
+  return <main>
+    <div className="topline"><span>Gairigaun, Tinkune, Kathmandu</span><a href="tel:+9779861371371"><Phone size={13}/> +977 9861371371</a><a href="mailto:appleschoolkathmandu@gmail.com">appleschoolkathmandu@gmail.com</a></div>
+    <header className="header">
+      <a className="brand" href="#"><span className="brand-mark">a<span>✦</span></span><span><b>APPLE</b><small>INTERNATIONAL SCHOOL</small></span></a>
+      <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation"><Menu/></button>
+      <nav className={menuOpen ? "nav open" : "nav"}><a href="#about">About</a><a href="#wings">Our Wings</a><a href="#notices">Notices</a><a href="#campus">Campus Life</a><a href="#contact">Contact</a><a className="nav-cta" href="/admissions">Apply for Admission <ArrowRight size={15}/></a></nav>
+    </header>
+
+    <section className="hero">
+      <div className="hero-copy">
+        <span className="eyebrow"><Sparkles size={14}/> LEARN • GROW • DISCOVER</span>
+        <h1>A brighter future<br/>begins <em>at Apple.</em></h1>
+        <p>Where curiosity is nurtured, confidence grows, and every learner finds room to shine.</p>
+        <div className="hero-actions"><a className="primary-btn" href="/admissions">Apply for Admission <ArrowRight size={17}/></a><a className="text-btn" href="#wings">Explore our wings <ChevronRight size={17}/></a></div>
+        <div className="hero-proof"><span><b>Two</b> learning pathways</span><i/><span><b>PG–10</b> learning journey</span><i/><span><b>One</b> Apple family</span></div>
+      </div>
+      <div className="hero-art">
+        <div className="hero-image"><img src="/branding/welcome-banner.webp" alt="Welcome to Apple International School banner" /></div>
+        <div className="floating-note"><span className="note-icon"><HeartHandshake size={19}/></span><span><b>Learning with care</b><small>Every child matters</small></span></div>
+        <div className="leaf-orb orb-one"/><div className="leaf-orb orb-two"/>
+      </div>
+      {slides.length > 0 && <div className="live-slide" aria-live="polite">{slides[0].title} — {slides[0].subtitle}</div>}
+    </section>
+
+    <section className="wing-section" id="wings">
+      <div className="section-heading"><span className="eyebrow">OUR LEARNING PATHWAYS</span><h2>One family. <em>Two unique wings.</em></h2><p>Choose the learning environment that matches your child’s stage of growth.</p></div>
+      <div className="wing-tabs" role="tablist" aria-label="School wings">
+        <button role="tab" aria-selected={wing === "montessori"} className={wing === "montessori" ? "active montessori" : ""} onClick={() => setWing("montessori")}><span>🌱</span> Apple Montessori</button>
+        <button role="tab" aria-selected={wing === "international"} className={wing === "international" ? "active international" : ""} onClick={() => setWing("international")}><span>🎓</span> Apple International</button>
+      </div>
+      <div className={`wing-panel ${wing}`}>
+        <div><span className="wing-kicker">{wing === "montessori" ? "A GENTLE START. A STRONG FOUNDATION." : "THINK BIG. LEARN DEEPLY. LEAD FORWARD."}</span><h3>{selected.name}</h3><p>{wing === "montessori" ? "A warm, playful and nurturing environment where young children build confidence through exploration, purposeful play and hands-on discovery." : "A structured, inspiring academic environment that develops knowledge, critical thinking, creativity, leadership and future-ready skills."}</p><a href={`/wings/${wing}`} className="panel-link">Discover this wing <ArrowRight size={16}/></a></div>
+        <div className="grade-list"><span>OUR GRADES</span>{selected.grades.map((grade) => <b key={grade}>{grade}</b>)}</div>
+      </div>
+    </section>
+
+    <section className="values" id="about"><div><BookOpen/><h3>Meaningful learning</h3><p>Strong foundations and learning that connects with life.</p></div><div><Trophy/><h3>Beyond academics</h3><p>Sports, arts, culture and practical life skills.</p></div><div><HeartHandshake/><h3>Care & belonging</h3><p>A supportive school community where every learner matters.</p></div><div><GraduationCap/><h3>Future ready</h3><p>Confidence, character and curiosity for tomorrow.</p></div></section>
+
+    <section className="notices" id="notices"><div className="section-heading left"><span className="eyebrow">STAY CONNECTED</span><h2>School <em>notices</em></h2><p>Important updates and announcements from our school.</p></div><div className="notice-list">{notices.length ? notices.map(n => <a className="notice" key={n.id} href="/notices"><span className="notice-tag">{n.category}</span><b>{n.title}</b><ArrowRight size={17}/></a>) : <div className="empty-notice">New announcements will appear here. Please check back soon.</div>}<a className="all-link" href="/notices">View all notices <ArrowRight size={16}/></a></div></section>
+
+    <section className="campus" id="campus"><div><span className="eyebrow">LIFE AT APPLE</span><h2>Learning happens<br/><em>everywhere.</em></h2><p>From creative expression and sports to science, technology and cultural activities, students discover their strengths through meaningful experiences.</p><a href="/campus-life" className="primary-btn">Explore campus life <ArrowRight size={16}/></a></div><div className="campus-poster"><img src="/branding/eca-structures.webp" alt="Apple International School extracurricular activities structure infographic"/></div></section>
+
+    <footer id="contact"><div className="footer-main"><div><a className="brand footer-brand" href="#"><span className="brand-mark">a<span>✦</span></span><span><b>APPLE</b><small>INTERNATIONAL SCHOOL</small></span></a><p>A joyful place to learn, grow and discover.</p></div><div><b>Visit us</b><p>{brand.location}</p><p><a href="tel:014112415">01-4112415</a><br/><a href="tel:+9779861371371">+977 9861371371</a></p></div><div><b>Explore</b><p><a href="/wings/montessori">Apple Montessori</a></p><p><a href="/wings/international">Apple International</a></p><p><a href="/admissions">Admissions</a></p></div><div><b>Get in touch</b><p><a href={`mailto:${brand.email}`}>{brand.email}</a></p><a className="footer-contact" href="/contact">Send an inquiry <ArrowRight size={15}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Apple International School. All rights reserved.</span><a href="/admin">Admin access</a></div></footer>
+  </main>;
+}

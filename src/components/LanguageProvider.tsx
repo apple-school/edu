@@ -7,19 +7,78 @@ const ne:Record<string,string>={"5 Seats Left":"५ सिट बाँकी","
 ,"Back To Home":"गृहपृष्ठमा फर्कनुहोस्","Coordinator's Message":"संयोजकको सन्देश","Principal":"प्रधानाध्यापक","Coordinator":"संयोजक","About Us":"हाम्रो बारेमा","Discover This Wing":"यो शाखा हेर्नुहोस्","Explore admissions":"भर्ना प्रक्रिया हेर्नुहोस्","Our coordinator's message will be shared here soon.":"हाम्रो संयोजकको सन्देश चाँडै यहाँ साझा गरिनेछ।","School Hours":"विद्यालय समय","Monday–Friday · 9:20 AM – 3:20 PM":"सोमबार–शुक्रबार · बिहान ९:२० – दिउँसो ३:२०","Apple Hostel":"एप्पल छात्रावास","Apple Hostel — Limited Seats":"सीमित छात्रावास सिटहरू","Apple Hostel places are limited and filling fast. Please contact the school office to reserve a seat for your child.":"एप्पल छात्रावासका सिटहरू सीमित छन् र छिट्टै भरिँदै छन्। आफ्नो बच्चाका लागि सिट सुरक्षित गर्न विद्यालय कार्यालयमा सम्पर्क गर्नुहोस्।","Total Hostel Seats":"कुल छात्रावास सिट","Already Settled":"भरिइसकेका","Seats Remaining":"बाँकी सिटहरू","Hostel Seats Settled":"भरिएका छात्रावास सिट","Call The Office To Reserve":"सिट सुरक्षित गर्न कार्यालयमा फोन गर्नुहोस्","Admissions Open — Session 2084":"भर्ना खुला — सत्र २०८४","Few Seats Left For Session 2084":"सत्र २०८४ का लागि केही सिट मात्र बाँकी","Every class has a capacity of 36 seats. Some classes are already closed for the new admission session 2084, and only a few seats are available in other classes — please apply early.":"प्रत्येक कक्षामा ३६ सिट क्षमता छ। नयाँ भर्ना सत्र २०८४ का लागि केही कक्षाहरूमा भर्ना बन्द भइसकेको छ र अन्य कक्षाहरूमा केही सिट मात्र उपलब्ध छन् — कृपया छिट्टै आवेदन दिनुहोस्।","36 Seats Per Class":"प्रति कक्षा ३६ सिट","Some Classes Already Closed":"केही कक्षामा भर्ना बन्द","Few Seats Left In Other Classes":"अन्य कक्षामा केही सिट मात्र बाँकी","Please contact the school office for class-wise seat availability before applying.":"आवेदन दिनुअघि कक्षागत सिट उपलब्धताका लागि विद्यालय कार्यालयमा सम्पर्क गर्नुहोस्।","Some classes are already closed for Session 2084 — please contact the school office to confirm availability for your class.":"सत्र २०८४ का लागि केही कक्षाहरूमा भर्ना बन्द भइसकेको छ — आफ्नो कक्षाको उपलब्धता पुष्टि गर्न विद्यालय कार्यालयमा सम्पर्क गर्नुहोस्।","Session 2084 admissions are open — 36 seats per class, some classes already closed and only a few seats left in others. Visit us at Gairigaun, Tinkune, or start your admission inquiry online.":"सत्र २०८४ को भर्ना खुला छ — प्रति कक्षा ३६ सिट, केही कक्षामा भर्ना बन्द र अन्यमा केही सिट मात्र बाँकी। गैरीगाउँ, तिनकुनेमा हामीलाई भेट्नुहोस् वा अनलाइन भर्ना सोधपुछ सुरु गर्नुहोस्।","School Control Centre":"विद्यालय नियन्त्रण केन्द्र","School Portal":"विद्यालय पोर्टल","Staff Workspace":"कर्मचारी कार्यक्षेत्र","International School":"इन्टरनेसनल स्कुल","Apple International School":"एप्पल इन्टरनेसनल स्कुल","Access Control":"पहुँच व्यवस्थापन","Session 2084 Admissions":"सत्र २०८४ भर्ना","Admission Inquiries":"भर्ना सोधपुछ","36 Seats Per Class · Some Classes Closed":"प्रति कक्षा ३६ सिट · केही कक्षामा भर्ना बन्द","View Apple Hostel On Website →":"वेबसाइटमा एप्पल छात्रावास हेर्नुहोस् →","Open Admissions →":"भर्ना खोल्नुहोस् →","Edit Your Website":"आफ्नो वेबसाइट सम्पादन गर्नुहोस्","Edit Homepage":"गृहपृष्ठ सम्पादन","Apple Hostel Seats":"एप्पल छात्रावास सिट","Admissions Session 2084":"भर्ना सत्र २०८४","School Calendar":"विद्यालय पात्रो","Logo & School Details":"लोगो तथा विद्यालय विवरण","Website Editor":"वेबसाइट सम्पादक","Edit Your Website Easily":"आफ्नो वेबसाइट सजिलै सम्पादन गर्नुहोस्","Save Changes":"परिवर्तन सुरक्षित गर्नुहोस्","School Hours & Apple Hostel":"विद्यालय समय तथा एप्पल छात्रावास","About Us & Leadership":"हाम्रो बारेमा तथा नेतृत्व","Page Headings & Text":"पृष्ठ शीर्षक तथा पाठ","Navigation & Footer":"नेभिगेसन तथा फुटर","School Details, Logo & Colours":"विद्यालय विवरण, लोगो तथा रङहरू","Preview On Website ↗":"वेबसाइटमा हेर्नुहोस् ↗","View Website ↗":"वेबसाइट हेर्नुहोस् ↗",};
 const textOriginal=new WeakMap<Text,string>();
 const lastRendered=new WeakMap<Text,string>();
+const renderedLang=new WeakMap<Text,boolean>();
 const attrOriginal=new WeakMap<Element,Map<string,string>>();
 function translate(node:Node,nepali:boolean){
- if(node.nodeType===Node.TEXT_NODE){const t=node as Text;const current=t.nodeValue??"";const previous=lastRendered.get(t);if(!textOriginal.has(t)|| (previous!==undefined&&current!==previous))textOriginal.set(t,current);const original=textOriginal.get(t)??"";const key=original.trim();if(!key)return;const headingLike=(()=>{const el=t.parentElement;if(!el)return false;if(el.closest(".no-titlecase,option,code,pre,.vb-pages>button small,.vb-block-select small,.notification-copy,.dashboard-guide p,.editor-field .field-help,.editor-group-head p,.editor-search-results small,.editor-group-name small,.topbar-user-text b"))return false;const cell=el.closest("td");if(cell&&!el.closest("button,a"))return false;return !!el.closest("h1,h2,h3,h4,h5,h6,.eyebrow,.builder-eyebrow,.wing-kicker,summary,.nav a,.nav-cta,button,.primary-btn,.outline-btn,.text-btn,.panel-link,.all-link,.back-home-pill,.login-home,.skip-link,label,th,legend,.notice-tag,.calendar-legend span,.event-pill,.footer-main>div>b,.footer-hours span,.hostel-badge,.nav-badge,.hostel-chip,.hero-eca-chip,.grade-list>span,.fee-grade-top small,.builder-button,.notice b,.home-event-list b,.hero-proof small,.floating-note b,.floating-note small,.hostel-stats small,.bs-controls b,.session-chips li,.step-indicator,.crumb-trail,.album-card b,.public-cards article>a,.filter-row button,.campus-cta-cards b,.campus-cta-cards em,.grade-list b,.calendar-intro>span,.calendar-intro>div span,.fee-empty span,.fee-empty b,.nav-section-title,.module-switcher button,.stat-card span,.quick-grid b,.quick-grid small,.dashboard-guide b,.profile-chip small,.role-pill,.workspace-brand b,.workspace-brand small,.login-brand small,.dashboard-search-results b,.dashboard-search-results small,.notification-panel-head b,.sidebar-bottom a,.login-card>a,.text-link,.owner-highlight small,.owner-highlight b,.owner-highlight span,.quick-edit h3,.quick-edit-grid button,.editor-group>summary,.topbar-user-text small,.workspace-loading,.vb-panel-title,.hostel-derived,.unsaved-bar");})();const titled=headingLike?titleCase(key):key;const value=nepali?(ne[key]??ne[titled]??ne[key.toUpperCase()]??ne[titled.toUpperCase()]??ne[key.toLowerCase()]??titled):titled;const next=(original.match(/^\\s*/)?.[0]??"")+value+(original.match(/\\s*$/)?.[0]??"");if(current!==next)t.nodeValue=next;lastRendered.set(t,next);return;}
+ if(node.nodeType===Node.TEXT_NODE){const t=node as Text;const current=t.nodeValue??"";if(current&&lastRendered.get(t)===current&&renderedLang.get(t)===nepali)return;const previous=lastRendered.get(t);if(!textOriginal.has(t)|| (previous!==undefined&&current!==previous))textOriginal.set(t,current);const original=textOriginal.get(t)??"";const key=original.trim();if(!key)return;const headingLike=(()=>{const el=t.parentElement;if(!el)return false;if(el.closest(".no-titlecase,option,code,pre,.vb-pages>button small,.vb-block-select small,.notification-copy,.dashboard-guide p,.editor-field .field-help,.editor-group-head p,.editor-search-results small,.editor-group-name small,.topbar-user-text b"))return false;const cell=el.closest("td");if(cell&&!el.closest("button,a"))return false;return !!el.closest("h1,h2,h3,h4,h5,h6,.eyebrow,.builder-eyebrow,.wing-kicker,summary,.nav a,.nav-cta,button,.primary-btn,.outline-btn,.text-btn,.panel-link,.all-link,.back-home-pill,.login-home,.skip-link,label,th,legend,.notice-tag,.calendar-legend span,.event-pill,.footer-main>div>b,.footer-hours span,.hostel-badge,.nav-badge,.hostel-chip,.hero-eca-chip,.grade-list>span,.fee-grade-top small,.builder-button,.notice b,.home-event-list b,.hero-proof small,.floating-note b,.floating-note small,.hostel-stats small,.bs-controls b,.session-chips li,.step-indicator,.crumb-trail,.album-card b,.public-cards article>a,.filter-row button,.campus-cta-cards b,.campus-cta-cards em,.grade-list b,.calendar-intro>span,.calendar-intro>div span,.fee-empty span,.fee-empty b,.nav-section-title,.module-switcher button,.stat-card span,.quick-grid b,.quick-grid small,.dashboard-guide b,.profile-chip small,.role-pill,.workspace-brand b,.workspace-brand small,.login-brand small,.dashboard-search-results b,.dashboard-search-results small,.notification-panel-head b,.sidebar-bottom a,.login-card>a,.text-link,.owner-highlight small,.owner-highlight b,.owner-highlight span,.quick-edit h3,.quick-edit-grid button,.editor-group>summary,.topbar-user-text small,.workspace-loading,.vb-panel-title,.hostel-derived,.unsaved-bar");})();const titled=headingLike?titleCase(key):key;const value=nepali?(ne[key]??ne[titled]??ne[key.toUpperCase()]??ne[titled.toUpperCase()]??ne[key.toLowerCase()]??titled):titled;const next=(original.match(/^\\s*/)?.[0]??"")+value+(original.match(/\\s*$/)?.[0]??"");if(current!==next)t.nodeValue=next;lastRendered.set(t,next);renderedLang.set(t,nepali);return;}
  if(node.nodeType!==Node.ELEMENT_NODE)return;const el=node as Element;if(["SCRIPT","STYLE","NOSCRIPT","CODE","PRE","SVG"].includes(el.tagName))return;
  let saved=attrOriginal.get(el);if(!saved){saved=new Map();attrOriginal.set(el,saved);}for(const a of ["placeholder","title","aria-label","alt"]){const v=el.getAttribute(a);if(v===null)continue;if(!saved.has(a))saved.set(a,v);const o=saved.get(a)!;const n=nepali?(ne[o]??o):o;if(v!==n)el.setAttribute(a,n);}
- Array.from(el.childNodes).forEach(n=>translate(n,nepali));
+ Array.from(el.childNodes).forEach(n=>{try{translate(n,nepali);}catch{/* one bad node must never crash the page */}});
 }
 export default function LanguageProvider({children}:{children:React.ReactNode}){
  const [lang,setLang]=useState<"en"|"ne">("en");
  const [desktopTarget,setDesktopTarget]=useState<HTMLElement|null>(null);
- useEffect(()=>{const findTargets=()=>{const el=document.querySelector<HTMLElement>(".notification-center");setDesktopTarget(prev=>prev===el?prev:el);};findTargets();const observer=new MutationObserver(findTargets);observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect();},[]);
- useEffect(()=>{const initial=localStorage.getItem("apple-school-language")==="ne"?"ne":"en";setLang(initial);let translating=false;const obs=new MutationObserver(records=>{if(translating)return;translating=true;try{const nepali=document.documentElement.lang==="ne";const seen=new Set<Node>();records.forEach(r=>{if(r.type==="characterData"&&!seen.has(r.target)){seen.add(r.target);translate(r.target,nepali);}r.addedNodes.forEach(n=>{if(!seen.has(n)&&(n as Node).isConnected){seen.add(n);translate(n,nepali);}});});obs.takeRecords();}finally{translating=false;}});translate(document.body,initial==="ne");obs.observe(document.body,{subtree:true,childList:true,characterData:true});return()=>obs.disconnect();},[]);
- useEffect(()=>{document.documentElement.lang=lang;localStorage.setItem("apple-school-language",lang);translate(document.body,lang==="ne");},[lang]);
+ useEffect(()=>{
+  // Scope: only react when an added/removed node actually involves the
+  // notification centre, instead of querying the whole document on every
+  // DOM mutation anywhere on the page.
+  const involves=(n:Node)=>n.nodeType===Node.ELEMENT_NODE&&((n as Element).classList?.contains("notification-center")||!!(n as Element).querySelector?.(".notification-center"));
+  const find=()=>{const el=document.querySelector<HTMLElement>(".notification-center");setDesktopTarget(prev=>prev===el?prev:el);};
+  find();
+  const observer=new MutationObserver(records=>{
+   for(const r of records){
+    let hit=false;
+    r.addedNodes.forEach(n=>{if(involves(n))hit=true;});
+    r.removedNodes.forEach(n=>{if(involves(n))hit=true;});
+    if(hit){find();return;}
+   }
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
+  return()=>observer.disconnect();
+ },[]);
+ useEffect(()=>{
+  let initial:"en"|"ne"="en";
+  try{initial=localStorage.getItem("apple-school-language")==="ne"?"ne":"en";}catch{/* storage may be unavailable */}
+  setLang(initial);
+  document.documentElement.lang=initial;
+  // Batch mutation work into animation frames and cap nodes per frame so a
+  // large page (homepage ECA chips, dashboard tables) can never monopolise
+  // the main thread in a constrained browser.
+  const queue=new Set<Node>();
+  let frame=0;
+  const drain=()=>{
+   frame=0;
+   const nepali=document.documentElement.lang==="ne";
+   let budget=400;
+   for(const n of Array.from(queue)){
+    queue.delete(n);
+    if(!(n as Node).isConnected)continue;
+    try{translate(n,nepali);}catch{/* never crash the page */}
+    if(--budget<=0)break;
+   }
+   if(queue.size&&!frame)frame=requestAnimationFrame(drain);
+  };
+  const schedule=(n:Node)=>{queue.add(n);if(!frame)frame=requestAnimationFrame(drain);};
+  const obs=new MutationObserver(records=>{
+   try{
+    const seen=new Set<Node>();
+    records.forEach(r=>{
+     if(r.type==="characterData"&&!seen.has(r.target)){seen.add(r.target);schedule(r.target);}
+     r.addedNodes.forEach(n=>{if(!seen.has(n)){seen.add(n);schedule(n);}});
+    });
+   }catch{/* observer errors must not surface */}
+  });
+  try{translate(document.body,initial==="ne");}catch{/* keep page usable */}
+  obs.observe(document.body,{subtree:true,childList:true,characterData:true});
+  return()=>{obs.disconnect();if(frame)cancelAnimationFrame(frame);queue.clear();};
+ },[]);
+ useEffect(()=>{
+  document.documentElement.lang=lang;
+  try{localStorage.setItem("apple-school-language",lang);}catch{/* ignore */}
+  // The mount effect already translated for the initial language; only
+  // re-translate on an actual toggle (early-skip makes repeats cheap anyway).
+  try{translate(document.body,lang==="ne");}catch{/* keep page usable */}
+ },[lang]);
  const toggle=<button className="language-switch" type="button" onClick={()=>setLang(v=>v==="en"?"ne":"en")} aria-label={lang==="en"?"नेपालीमा हेर्नुहोस्":"Switch to English"}>{lang==="en"?"नेपाली":"English"}</button>;
  return <>{children}{desktopTarget?createPortal(<span className="language-switch-desktop">{toggle}</span>,desktopTarget):<span className="language-switch-fallback">{toggle}</span>}</>;
 }

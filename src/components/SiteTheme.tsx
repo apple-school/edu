@@ -19,8 +19,8 @@ export default function SiteTheme(){
    if(s?.favicon_url){let link=document.querySelector("link[rel~='icon']") as HTMLLinkElement|null;if(!link){link=document.createElement("link");link.rel="icon";document.head.appendChild(link);}link.href=s.favicon_url;}
   };
   void sb.from("site_settings").select("brand_colors,primary_color,secondary_color,accent_color,theme_mode,font_family,button_style,header_style,favicon_url").eq("id",true).maybeSingle().then(({data})=>{if(data)apply(data);});
-  const channel=sb.channel("public-site-theme").on("postgres_changes",{event:"*",schema:"public",table:"site_settings"},payload=>apply(payload.new)).subscribe();
-  return()=>{void sb.removeChannel(channel);};
+  let channel:ReturnType<typeof sb.channel>|null=null;try{channel=sb.channel("public-site-theme-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"*",schema:"public",table:"site_settings"},payload=>apply(payload.new)).subscribe();}catch{channel=null;}
+  return()=>{if(channel)try{void sb.removeChannel(channel);}catch{}};
  },[]);
  return null;
 }

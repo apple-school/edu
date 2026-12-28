@@ -148,3 +148,7 @@ when 'home.nav.downloads' then '/downloads' when 'home.nav.fees' then '/fees' wh
 when 'home.nav.contact' then '#contact' when 'home.footer.contact_button' then '/contact' when 'home.footer.admin' then '/admin'
 else link_url end
 where content_key like 'home.nav.%' or content_key in ('home.footer.contact_button','home.footer.admin');
+
+alter table public.site_settings add column if not exists primary_color text not null default '#C00000';
+alter table public.site_settings add column if not exists secondary_color text not null default '#307030';
+alter table public.site_settings add column if not exists accent_color text not null default '#600000';

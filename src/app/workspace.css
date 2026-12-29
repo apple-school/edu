@@ -1720,3 +1720,19 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
 .bs-calendar .calendar-month-summary ul{
   max-height:none;overflow:visible;
 }
+
+/* Primary button edges (2026-12-29): match public site — smooth
+   horizontal gradient (no dark diagonal corner cap), solid edge,
+   inset highlight, never shrink/clip in flex rows. */
+.workspace .primary-btn,.staff-login .primary-btn,
+.modal-backdrop .primary-btn,.calendar-modal .primary-btn{
+  flex:0 0 auto;white-space:nowrap;
+  border:1px solid rgba(96,0,0,.45);
+  background:linear-gradient(90deg,#d90404,#c00000 58%,#9e0000);
+  background-clip:padding-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px rgba(192,0,0,.26);
+}
+.workspace .primary-btn:focus-visible,.staff-login .primary-btn:focus-visible,
+.modal-backdrop .primary-btn:focus-visible,.calendar-modal .primary-btn:focus-visible{
+  outline:3px solid #8a5a00;outline-offset:3px;
+}

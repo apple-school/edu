@@ -17,9 +17,10 @@ import NotificationCenter from "@/components/NotificationCenter";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import SiteFooter from "@/components/SiteFooter";
 import { useAutoHideHeader } from "@/components/useAutoHideHeader";
-import { brand, mapsHref} from "@/lib/branding";
+import { brand, mapsHref, safeBrandColor } from "@/lib/branding";
 import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
+import { applyDraftContentMaps, applyDraftSettings } from "@/lib/draft-preview";
 import "@/app/home.css";
 
 
@@ -93,7 +94,7 @@ export default function PublicShell({
       .eq("id", true)
       .maybeSingle()
       .then(({ data }) => {
-        if (data) setSettings(data);
+        if (data) setSettings(applyDraftSettings(data));
       });
     void supabase
       .from("site_content")
@@ -101,10 +102,12 @@ export default function PublicShell({
       .eq("is_active", true)
       .then(({ data }) => {
         if (data) {
-          setSiteContent(Object.fromEntries(data.map((item: ContentRow) => [item.content_key, item.value])));
-          setSiteLinks(
+          const merged = applyDraftContentMaps(
+            Object.fromEntries(data.map((item: ContentRow) => [item.content_key, item.value])),
             Object.fromEntries(data.filter((item: ContentRow): item is ContentRow & { link_url: string } => Boolean(item.link_url)).map((item) => [item.content_key, item.link_url])),
           );
+          setSiteContent(merged.values);
+          setSiteLinks(merged.links);
         }
       });
     void supabase
@@ -121,9 +124,9 @@ export default function PublicShell({
 
   const palette = settings?.brand_colors ?? {};
   const themeStyle = {
-    "--apple-red": settings?.primary_color ?? palette.primary ?? "#C00000",
-    "--apple-green": settings?.secondary_color ?? palette.secondary ?? "#307030",
-    "--apple-burgundy": settings?.accent_color ?? palette.accent ?? "#600000",
+    "--apple-red": safeBrandColor(settings?.primary_color ?? palette.primary, "#C00000"),
+    "--apple-green": safeBrandColor(settings?.secondary_color ?? palette.secondary, "#307030"),
+    "--apple-burgundy": safeBrandColor(settings?.accent_color ?? palette.accent, "#600000"),
   } as CSSProperties;
   const logo = settings?.logo_url || sitePath("/images/apple-logo.webp");
   const schoolShort = (settings?.school_name ?? "Apple International School").replace(/ International School$/i, "").toUpperCase();

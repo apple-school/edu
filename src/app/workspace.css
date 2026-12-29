@@ -1700,3 +1700,11 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
   .workspace .table-wrap td,.workspace .table-wrap th{padding:10px}
   .workspace .welcome-panel{padding:20px 16px}
 }
+
+/* ===== Mobile colour correction / WCAG AA (2026-12-29) ===== */
+.workspace{--ws-muted:#5c4a38}
+.workspace :is(.field-help,.muted,.empty-state,.module-head p,.stat-card span,.quick-grid small){color:#5c4a38}
+.website-editor .editor-field .field-help{color:#5c4a38}
+.workspace ::placeholder{color:#6b5d4f;opacity:1}
+.workspace .primary-btn:disabled,.modal-backdrop .primary-btn:disabled{opacity:.72}
+.website-editor :is(input,textarea,select):disabled{opacity:.8;color:#3d3833}

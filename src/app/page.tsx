@@ -15,9 +15,10 @@ import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import "./home.css";
 import { ArrowRight, BedDouble, BookOpen, Home as HomeIcon, ChevronRight, GraduationCap, HeartHandshake, Menu, Phone, Sparkles, Trophy, MapPin} from "lucide-react";
-import { brand, wings, mapsHref, resolveWing, wingCopy} from "@/lib/branding";
+import { brand, wings, mapsHref, resolveWing, wingCopy, safeBrandColor } from "@/lib/branding";
 import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
+import { applyDraftContentMaps, applyDraftSections, applyDraftSettings } from "@/lib/draft-preview";
 
 type Notice = { id: string; title: string; category: string; published_at: string | null };
 type Slide = { id: string; title: string; subtitle: string | null; media_url: string; media_type: string; cta_label: string | null; cta_url: string | null };
@@ -68,14 +69,14 @@ export default function Home() {
       .then(({ data }) => { if (data) setNotices(data as Notice[]); setListsLoaded(true); }, () => setListsLoaded(true));
     void supabase.from("hero_slides").select("id,title,subtitle,media_url,media_type,cta_label,cta_url").eq("is_published", true).order("sort_order")
       .then(({ data }) => { if (data) setSlides(data as Slide[]); });
-    void supabase.from("site_settings").select("*").eq("id",true).maybeSingle().then(({data})=>{if(data)setSettings(data);});
+    void supabase.from("site_settings").select("*").eq("id",true).maybeSingle().then(({data})=>{if(data)setSettings(applyDraftSettings(data));});
     void supabase.from("site_pages").select("blocks,replace_home_content").eq("slug","home").eq("is_published",true).maybeSingle().then(({data})=>{if(data)setCustomHome(data);});
     const loadNavPages=()=>supabase.from("site_pages").select("slug,title").eq("is_published",true).eq("show_in_navigation",true).neq("slug","home").order("sort_order").then(({data})=>{if(data)setCustomNavPages(data);});
     void loadNavPages();
-    void supabase.from("homepage_sections").select("*").order("sort_order").then(({data})=>{if(data)setHomeSections(data);});
-    void supabase.from("site_content").select("content_key,value,link_url").eq("is_active",true).then(({data})=>{if(data){setSiteContent(Object.fromEntries(data.map((item:any)=>[item.content_key,item.value])));setSiteLinks(Object.fromEntries(data.filter((item:any)=>item.link_url).map((item:any)=>[item.content_key,item.link_url])));}});
+    void supabase.from("homepage_sections").select("*").order("sort_order").then(({data})=>{if(data)setHomeSections(applyDraftSections(data));});
+    void supabase.from("site_content").select("content_key,value,link_url").eq("is_active",true).then(({data})=>{if(data){const merged=applyDraftContentMaps(Object.fromEntries(data.map((item:any)=>[item.content_key,item.value])),Object.fromEntries(data.filter((item:any)=>item.link_url).map((item:any)=>[item.content_key,item.link_url])));setSiteContent(merged.values);setSiteLinks(merged.links);}});
     void supabase.from("events").select("id,title,category,starts_at").eq("is_published",true).gte("starts_at",new Date().toISOString()).order("starts_at").limit(3).then(({data})=>{if(data)setEvents(data);});
-    let contentChannel:ReturnType<typeof supabase.channel>|null=null,pageChannel:ReturnType<typeof supabase.channel>|null=null,navPageChannel:ReturnType<typeof supabase.channel>|null=null;try{contentChannel=supabase.channel("homepage-content-live-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"*",schema:"public",table:"site_content"},()=>{void supabase.from("site_content").select("content_key,value,link_url").eq("is_active",true).then(({data})=>{if(data){setSiteContent(Object.fromEntries(data.map((item:any)=>[item.content_key,item.value])));setSiteLinks(Object.fromEntries(data.filter((item:any)=>item.link_url).map((item:any)=>[item.content_key,item.link_url])));}});}).subscribe();
+    let contentChannel:ReturnType<typeof supabase.channel>|null=null,pageChannel:ReturnType<typeof supabase.channel>|null=null,navPageChannel:ReturnType<typeof supabase.channel>|null=null;try{contentChannel=supabase.channel("homepage-content-live-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"*",schema:"public",table:"site_content"},()=>{void supabase.from("site_content").select("content_key,value,link_url").eq("is_active",true).then(({data})=>{if(data){const merged=applyDraftContentMaps(Object.fromEntries(data.map((item:any)=>[item.content_key,item.value])),Object.fromEntries(data.filter((item:any)=>item.link_url).map((item:any)=>[item.content_key,item.link_url])));setSiteContent(merged.values);setSiteLinks(merged.links);}});}).subscribe();
     pageChannel=supabase.channel("homepage-builder-live-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"*",schema:"public",table:"site_pages",filter:"slug=eq.home"},()=>{void supabase.from("site_pages").select("blocks,replace_home_content").eq("slug","home").eq("is_published",true).maybeSingle().then(({data})=>setCustomHome(data));}).subscribe();
     navPageChannel=supabase.channel("site-pages-nav-live-"+Math.random().toString(36).slice(2)).on("postgres_changes",{event:"*",schema:"public",table:"site_pages"},()=>{void loadNavPages();}).subscribe();
     }catch{/* realtime is optional; never crash the homepage */}return()=>{[contentChannel,pageChannel,navPageChannel].forEach(c=>{if(c)try{void supabase.removeChannel(c);}catch{}});};
@@ -89,7 +90,7 @@ export default function Home() {
   const section = (key:string) => homeSections.find(s=>s.section_key===key);
   const sectionEnabled = (key:string) => section(key)?.is_enabled !== false;
   const palette = settings?.brand_colors ?? {};
-  const themeStyle = {"--apple-red":settings?.primary_color??palette.primary??"#C00000","--apple-green":settings?.secondary_color??palette.secondary??"#307030","--apple-burgundy":settings?.accent_color??palette.accent??"#600000"} as CSSProperties;
+  const themeStyle = {"--apple-red":safeBrandColor(settings?.primary_color??palette.primary,"#C00000"),"--apple-green":safeBrandColor(settings?.secondary_color??palette.secondary,"#307030"),"--apple-burgundy":safeBrandColor(settings?.accent_color??palette.accent,"#600000")} as CSSProperties;
   return <main id="main-content" tabIndex={-1} className={settings?.theme_mode==="dark"?"home-main site-dark":"home-main"} style={themeStyle}>
     {settings?.urgent_ticker_enabled&&settings?.urgent_ticker_text&&<div className="urgent-ticker">{settings.urgent_ticker_text}</div>}
     <div className="topline"><a href={mapsHref(copy("school.maps_link",brand.mapsUrl))} target="_blank" rel="noopener noreferrer">{settings?.address??brand.location}</a><a href={`tel:${String(settings?.phone_secondary??brand.phones[1]).replace(/[^+\d]/g,"")}`}><Phone size={13}/> {settings?.phone_secondary??brand.phones[1]}</a><a href={`mailto:${settings?.email??brand.email}`}>{settings?.email??brand.email}</a></div>
@@ -100,7 +101,7 @@ export default function Home() {
     </header>
 
     {customHome?.replace_home_content?<PageBlocksRenderer blocks={customHome.blocks??[]}/>:<>
-    <section className={activeSlide ? "hero hero--slide" : "hero hero--banner"}>
+    <section id="hero" data-preview-anchor="hero" className={activeSlide ? "hero hero--slide" : "hero hero--banner"}>
       <div className="hero-copy">
         <span className="eyebrow"><Sparkles size={14}/> {copy("home.hero.eyebrow","Learn • Grow • Discover")}</span>
         <h1>{copy("home.hero.title",section("welcome")?.title??"A Brighter Future Begins At Apple.")}</h1>
@@ -130,7 +131,7 @@ export default function Home() {
       </div>
     </section>}
 
-    {sectionEnabled("learning")&&<section className="values" id="about"><div><BookOpen/><h3>{copy("home.values.learning_title","Meaningful Learning")}</h3><p>{copy("home.values.learning_description","Strong foundations and learning that connects with life.")}</p></div><div><Trophy/><h3>{copy("home.values.activities_title","Beyond Academics")}</h3><p>{copy("home.values.activities_description","Sports, arts, culture and practical life skills.")}</p></div><div><HeartHandshake/><h3>{copy("home.values.care_title","Care & Belonging")}</h3><p>{copy("home.values.care_description","A supportive school community where every learner matters.")}</p></div><div><GraduationCap/><h3>{copy("home.values.future_title","Future Ready")}</h3><p>{copy("home.values.future_description","Confidence, character and curiosity for tomorrow.")}</p></div></section>}
+    {sectionEnabled("learning")&&<section className="values" id="about" data-preview-anchor="values"><div><BookOpen/><h3>{copy("home.values.learning_title","Meaningful Learning")}</h3><p>{copy("home.values.learning_description","Strong foundations and learning that connects with life.")}</p></div><div><Trophy/><h3>{copy("home.values.activities_title","Beyond Academics")}</h3><p>{copy("home.values.activities_description","Sports, arts, culture and practical life skills.")}</p></div><div><HeartHandshake/><h3>{copy("home.values.care_title","Care & Belonging")}</h3><p>{copy("home.values.care_description","A supportive school community where every learner matters.")}</p></div><div><GraduationCap/><h3>{copy("home.values.future_title","Future Ready")}</h3><p>{copy("home.values.future_description","Confidence, character and curiosity for tomorrow.")}</p></div></section>}
 
     <HostelSection/>
 
@@ -146,11 +147,11 @@ export default function Home() {
 
     <TestimonialsSection/>
 
-    {sectionEnabled("events")&&<section className="home-events"><div className="section-heading"><span className="eyebrow">{copy("home.events.eyebrow","What’s Happening")}</span><h2>{section("events")?.title??"Upcoming School Events"}</h2><p>{section("events")?.content?.description??"Keep up with important dates and school activities."}</p></div><div className="home-event-list">{events.map(event=><article key={event.id}><span>{new Date(event.starts_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span><div><b>{event.title}</b><small>{event.category}</small></div></article>)}{events.length===0&&<p className="empty-events">{listsLoaded?"School events will be announced here.":"Loading Events…"}</p>}<a href={contentHref("home.events.button","/calendar")}>{copy("home.events.button","View Full BS Calendar →")}</a></div></section>}
+    {sectionEnabled("events")&&<section className="home-events" id="events" data-preview-anchor="events"><div className="section-heading"><span className="eyebrow">{copy("home.events.eyebrow","What’s Happening")}</span><h2>{section("events")?.title??"Upcoming School Events"}</h2><p>{section("events")?.content?.description??"Keep up with important dates and school activities."}</p></div><div className="home-event-list">{events.map(event=><article key={event.id}><span>{new Date(event.starts_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span><div><b>{event.title}</b><small>{event.category}</small></div></article>)}{events.length===0&&<p className="empty-events">{listsLoaded?"School events will be announced here.":"Loading Events…"}</p>}<a href={contentHref("home.events.button","/calendar")}>{copy("home.events.button","View Full BS Calendar →")}</a></div></section>}
 
     </>}
     <div id="seats"><SeatAvailability/></div>
-    <section className="admissions-cta" aria-labelledby="admissions-cta-heading"><img src={settings?.logo_url||sitePath("/images/apple-logo.webp")} alt="" width={512} height={512} loading="lazy" decoding="async"/><div><span className="eyebrow">{copy("home.cta.eyebrow","Admissions Open — Session 2084")}</span><h2 id="admissions-cta-heading">{copy("home.cta.title","Ready To Join The Apple Family?")}</h2><p>{copy("home.cta.description","Session 2084 admissions are open — 36 seats per class, some classes already closed and only a few seats left in others. Visit us at Gairigaun, Tinkune, or start your admission inquiry online.")}</p></div><div className="admissions-cta-actions"><a className="primary-btn" href={contentHref("home.admission.button","/admissions")}>{copy("home.admission.button","Apply For Admission")} <ArrowRight size={16}/></a><a className="cta-call" href={`tel:${String(settings?.phone_secondary??brand.phones[1]).replace(/[^+\d]/g,"")}`}><Phone size={15}/> {settings?.phone_secondary??brand.phones[1]}</a><a className="cta-call" href={mapsHref(copy("school.maps_link",brand.mapsUrl))} target="_blank" rel="noopener noreferrer"><MapPin size={15}/> {copy("school.get_directions","Get Directions")}</a></div></section>
+    <section className="admissions-cta" data-preview-anchor="admissions-cta" aria-labelledby="admissions-cta-heading"><img src={settings?.logo_url||sitePath("/images/apple-logo.webp")} alt="" width={512} height={512} loading="lazy" decoding="async"/><div><span className="eyebrow">{copy("home.cta.eyebrow","Admissions Open — Session 2084")}</span><h2 id="admissions-cta-heading">{copy("home.cta.title","Ready To Join The Apple Family?")}</h2><p>{copy("home.cta.description","Session 2084 admissions are open — 36 seats per class, some classes already closed and only a few seats left in others. Visit us at Gairigaun, Tinkune, or start your admission inquiry online.")}</p></div><div className="admissions-cta-actions"><a className="primary-btn" href={contentHref("home.admission.button","/admissions")}>{copy("home.admission.button","Apply For Admission")} <ArrowRight size={16}/></a><a className="cta-call" href={`tel:${String(settings?.phone_secondary??brand.phones[1]).replace(/[^+\d]/g,"")}`}><Phone size={15}/> {settings?.phone_secondary??brand.phones[1]}</a><a className="cta-call" href={mapsHref(copy("school.maps_link",brand.mapsUrl))} target="_blank" rel="noopener noreferrer"><MapPin size={15}/> {copy("school.get_directions","Get Directions")}</a></div></section>
     <SiteFooter settings={settings} copy={copy} contentHref={contentHref} hostelLeft={hostelLeft} />
     <WhatsAppButton/>
   </main>;

@@ -93,7 +93,7 @@ export default function SiteFooter({
   ];
 
   return (
-    <footer id="contact">
+    <footer id="contact" data-preview-anchor="footer">
       <div className="footer-main">
         <div className="footer-col footer-col-brand">
           <a className="brand footer-brand" href={sitePath("/")} aria-label="Apple International School — home">

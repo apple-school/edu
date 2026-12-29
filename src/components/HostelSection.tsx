@@ -14,6 +14,7 @@ import { useSiteContent } from "@/lib/site-content";
 import { createClient } from "@/lib/supabase/client";
 import { brand } from "@/lib/branding";
 import { sitePath } from "@/lib/paths";
+import { applyDraftSettings } from "@/lib/draft-preview";
 
 export default function HostelSection({ compact = false }: { compact?: boolean }) {
   const { text } = useSiteContent();
@@ -22,7 +23,7 @@ export default function HostelSection({ compact = false }: { compact?: boolean }
     const sb = createClient();
     if (!sb) return;
     void sb.from("site_settings").select("phone_secondary").limit(1).maybeSingle()
-      .then(({ data }) => { if (data?.phone_secondary) setPhone(data.phone_secondary); });
+      .then(({ data }) => { const merged=applyDraftSettings(data); if (merged?.phone_secondary) setPhone(merged.phone_secondary); });
   }, []);
   const total = Math.max(0, parseInt(text("hostel.total", "40"), 10) || 40);
   const settled = Math.min(total, Math.max(0, parseInt(text("hostel.settled", "35"), 10) || 35));

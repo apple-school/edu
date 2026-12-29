@@ -7,6 +7,7 @@ import PublicShell from "@/components/PublicShell";
 import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
 import { brand, wingCopy } from "@/lib/branding";
+import { applyDraftSettings } from "@/lib/draft-preview";
 import "./about.css";
 
 /**
@@ -35,7 +36,7 @@ export default function About() {
   useEffect(() => {
     const sb = createClient();
     if (!sb) return;
-    void sb.from("site_settings").select("*").eq("id", true).maybeSingle().then(({ data }) => setSettings(data));
+    void sb.from("site_settings").select("*").eq("id", true).maybeSingle().then(({ data }) => setSettings(applyDraftSettings(data)));
     void sb.from("site_content").select("content_key,value").eq("is_active", true).then(({ data }) => {
       if (data) setContent(Object.fromEntries(data.map((x: { content_key: string; value: string }) => [x.content_key, x.value])));
     });

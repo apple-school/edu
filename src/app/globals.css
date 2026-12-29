@@ -392,3 +392,41 @@ img,video,iframe,svg,canvas,embed,object{max-width:100%}
     transform:none!important;visibility:visible!important;pointer-events:auto!important;
   }
 }
+
+/* Draft preview banner (Website Editor Preview of unsaved changes).
+   Sticky so it can never be missed, above headers, phone-friendly. */
+.draft-preview-banner{
+  position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:12px;
+  justify-content:space-between;padding:10px 16px;
+  background:#600000;color:#FFF7E6;font-size:14px;line-height:1.45;
+  box-shadow:0 4px 18px rgba(96,0,0,.35);
+}
+.draft-preview-banner button{
+  flex:none;min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;
+  border:2px solid #FFF7E6;background:transparent;color:#FFF7E6;font-weight:700;
+}
+.draft-preview-banner button:hover,.draft-preview-banner button:focus-visible{background:#FFF7E6;color:#600000}
+@media(max-width:640px){
+  .draft-preview-banner{flex-direction:column;align-items:stretch;text-align:center;font-size:13px}
+}
+
+/* Edited-place highlight in draft preview */
+.draft-preview-highlight{
+  position:relative;scroll-margin-top:132px;border-radius:18px;
+  outline:3px solid #E69A00;outline-offset:6px;
+  animation:draft-preview-pulse 1.1s ease-in-out 3;
+}
+.draft-preview-highlight::after{
+  content:attr(data-edited-label);position:absolute;top:-18px;left:14px;z-index:60;
+  background:#E69A00;color:#3d2400;font-size:13px;font-weight:800;line-height:1;
+  padding:8px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);
+  pointer-events:none;white-space:nowrap;max-width:calc(100% - 28px);
+  overflow:hidden;text-overflow:ellipsis;
+}
+@keyframes draft-preview-pulse{
+  0%,100%{outline-color:#E69A00;outline-offset:6px}
+  50%{outline-color:#C00000;outline-offset:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .draft-preview-highlight{animation:none}
+}

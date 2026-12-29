@@ -75,7 +75,7 @@ export default function StaffProfiles({ preview = false }: { preview?: boolean }
   );
 
   if (preview) return (
-    <section className="staff-preview" aria-labelledby="staff-preview-heading">
+    <section className="staff-preview" data-preview-anchor="staff-preview" aria-labelledby="staff-preview-heading">
       <div className="section-heading">
         <span className="eyebrow">The People Behind Apple</span>
         <h2 id="staff-preview-heading">Meet Our Teachers &amp; Staff</h2>

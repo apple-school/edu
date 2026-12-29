@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { applyDraftContent } from "@/lib/draft-preview";
 
 type ContentRow = { content_key: string; value: string; link_url?: string | null };
 type Rows = Record<string, ContentRow>;
@@ -34,8 +35,11 @@ function notify() {
 }
 
 function start() {
+  /* Seed draft overrides immediately so preview shows unsaved edits
+     even before the saved rows finish loading. */
+  cache = applyDraftContent(cache);
   const sb = createClient();
-  if (!sb) return;
+  if (!sb) { notify(); return; }
   const load = async () => {
     try {
       const { data } = await sb
@@ -43,7 +47,10 @@ function start() {
         .select("content_key,value,link_url")
         .eq("is_active", true);
       if (data) {
-        cache = Object.fromEntries((data as ContentRow[]).map((row) => [row.content_key, row]));
+        /* Draft preview (?preview=draft from the Website Editor) merges
+           this browser's unsaved edits over the saved rows. Normal
+           visitors never have the parameter, so they see saved only. */
+        cache = applyDraftContent(Object.fromEntries((data as ContentRow[]).map((row) => [row.content_key, row])));
         notify();
       }
     } catch { /* keep fallbacks */ }

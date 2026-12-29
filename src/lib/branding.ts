@@ -19,6 +19,29 @@ export const brand = {
   }
 } as const;
 
+/**
+ * CMS colour guard: brand colours are used as button/header backgrounds
+ * with white text AND as text on cream. A light CMS colour (e.g. pale
+ * yellow) would make words invisible, so any colour that cannot reach
+ * WCAG AA (4.5:1) against white is darkened until it can. Invalid
+ * values fall back to the school default.
+ */
+export function safeBrandColor(cmsValue: string | null | undefined, fallback: string): string {
+  const match = /^#([0-9a-fA-F]{6})$/.exec(String(cmsValue ?? "").trim());
+  if (!match) return fallback;
+  let [r, g, b] = [0, 2, 4].map((i) => parseInt(match[1].slice(i, i + 2), 16));
+  const luminance = () => {
+    const f = (c: number) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  // Contrast vs white = 1.05 / (L + 0.05); require >= 4.5.
+  for (let i = 0; i < 40 && 1.05 / (luminance() + 0.05) < 4.5; i++) {
+    r = Math.floor(r * 0.88); g = Math.floor(g * 0.88); b = Math.floor(b * 0.88);
+  }
+  const hex = (c: number) => c.toString(16).padStart(2, "0");
+  return `#${hex(r)}${hex(g)}${hex(b)}`;
+}
+
 /** CMS maps link wins when it is a valid https URL; otherwise the school default. */
 export function mapsHref(cmsValue?: string | null): string {
   const value = String(cmsValue ?? "").trim();

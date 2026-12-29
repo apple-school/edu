@@ -57,7 +57,7 @@ export default function TestimonialsSection() {
 
   return (
     <section
-      className="feat-section feat-testimonials"
+      id="reviews" data-preview-anchor="reviews" className="feat-section feat-testimonials"
       aria-labelledby="feat-testimonials-heading"
     >
       <div className="section-heading feat-section-head">

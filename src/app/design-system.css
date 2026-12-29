@@ -1086,3 +1086,86 @@ body .home-main .notice>svg{flex:0 0 auto}
   body .home-main .notice{flex-wrap:wrap;row-gap:8px}
   body .home-main .notice b{flex:1 1 calc(100% - 40px)}
 }
+
+/* ===== Parent Corner / feature pages container fix (2026-12-29) =====
+   Screenshot defects: content column narrow with empty right side,
+   hero double-nested (outer .public-content card + .feat-hero card),
+   section headings flush to the card edge, quick-link cards uneven,
+   WhatsApp overlapping headings, footer panels narrow.
+   Root cause: .public-content is itself a bordered card with big
+   padding, while feat-page zeroed only the inline padding — so
+   feature pages (Parent Corner, Hostel, Track Admission,
+   Testimonials) rendered card-in-card, and Downloads/Fees kept
+   the outer card padding shrinking their grids. Fix: feature
+   pages use the shared 1280px container centred with gutter
+   outside, no outer card; the hero/CTA bands are the only cards,
+   headings and grids align to the same container edges. */
+body .public-shell .public-content.feat-page,
+body .public-shell .public-content.feat-downloads,
+body .public-shell .public-content.fees-page{
+  width:min(var(--container,1280px),calc(100% - 2*var(--gutter,24px)));
+  max-width:var(--container,1280px);
+  box-sizing:border-box;min-width:0;
+  margin:clamp(20px,3vw,32px) auto var(--space-section,64px);
+  padding:0;
+  background:none;border:0;border-radius:0;box-shadow:none;
+}
+/* Single hero card, full container width */
+body .public-shell .feat-page .feat-hero,
+body .public-shell .fees-page .fees-hero{
+  width:100%;box-sizing:border-box;margin:0 0 32px;
+}
+/* Section rhythm: headings align with hero/card edges, clear of
+   the fixed WhatsApp pill on the right while scrolling */
+body .public-shell .feat-page .feat-section,
+body .public-shell .fees-page .feat-section{
+  margin-top:clamp(36px,5vw,56px);min-width:0;
+}
+body .public-shell .feat-page .feat-section-head{
+  max-width:760px;margin:0 0 22px;
+}
+@media(min-width:1025px){
+  body .public-shell .feat-page .feat-section-head{padding-right:180px}
+}
+body .public-shell .feat-page .feat-cta-band{
+  width:100%;box-sizing:border-box;
+  margin-top:clamp(36px,5vw,56px);
+}
+/* Equal cards: grids stretch, cards fill their cell */
+body .public-shell .feat-page :is(.feat-grid,.feat-download-grid),
+body .public-shell .feat-downloads .feat-download-grid,
+body .public-shell .fees-page .fee-grade-grid{
+  align-items:stretch;min-width:0;
+}
+body .public-shell .feat-page :is(.feat-card,.feat-link-card),
+body .public-shell .feat-downloads .feat-download-card,
+body .public-shell .fees-page .fee-grade-card{
+  height:100%;box-sizing:border-box;min-width:0;
+}
+body .public-shell .feat-page .feat-link-card{min-height:168px}
+body .public-shell .feat-page .feat-card{display:flex;flex-direction:column}
+body .public-shell .feat-page .feat-card .feat-empty-compact{flex:1}
+/* Responsive grid steps (desktop unchanged above 1100px) */
+@media(max-width:1100px){
+  body .public-shell .feat-page .feat-grid-4{
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  body .public-shell .feat-page .feat-grid-4{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  body .public-shell .feat-page .feat-link-card{min-height:0;padding:18px}
+}
+@media(max-width:460px){
+  body .public-shell .feat-page .feat-grid-4{grid-template-columns:minmax(0,1fr)}
+}
+/* Footer full width on every public page; panels fill the
+   shared container instead of hugging the left */
+body .public-shell>footer,body .home-main>footer{
+  width:100%;box-sizing:border-box;align-self:stretch;
+}
+body :is(.home-main,.public-shell) footer .footer-main,
+body :is(.home-main,.public-shell) footer .footer-bottom{
+  width:100%;max-width:var(--container,1280px);
+  margin-inline:auto;box-sizing:border-box;min-width:0;
+}
+body :is(.home-main,.public-shell) footer .footer-main>*{min-width:0}

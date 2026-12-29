@@ -452,7 +452,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
           return <button key={d} type="button" aria-pressed={selected===date} aria-label={`${months[month-1]} ${d}, ${year}${date===bsToday()?" (today)":""}${dayEntries.length?`: ${dayEntries.map(e=>e.title).join(", ")}`:""}`} className={"calendar-day "+(selected===date?"selected ":"")+(date===bsToday()?"today ":"")+(isSaturday?"weekend ":"")+(dayEntries.some(e=>e.is_holiday)?"holiday ":"")+(dayEntries.length?"has-entries":"")} onClick={()=>setSelected(date)}>
             <span className="day-top"><strong>{d}</strong>{date===bsToday()&&<span className="today-tag">Today</span>}</span><small>{new Date(date+"T12:00:00Z").getUTCDate()}</small>
             {isSaturday&&<span className="weekend-tag">शनिबार</span>}
-            {dayEntries.slice(0,2).map(entry=><span key={entry.source+entry.id} className="day-marker" style={{backgroundColor:entry.color,color:readableText(entry.color)}}>{entry.title}</span>)}
+            {dayEntries.slice(0,2).map(entry=><span key={entry.source+entry.id} className="day-marker" title={entry.title} style={{backgroundColor:entry.color,color:readableText(entry.color)}}>{entry.title}</span>)}
             {dayEntries.length>2&&<span className="more-events">{`+${dayEntries.length-2} More`}</span>}
           </button>;
         })())}

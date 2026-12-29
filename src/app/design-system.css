@@ -703,7 +703,7 @@ body footer :is(.footer-links a,.footer-contact-list,.footer-contact-list a,.foo
 body footer :is(.footer-heading,.footer-hours-label,.footer-motto){color:#ffd98a}
 /* Dark bands: headings/body always cream, never inherited dark */
 body :is(.admissions-cta,.hostel-feature .hostel-card,.builder-cta,.feat-cta-band,.calendar-intro) :is(h1,h2,h3,p,li){color:#fff7e6}
-body :is(.admissions-cta,.feat-cta-band,.calendar-intro) .eyebrow{color:#ffd98a;background:rgba(0,0,0,.28)}
+body :is(.admissions-cta,.hostel-feature .hostel-card,.builder-cta,.feat-cta-band,.calendar-intro,.feat-hero-dark) :is(.eyebrow,.feat-eyebrow,.builder-eyebrow){color:#ffe9b8!important;background:rgba(0,0,0,.34)!important;border:1px solid rgba(255,233,184,.45)}
 /* Chips/badges on light */
 body :is(.home-main,.public-shell) :is(.staff-filter span){opacity:1;color:#5c5348}
 body :is(.home-main,.public-shell) .staff-filter.active span{color:#ffe9b8}

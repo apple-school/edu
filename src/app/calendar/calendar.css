@@ -354,7 +354,7 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
 .public-calendar-page .bs-calendar .calendar-month-summary button.active{background:#fff3d6;border-color:#e69a00;font-weight:800}
 .public-calendar-page .bs-calendar .summary-day{flex:0 0 auto;min-width:32px;text-align:center;background:#600000;color:#ffe9b8;font-weight:850;border-radius:9px;padding:5px 6px;font-size:13px;line-height:1.2}
 .public-calendar-page .bs-calendar .summary-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
-.public-calendar-page .bs-calendar .summary-title{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.public-calendar-page .bs-calendar .summary-title{flex:1;min-width:0;text-align:left;overflow-wrap:normal;word-break:normal;hyphens:none}
 .public-calendar-page .bs-calendar .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;border:0;min-width:0}
 .public-calendar-page .bs-calendar .weekday{padding:11px 2px;text-align:center;font-size:12.5px;font-weight:850;color:#7a6f61;background:#fff3d6;border:0;border-radius:12px}
 .public-calendar-page .bs-calendar .weekday.saturday{color:#b91c1c;background:#ffe9e4}
@@ -633,15 +633,18 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
   .public-calendar-page .bs-calendar .calendar-swipe-hint{display:none}
 }
 
-/* Event chips: full title wraps, never line-clamped/ellipsised,
-   and visible at every width (were display:none at <=420px) */
+/* Event chips: max 3 lines with ellipsis, normal word-break
+   (full title in At A Glance / Selected Date / tooltip).
+   Never un-clamp: full titles stacked letter-by-letter and
+   stretched rows into tall towers (owner screenshot). */
 .public-calendar-page .bs-calendar .day-marker{
-  display:block;-webkit-line-clamp:unset;overflow:visible;
-  text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+  overflow:hidden;text-overflow:ellipsis;white-space:normal;
+  overflow-wrap:normal;word-break:normal;hyphens:none}
 .public-calendar-page .bs-calendar .more-events{display:block}
 @media(max-width:420px){
   .public-calendar-page .bs-calendar .day-marker{
-    display:block;font-size:8px;line-height:1.35;padding:3px 4px;margin-top:3px}
+    display:-webkit-box;-webkit-line-clamp:1;font-size:8px;line-height:1.35;padding:3px 4px;margin-top:3px}
   .public-calendar-page .bs-calendar .more-events{display:block;font-size:8px}
   .public-calendar-page .bs-calendar .calendar-day.has-entries:after{content:none}
 }
@@ -793,86 +796,86 @@ html[data-theme="dark"] .public-calendar-page .calendar-sources a:focus-visible{
    (full title in At A Glance / Selected Date / tooltip),
    normal word-break — never letter stacking. Panel stays static,
    legend stays below the grid. */
-.public-calendar-page .bs-calendar,
+body .public-calendar-page .bs-calendar,
 .public-calendar-page .calendar-intro,
 .public-calendar-page .calendar-sources{max-width:1280px}
-.public-calendar-page .bs-calendar{container-type:inline-size}
-.public-calendar-page .bs-calendar .calendar-layout{
+body .public-calendar-page .bs-calendar{container-type:inline-size}
+body .public-calendar-page .bs-calendar .calendar-layout{
   grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
-.public-calendar-page .bs-calendar .calendar-detail{
+body .public-calendar-page .bs-calendar .calendar-detail{
   position:static;top:auto;max-height:none;overflow:visible;min-width:0}
-.public-calendar-page .bs-calendar .calendar-main{min-width:0}
-.public-calendar-page .bs-calendar .calendar-grid{
+body .public-calendar-page .bs-calendar .calendar-main{min-width:0}
+body .public-calendar-page .bs-calendar .calendar-grid{
   grid-template-columns:repeat(7,minmax(0,1fr));
-  grid-template-rows:auto;grid-auto-rows:112px;gap:7px}
-.public-calendar-page .bs-calendar .calendar-day,
-.public-calendar-page .bs-calendar .calendar-empty{
-  height:112px;min-height:112px;max-height:112px;overflow:hidden}
-.public-calendar-page .bs-calendar .day-top{
+  grid-template-rows:auto;grid-auto-rows:112px!important;gap:7px}
+body .public-calendar-page .bs-calendar .calendar-day,
+body .public-calendar-page .bs-calendar .calendar-empty{
+  height:112px!important;min-height:112px!important;max-height:112px!important;overflow:hidden}
+body .public-calendar-page .bs-calendar .day-top{
   display:flex;align-items:center;justify-content:space-between;
   gap:6px;min-width:0;width:100%}
-.public-calendar-page .bs-calendar .day-top strong{flex:0 0 auto}
-.public-calendar-page .bs-calendar .today-tag{
+body .public-calendar-page .bs-calendar .day-top strong{flex:0 0 auto}
+body .public-calendar-page .bs-calendar .today-tag{
   flex:0 0 auto;white-space:nowrap;font-size:8.5px;
   padding:3px 8px;letter-spacing:.03em}
-.public-calendar-page .bs-calendar .weekend-tag{
+body .public-calendar-page .bs-calendar .weekend-tag{
   white-space:nowrap;font-size:9.5px;line-height:1.3}
-.public-calendar-page .bs-calendar .day-marker{
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+body .public-calendar-page .bs-calendar .day-marker{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3!important;
   width:100%;max-width:100%;margin-top:5px;padding:5px 7px;
   font-size:10px;line-height:1.35;white-space:normal;
   overflow:hidden;text-overflow:ellipsis;
   overflow-wrap:normal;word-break:normal;hyphens:none}
-.public-calendar-page .bs-calendar .more-events{
+body .public-calendar-page .bs-calendar .more-events{
   display:block;white-space:nowrap;font-size:9.5px}
-.public-calendar-page .bs-calendar .calendar-main .calendar-legend{
+body .public-calendar-page .bs-calendar .calendar-main .calendar-legend{
   margin:14px 0 0;justify-content:center}
 /* Narrow container (tablet / squeezed window): stack instead of
    crushing the grid — month bar, grid, legend, then panel. */
 @container (max-width:980px){
-  .public-calendar-page .bs-calendar .calendar-layout{
+  body .public-calendar-page .bs-calendar .calendar-layout{
     grid-template-columns:minmax(0,1fr)}
-  .public-calendar-page .bs-calendar .calendar-main{grid-column:1;grid-row:1}
-  .public-calendar-page .bs-calendar .calendar-detail{
+  body .public-calendar-page .bs-calendar .calendar-main{grid-column:1;grid-row:1}
+  body .public-calendar-page .bs-calendar .calendar-detail{
     grid-column:1;grid-row:2;position:static;margin-top:4px}
 }
 @media(max-width:1020px){
-  .public-calendar-page .bs-calendar .calendar-layout{
+  body .public-calendar-page .bs-calendar .calendar-layout{
     grid-template-columns:minmax(0,1fr)}
-  .public-calendar-page .bs-calendar .calendar-main{grid-column:1;grid-row:1}
-  .public-calendar-page .bs-calendar .calendar-detail{
+  body .public-calendar-page .bs-calendar .calendar-main{grid-column:1;grid-row:1}
+  body .public-calendar-page .bs-calendar .calendar-detail{
     grid-column:1;grid-row:2;position:static;margin-top:4px}
 }
 /* Mobile: compact cells, one-line short label, then dot only */
 @media(max-width:680px){
-  .public-calendar-page .bs-calendar .calendar-grid{
+  body .public-calendar-page .bs-calendar .calendar-grid{
     grid-auto-rows:74px;gap:5px}
-  .public-calendar-page .bs-calendar .calendar-day,
-  .public-calendar-page .bs-calendar .calendar-empty{
+  body .public-calendar-page .bs-calendar .calendar-day,
+  body .public-calendar-page .bs-calendar .calendar-empty{
     height:74px;min-height:74px;max-height:74px;padding:6px}
-  .public-calendar-page .bs-calendar .day-top{
+  body .public-calendar-page .bs-calendar .day-top{
     flex-direction:column;align-items:flex-start;gap:2px}
-  .public-calendar-page .bs-calendar .today-tag{font-size:7.5px;padding:2px 6px}
-  .public-calendar-page .bs-calendar .weekend-tag{display:none}
-  .public-calendar-page .bs-calendar .day-marker{
+  body .public-calendar-page .bs-calendar .today-tag{font-size:7.5px;padding:2px 6px}
+  body .public-calendar-page .bs-calendar .weekend-tag{display:none}
+  body .public-calendar-page .bs-calendar .day-marker{
     -webkit-line-clamp:1;font-size:8px;line-height:1.3;
     padding:3px 4px;margin-top:3px}
-  .public-calendar-page .bs-calendar .more-events{font-size:8px}
+  body .public-calendar-page .bs-calendar .more-events{font-size:8px}
 }
 @media(max-width:420px){
-  .public-calendar-page .bs-calendar .calendar-grid{grid-auto-rows:60px}
-  .public-calendar-page .bs-calendar .calendar-day,
-  .public-calendar-page .bs-calendar .calendar-empty{
+  body .public-calendar-page .bs-calendar .calendar-grid{grid-auto-rows:60px}
+  body .public-calendar-page .bs-calendar .calendar-day,
+  body .public-calendar-page .bs-calendar .calendar-empty{
     height:60px;min-height:60px;max-height:60px;padding:5px 4px}
-  .public-calendar-page .bs-calendar .day-marker,
-  .public-calendar-page .bs-calendar .more-events{display:none}
-  .public-calendar-page .bs-calendar .calendar-day.has-entries:after{
+  body .public-calendar-page .bs-calendar .day-marker,
+  body .public-calendar-page .bs-calendar .more-events{display:none}
+  body .public-calendar-page .bs-calendar .calendar-day.has-entries:after{
     content:"";width:8px;height:8px;border-radius:50%;
     background:#c00000;margin-top:4px;flex:0 0 auto}
 }
 @media print{
-  .public-calendar-page .bs-calendar .calendar-grid{grid-auto-rows:auto}
-  .public-calendar-page .bs-calendar .calendar-day,
-  .public-calendar-page .bs-calendar .calendar-empty{
+  body .public-calendar-page .bs-calendar .calendar-grid{grid-auto-rows:auto}
+  body .public-calendar-page .bs-calendar .calendar-day,
+  body .public-calendar-page .bs-calendar .calendar-empty{
     height:auto;min-height:80px;max-height:none}
 }

@@ -184,7 +184,7 @@ export default function EcaSection({ compact = false }: { compact?: boolean }) {
         <p>{text("eca.intro", "Seven ECA pathways, dozens of clubs — every Apple learner finds a place to shine beyond the classroom.")}</p>
       </div>
 
-      <div className="eca-tabs" role="tablist" aria-label="ECA categories">
+      <div className="eca-tabs" role="tablist" aria-label="ECA Categories">
         {categories.map((category) => {
           const Icon = category.icon;
           const selected = category.id === active.id;
@@ -196,6 +196,8 @@ export default function EcaSection({ compact = false }: { compact?: boolean }) {
               id={`eca-tab-${category.id}`}
               aria-selected={selected}
               aria-controls={`eca-panel-${category.id}`}
+              tabIndex={selected ? 0 : -1}
+              onKeyDown={(e)=>{const i=categories.findIndex(c=>c.id===category.id);let n:number|null=null;if(e.key==="ArrowRight")n=(i+1)%categories.length;else if(e.key==="ArrowLeft")n=(i-1+categories.length)%categories.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=categories.length-1;if(n!==null){e.preventDefault();setActiveId(categories[n].id);document.getElementById(`eca-tab-${categories[n].id}`)?.focus();}}}
               className={`eca-tab tone-${category.tone}${selected ? " active" : ""}`}
               onClick={() => setActiveId(category.id)}
             >

@@ -1325,3 +1325,378 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
   .pending-review .primary-btn,.pending-review .outline-btn{min-height:50px;flex:1;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.mobile-bottom-nav button{transition:none}}
+
+/* ===== Mobile top-right: bell, Visit Public, Sign Out (2026-12-29) =====
+   Owner asked why there were 2 Sign Outs on mobile (topbar icon +
+   More sheet) and to keep Sign Out + Visit Public at the top right.
+   The More-sheet duplicates are removed in Workspace.tsx; the single
+   pair now lives in the always-visible top bar, in the order
+   Updates bell -> Visit Public -> Sign Out (language toggle stays
+   beside the bell). The Visit link is mobile-only: desktop keeps
+   its sidebar Sign Out / Visit Public Website unchanged.
+   All layout rules are inside max-width:820px. */
+.topbar-visit{display:none}
+@media(max-width:820px){
+  .workspace-top{gap:6px;padding:7px 8px}
+  .workspace-top h1{font-size:15px}
+  /* Avatar chip gives its room to the labelled buttons; the signed-in
+     name/role is shown in the More sheet instead. */
+  .workspace .topbar-user{display:none}
+  .workspace-top-actions{gap:5px;flex:0 0 auto}
+  .workspace .notification-center{gap:5px}
+  .workspace .notification-trigger{min-width:44px;min-height:44px;padding:0 6px}
+  .workspace .language-switch-desktop .language-switch{min-height:44px;padding:0 9px;font-size:12px}
+  .workspace .topbar-visit,.workspace .topbar-signout{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:44px;padding:0 10px;border-radius:999px;
+    font-size:12px;font-weight:800;line-height:1;white-space:nowrap;text-decoration:none;
+  }
+  .workspace .topbar-signout-label{display:inline}
+  .topbar-visit-short{display:none}
+  .mobile-more-account{margin:10px 2px 0;font-size:12.5px;line-height:1.55;color:#6b5d4f}
+}
+@media(max-width:520px){
+  /* Narrow phones: short Visit label so bell + Visit + Sign Out +
+     title all fit one line at 44px targets. */
+  .topbar-visit-full{display:none}
+  .topbar-visit-short{display:inline}
+  .workspace .topbar-visit,.workspace .topbar-signout{padding:0 8px}
+  .workspace-top h1{font-size:14px}
+}
+
+/* ============================================================
+   REDESIGN part 2 (2026-12-29): systematic dashboard shell +
+   easy editing. Presentation only — no logic/CMS/schema change.
+   ONE spec everywhere, matching public tokens (globals.css):
+   red #C00000, burgundy #600000, green #307030, gold #E69A00,
+   cream #FFFAF1; card radius 16, input radius 12, pill buttons/
+   chips, 12px gaps, 48px buttons/inputs, tap targets >=44px.
+   Preserved intact: mobile bottom nav + More sheet, editor
+   one-group-at-a-time, top-right bell/Visit Public/Sign Out
+   (single on mobile), no-hide mobile header. This layer is
+   last in the cascade so it normalises earlier one-off rules.
+   ============================================================ */
+.workspace,.staff-login,.modal-backdrop,.calendar-modal-backdrop,.workspace-toast{
+  --ws-red:var(--apple-red,#c00000);--ws-burgundy:var(--apple-burgundy,#600000);
+  --ws-green:var(--apple-green,#307030);--ws-gold:var(--gold,#e69a00);
+  --ws-cream:var(--cream,#fffaf1);--ws-card:#fffdf8;--ws-ink:#2b2118;
+  --ws-muted:#5f5142;--ws-line:#ecdcc0;--ws-line-soft:#f0dfc2;
+  --ws-radius:16px;--ws-radius-input:12px;--ws-gap:12px;
+  --ws-shadow:0 10px 26px rgba(96,0,0,.07);
+}
+.workspace *,.staff-login *,.modal-backdrop *,.calendar-modal-backdrop *{box-sizing:border-box}
+.workspace img,.modal-backdrop img{max-width:100%}
+.workspace :focus-visible,.staff-login :focus-visible,.modal-backdrop :focus-visible,
+.calendar-modal-backdrop :focus-visible,.workspace-toast :focus-visible,
+.mobile-bottom-nav button:focus-visible,.mobile-more-sheet :focus-visible{
+  outline:3px solid #8a5a00;outline-offset:2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){
+  .workspace *,.mobile-bottom-nav button,.mobile-more-sheet{transition:none!important;animation:none!important}
+}
+
+/* ---- ONE card spec ---- */
+.workspace .welcome-panel,.workspace .needs-attention,.workspace .start-here,
+.workspace .stat-card,.workspace .highlight-card,.workspace .quick-edit,
+.workspace .quick-grid button,.workspace .data-panel,.workspace .people-panel,
+.workspace .module-tabs,.workspace .dashboard-guide,.workspace .bs-calendar,
+.workspace .help-guide-section,.workspace .invite-form,.workspace .attention-card,
+.workspace .start-here-list li,.website-editor .editor-panel,
+.website-editor .editor-group-nav,.website-editor .editor-field,
+.workspace .vb-pages,.workspace .vb-inspector,.workspace .vb-canvas-column{
+  border:1.5px solid var(--ws-line-soft);border-radius:var(--ws-radius);
+  background:var(--ws-card);box-shadow:var(--ws-shadow)}
+.workspace .welcome-panel{background:radial-gradient(520px 240px at 88% -30%,rgba(230,154,0,.5),transparent 60%),linear-gradient(120deg,#600000,#a00000 60%,#c00000);border-color:transparent}
+.workspace .highlight-hostel{background:linear-gradient(140deg,#1e4d1e,#307030 60%,#3f8a3f);border-color:#307030}
+.workspace .editor-field{background:#fff}
+
+/* ---- ONE button / chip spec: 48px buttons, 44px chips ---- */
+.workspace .primary-btn,.workspace .outline-btn,.staff-login .primary-btn,
+.modal-backdrop .primary-btn,.modal-backdrop .outline-btn,
+.calendar-modal .primary-btn,.calendar-modal .outline-btn{
+  min-height:48px;padding:12px 20px;border-radius:999px;font-size:14px;
+  font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;line-height:1.2;text-decoration:none;cursor:pointer}
+.workspace .primary-btn,.staff-login .primary-btn,.modal-backdrop .primary-btn,
+.calendar-modal .primary-btn{background:linear-gradient(135deg,#d90404,#c00000 55%,#600000);
+  color:#fff;border:0;box-shadow:0 10px 24px rgba(192,0,0,.25)}
+.workspace .primary-btn:disabled,.modal-backdrop .primary-btn:disabled{opacity:.55;box-shadow:none;cursor:not-allowed}
+.workspace .outline-btn,.modal-backdrop .outline-btn,.calendar-modal .outline-btn{
+  border:2px solid var(--ws-line);background:var(--ws-card);color:var(--ws-burgundy)}
+.workspace .outline-btn:hover,.modal-backdrop .outline-btn:hover{border-color:var(--ws-gold);background:#fff8ec}
+.workspace .module-tabs button,.workspace .module-switcher button,
+.workspace .inbox-filters button,.workspace .quick-edit-grid button,
+.workspace .help-guide-toc a,.workspace .start-here-actions button,
+.workspace .status-active,.workspace .status-inactive,.workspace .role-pill{
+  min-height:44px;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.25}
+.workspace .module-tabs button.selected,.workspace .module-switcher button.selected,
+.workspace .inbox-filters button.selected{background:linear-gradient(135deg,#d90404,#600000);
+  color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(192,0,0,.25)}
+.workspace .text-action,.workspace .danger-link{min-height:44px;padding:10px 12px;border-radius:999px}
+.workspace .icon-danger,.workspace .modal-close,.modal-backdrop .modal-close{
+  min-width:44px;min-height:44px;border-radius:999px}
+.workspace button,.staff-login button{min-height:44px}
+.workspace .calendar-day,.workspace .calendar-empty{min-height:72px}
+
+/* ---- ONE input spec: 48px, radius 12, gold focus ring ---- */
+.workspace .form-grid input,.workspace .form-grid select,.workspace .form-grid textarea,
+.workspace .record-fields input,.workspace .record-fields select,.workspace .record-fields textarea,
+.workspace .calendar-form input,.workspace .calendar-form select,.workspace .calendar-form textarea,
+.website-editor .editor-field input,.website-editor .editor-field select,.website-editor .editor-field textarea,
+.modal-backdrop .record-fields input,.modal-backdrop .record-fields select,.modal-backdrop .record-fields textarea,
+.calendar-modal-body input,.calendar-modal-body select,.calendar-modal-body textarea,
+.staff-login .login-card input,.staff-login .login-card select,.workspace .role-select{
+  min-height:48px;border:2px solid var(--ws-line);border-radius:var(--ws-radius-input);
+  padding:12px 14px;font-size:14px;background:#fff;color:var(--ws-ink);width:100%;min-width:0}
+.workspace textarea,.modal-backdrop textarea,.calendar-modal-body textarea{min-height:96px;line-height:1.6;resize:vertical}
+.workspace input[type=checkbox],.workspace input[type=radio],
+.modal-backdrop input[type=checkbox],.modal-backdrop input[type=radio]{
+  width:24px;height:24px;min-height:24px;accent-color:var(--ws-green);flex:0 0 auto}
+.website-editor .editor-field input[type=color]{height:48px;padding:5px;cursor:pointer}
+.workspace .form-grid input:focus,.workspace .form-grid select:focus,.workspace .form-grid textarea:focus,
+.workspace .record-fields input:focus,.workspace .record-fields select:focus,.workspace .record-fields textarea:focus,
+.website-editor .editor-field input:focus,.website-editor .editor-field select:focus,.website-editor .editor-field textarea:focus,
+.modal-backdrop .record-fields input:focus,.modal-backdrop .record-fields select:focus,.modal-backdrop .record-fields textarea:focus,
+.calendar-modal-body input:focus,.calendar-modal-body select:focus,.calendar-modal-body textarea:focus,
+.staff-login .login-card input:focus{border-color:var(--ws-gold);box-shadow:0 0 0 4px rgba(230,154,0,.22);outline:none}
+.workspace .dashboard-global-search,.website-editor .editor-search,.workspace .search-box{
+  min-height:48px;border:2px solid var(--ws-line);border-radius:999px;background:#fff;
+  display:flex;align-items:center;gap:8px}
+.workspace .dashboard-global-search input,.website-editor .editor-search input,.workspace .search-box input{
+  min-height:44px;border:0;background:transparent;min-width:0;flex:1;font-size:14px;color:var(--ws-ink)}
+.workspace .dashboard-global-search button,.website-editor .editor-search button{
+  min-height:44px;border-radius:999px;padding:10px 16px;font-weight:800}
+.workspace label,.modal-backdrop label,.calendar-modal-body label{color:#4a3f33}
+.workspace .field-help,.website-editor .editor-field .field-help{color:var(--ws-muted);font-size:12.5px;line-height:1.55}
+
+/* ---- Desktop shell: grouped sticky sidebar + capped main ---- */
+@media(min-width:821px){
+  .workspace{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100dvh}
+  .workspace .workspace-sidebar{position:sticky;top:0;height:100dvh;min-height:0;
+    display:flex;flex-direction:column;padding:20px 16px;overflow:hidden}
+  .workspace-sidebar nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    display:flex;flex-direction:column;gap:var(--ws-gap);padding:12px 2px}
+  .workspace-sidebar .nav-section{display:flex;flex-direction:column;gap:4px}
+  .workspace-sidebar .nav-section-title{padding:0 12px 4px;font-size:11px;font-weight:850;
+    letter-spacing:.06em;color:#ffd9a8;text-transform:none}
+  .workspace-sidebar nav button{min-height:48px;padding:12px 14px;border-radius:999px;
+    display:flex;align-items:center;gap:12px;font-size:14px;text-align:left;width:100%}
+  .workspace-sidebar nav button.active{background:var(--ws-cream);color:var(--ws-burgundy);
+    box-shadow:inset 4px 0 0 var(--ws-gold),0 8px 20px rgba(0,0,0,.22)}
+  .sidebar-bottom{display:flex;flex-direction:column;gap:8px;padding-top:12px}
+  .sidebar-bottom button,.sidebar-bottom a{min-height:48px;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:800}
+  /* Desktop Sign Out / Visit live in the sidebar only (no duplicate) */
+  .workspace .topbar-signout,.workspace .topbar-visit{display:none!important}
+  .workspace-main{width:min(1440px,100%);min-width:0;margin:0 auto;
+    padding:24px clamp(20px,3vw,40px) 48px}
+  .workspace-top{position:sticky;top:12px;z-index:45;display:flex;align-items:center;
+    justify-content:space-between;gap:var(--ws-gap);flex-wrap:wrap;
+    margin:0 0 var(--ws-gap);padding:12px 16px;border-radius:var(--ws-radius)}
+  .workspace-top-actions{display:flex;align-items:center;gap:var(--ws-gap);flex-wrap:wrap;justify-content:flex-end}
+  .workspace .topbar-user{min-height:48px}
+  .workspace .notification-trigger{min-height:48px;border-radius:999px}
+}
+.workspace{min-width:0;overflow-x:clip}
+.workspace-main{min-width:0}
+.workspace-top h1{overflow-wrap:anywhere}
+
+/* ---- 12px rhythm between dashboard blocks ---- */
+.workspace .welcome-panel,.workspace .needs-attention,.workspace .start-here,
+.workspace .dashboard-guide,.workspace .dashboard-search-wrap,.workspace .module-tabs,
+.workspace .inline-error{margin:0 0 var(--ws-gap)}
+.workspace .stats-grid,.workspace .owner-highlight,.workspace .quick-grid,
+.workspace .needs-attention-grid,.workspace .start-here-list,
+.workspace .editor-fields,.website-editor .editor-fields,
+.workspace .form-grid,.workspace .record-fields,.modal-backdrop .record-fields{
+  gap:var(--ws-gap)}
+.workspace .stats-grid{margin:0 0 var(--ws-gap)}
+.workspace .owner-highlight{margin:0 0 var(--ws-gap)}
+.workspace .quick-edit{margin:0 0 var(--ws-gap);padding:20px}
+.workspace .data-panel,.workspace .people-panel,.workspace .bs-calendar,
+.workspace .visual-builder,.workspace .help-guide{margin-top:0}
+.workspace .module-head{margin:0 0 var(--ws-gap);gap:var(--ws-gap);flex-wrap:wrap}
+.workspace .stat-card,.workspace .highlight-card,.workspace .quick-grid button{padding:20px;min-width:0;overflow-wrap:anywhere}
+.workspace .welcome-panel{padding:28px clamp(20px,3vw,36px)}
+.workspace .data-panel,.workspace .people-panel{padding:clamp(18px,2.5vw,28px)}
+
+/* ---- Start Here + Needs Attention: first, prominent ---- */
+.workspace .needs-attention{border-left:6px solid var(--ws-red);padding:20px}
+.workspace .start-here{border-left:6px solid var(--ws-gold);padding:20px}
+.workspace .needs-attention h3,.workspace .start-here-head h3{
+  font-size:20px;color:var(--ws-burgundy);text-align:left;margin:0 0 4px}
+.workspace .needs-attention-hint{margin:0 0 var(--ws-gap);font-size:13px;line-height:1.55;color:var(--ws-muted)}
+.workspace .attention-card{min-height:104px;padding:16px 12px;gap:6px;cursor:pointer}
+.workspace .attention-card b{font-size:30px;line-height:1;color:#8a6d3b}
+.workspace .attention-card.has-items{border:2px solid #e8a0a0;background:#fff6f6;
+  box-shadow:0 12px 26px rgba(192,0,0,.14)}
+.workspace .attention-card.has-items b{color:var(--ws-red)}
+.workspace .attention-card span{font-size:13.5px;font-weight:850;color:var(--ws-ink)}
+.workspace .attention-card small{font-size:12px;line-height:1.5;color:var(--ws-muted)}
+.workspace .start-here-list li{padding:16px}
+.workspace .start-here-body b{font-size:15px;color:var(--ws-burgundy)}
+.workspace .start-here-body p{font-size:13px;line-height:1.55;color:var(--ws-muted)}
+.workspace .start-here-tick{min-width:44px;min-height:44px;display:grid;place-items:center}
+
+/* ---- Module tabs: grouped chips, one spec ---- */
+.workspace .module-tabs{display:flex;flex-wrap:wrap;gap:var(--ws-gap) 20px;padding:14px 16px}
+.workspace .module-tab-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.workspace .module-tab-group>span{font-size:12px;font-weight:850;letter-spacing:.04em;color:#8a5a00}
+.workspace .module-tab-group>div{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---- Tables: scroll inside wrapper, never widen page ---- */
+.workspace .table-tools{display:flex;flex-wrap:wrap;gap:var(--ws-gap);align-items:center;margin:0 0 var(--ws-gap)}
+.workspace .table-tool-actions{display:flex;flex-wrap:wrap;gap:var(--ws-gap)}
+.workspace .table-wrap{overflow:auto;-webkit-overflow-scrolling:touch;max-width:100%;
+  border:1.5px solid var(--ws-line-soft);border-radius:var(--ws-radius);background:#fff}
+.workspace .table-wrap table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+.workspace .table-wrap th{position:sticky;top:0;z-index:2;background:var(--ws-burgundy);
+  color:#ffe9b8;font-size:12.5px;text-align:left;padding:12px}
+.workspace .table-wrap td{padding:12px;border-bottom:1px solid #f3e7cf;color:#3a2f24;
+  vertical-align:top;overflow-wrap:anywhere}
+.workspace .actions-cell{white-space:nowrap}
+.workspace .actions-cell .text-action{margin-right:4px}
+
+/* ---- Editor: clear group rows, plain labels, obvious save ---- */
+.website-editor .editor-layout{display:grid;grid-template-columns:280px minmax(0,1fr);
+  gap:var(--ws-gap);align-items:start}
+.website-editor .editor-group-nav{padding:12px;gap:6px}
+.website-editor .editor-group-nav button{display:flex;align-items:center;gap:12px;width:100%;
+  min-height:56px;padding:12px;border:1.5px solid transparent;border-radius:var(--ws-radius-input);
+  background:transparent;font:inherit;text-align:left;color:var(--ws-ink);cursor:pointer}
+.website-editor .editor-group-nav button:hover{background:#fff;border-color:var(--ws-line-soft)}
+.website-editor .editor-group-nav button.active{background:#fff;border-color:var(--ws-gold);
+  box-shadow:inset 4px 0 0 var(--ws-red),0 8px 20px rgba(96,0,0,.1)}
+.website-editor .editor-group-name{flex:1;min-width:0;font-size:14px;font-weight:850;line-height:1.3;overflow-wrap:anywhere}
+.website-editor .editor-group-name small{display:block;font-size:12px;font-weight:650;color:var(--ws-muted);margin-top:2px}
+.website-editor .dirty-dot{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+  min-width:24px;min-height:24px;padding:2px 9px;border-radius:999px;
+  background:var(--ws-red);color:#fff;font-size:11.5px;font-weight:900}
+.website-editor .dirty-dot::after{content:"Unsaved";font-size:10.5px;font-weight:850}
+.website-editor .editor-panel{padding:clamp(16px,2.5vw,24px);min-width:0}
+.website-editor .editor-group-head{display:flex;justify-content:space-between;align-items:flex-start;
+  gap:var(--ws-gap);flex-wrap:wrap;margin:0 0 var(--ws-gap)}
+.website-editor .editor-group-head h3{font-size:22px;color:var(--ws-burgundy);margin:0 0 6px}
+.website-editor .editor-group-head p{font-size:13.5px;line-height:1.6;color:var(--ws-muted);max-width:680px;margin:0}
+.website-editor .editor-subsection{margin-top:20px;padding-top:16px;border-top:2px dashed var(--ws-line-soft)}
+.website-editor .editor-subsection>h4{margin:0 0 var(--ws-gap);padding-left:10px;
+  border-left:4px solid var(--ws-green);font-size:15px;color:var(--ws-burgundy)}
+.website-editor .editor-field{padding:14px;gap:8px;min-width:0}
+.website-editor .editor-field-label{font-size:14px;font-weight:850;color:#4a3f33;line-height:1.4;overflow-wrap:anywhere}
+.website-editor .editor-dirty-tag{background:var(--ws-red);color:#fff;border-radius:999px;
+  font-size:11px;font-weight:900;padding:3px 9px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.website-editor .editor-unsaved-banner{border:2px solid #e6c87a;background:#fff3d6;color:#7a4a00;
+  border-radius:var(--ws-radius-input);padding:14px 16px;font-size:14px;font-weight:750;line-height:1.6;margin:0 0 var(--ws-gap)}
+.website-editor .number-stepper{display:flex;gap:8px;align-items:stretch}
+.website-editor .number-stepper button{width:48px;min-height:48px;border-radius:var(--ws-radius-input);
+  border:2px solid var(--ws-line);background:#fff3d6;color:var(--ws-burgundy);font-size:20px;font-weight:900;cursor:pointer}
+.website-editor .switch-row{min-height:48px}
+.website-editor .editor-save-bar{position:sticky;bottom:12px;z-index:30;display:flex;align-items:center;
+  flex-wrap:wrap;gap:var(--ws-gap);margin-top:20px;padding:14px 16px;border-radius:var(--ws-radius);
+  border:2px solid var(--ws-line);background:rgba(255,250,241,.97);box-shadow:0 16px 36px rgba(96,0,0,.16)}
+.website-editor .editor-save-status{flex:1 1 200px;min-width:0;font-size:14px;font-weight:850;line-height:1.45}
+.website-editor .editor-save-bar.is-clean{border-color:#bcd8b2;background:#f2f9ee}
+.website-editor .editor-save-bar.is-clean .editor-save-status{color:#1e4d1e}
+.website-editor .editor-save-bar.is-dirty{border-color:var(--ws-red);background:#fff6f0;
+  box-shadow:0 18px 40px rgba(192,0,0,.24)}
+.website-editor .editor-save-bar.is-dirty .editor-save-status{color:#8d0000}
+.website-editor .editor-save-bar.is-dirty .primary-btn{box-shadow:0 12px 28px rgba(192,0,0,.4)}
+.website-editor .editor-save-bar.is-busy{border-color:var(--ws-gold);background:#fff8ec}
+.website-editor .editor-save-bar.is-busy .editor-save-status{color:#7a5200}
+.website-editor .editor-save-bar .primary-btn{min-height:52px;padding:14px 26px;font-size:15px}
+.website-editor .editor-save-notice{flex:1 1 100%;order:-1;border-radius:var(--ws-radius-input);
+  padding:12px 14px;font-size:13.5px;font-weight:750;line-height:1.55}
+@media(max-width:1020px){
+  .website-editor .editor-layout{grid-template-columns:1fr}
+  /* Tablet: group rows in two columns above fields, never sticky-covering them */
+  .website-editor .editor-group-nav{position:static;display:grid;grid-template-columns:1fr 1fr;max-height:none;overflow:visible}
+}
+
+/* ---- Modals: centred card desktop, bottom sheet mobile ---- */
+.modal-backdrop,.calendar-modal-backdrop{position:fixed;inset:0;z-index:80;
+  background:rgba(58,0,0,.55);display:grid;place-items:center;padding:12px}
+.modal-backdrop>.record-modal,.workspace .calendar-modal,.calendar-modal{
+  width:min(760px,100%);max-height:92dvh;overflow:auto;border-radius:20px;
+  border:2px solid var(--ws-line-soft);background:#fff;padding:clamp(20px,3vw,30px)}
+.modal-backdrop>.record-modal h2{color:var(--ws-burgundy);padding-right:52px;overflow-wrap:anywhere}
+.modal-backdrop .modal-actions,.calendar-modal-footer{display:flex;flex-wrap:wrap;gap:var(--ws-gap);
+  justify-content:flex-end;border-top:1.5px solid var(--ws-line-soft);padding-top:16px;margin-top:16px}
+.workspace-toast{border-radius:var(--ws-radius);font-size:14px;line-height:1.55}
+
+/* ---- Mobile: bottom nav shell, nothing hides, bottom sheets ---- */
+@media(max-width:820px){
+  /* No-hide safeguard (scroll/idle/resize): header always visible */
+  .workspace .workspace-top,.workspace .workspace-top.header--hidden{
+    transform:none!important;visibility:visible!important;pointer-events:auto!important}
+  .workspace{display:block}
+  .workspace .workspace-sidebar{display:none}
+  .workspace-main{width:100%;padding:10px 10px calc(158px + env(safe-area-inset-bottom))}
+  .workspace-top{position:sticky;top:8px;z-index:45;flex-wrap:nowrap;gap:6px;
+    margin:0 0 var(--ws-gap);padding:8px;border-radius:var(--ws-radius)}
+  .workspace-top h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .workspace-top-actions{flex-wrap:nowrap;gap:5px}
+  .workspace .notification-trigger,.workspace .topbar-visit,.workspace .topbar-signout{
+    min-height:44px;border-radius:999px}
+  .mobile-bottom-nav{padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .mobile-bottom-nav button{min-height:58px;border-radius:var(--ws-radius-input);font-size:11.5px}
+  .mobile-more-sheet{border-radius:20px 20px 0 0;padding:16px 14px calc(92px + env(safe-area-inset-bottom))}
+  .mobile-module-cards{gap:8px}
+  .mobile-module-cards button,.mobile-module-cards a{min-height:60px;border-radius:var(--ws-radius);
+    border:1.5px solid var(--ws-line);background:#fff}
+  .workspace .module-tabs{display:block;padding:14px}
+  .workspace .module-tab-group{margin-bottom:var(--ws-gap)}
+  .workspace .module-tab-group:last-child{margin-bottom:0}
+  .workspace .module-tab-group>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .workspace .module-tabs button{min-height:52px;border-radius:var(--ws-radius-input);
+    white-space:normal;text-align:left;justify-content:flex-start}
+  /* Editor one-group-at-a-time (classes from Workspace.tsx) */
+  .website-editor.editor-step-groups .editor-panel{display:none}
+  .website-editor.editor-step-fields .editor-group-nav{display:none}
+  .website-editor .editor-layout{display:block}
+  .website-editor .editor-group-nav{display:flex;flex-direction:column;overflow:visible;position:static;padding:10px}
+  .workspace .calendar-day,.workspace .calendar-empty{min-height:60px}
+  .website-editor .editor-group-nav button{min-height:62px;background:#fff;border-color:var(--ws-line-soft)}
+  .website-editor .editor-fields{grid-template-columns:1fr}
+  .website-editor .editor-field.span-two{grid-column:auto}
+  .website-editor .editor-field input,.website-editor .editor-field select{min-height:52px}
+  .website-editor .editor-save-bar.is-clean{position:static}
+  .website-editor .editor-save-bar.is-dirty,.website-editor .editor-save-bar.is-busy,
+  .website-editor .editor-save-bar.has-notice{
+    position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:40}
+  .website-editor .editor-save-bar .primary-btn{flex:1 1 150px;min-height:52px}
+  .website-editor .editor-save-bar .outline-btn{min-height:48px}
+  /* Tables/modals/forms as bottom sheets with 52px inputs */
+  .modal-backdrop,.calendar-modal-backdrop{align-items:end;padding:0}
+  .modal-backdrop>.record-modal,.workspace .calendar-modal,.calendar-modal{
+    width:100%;max-height:92dvh;border-radius:20px 20px 0 0;
+    padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+  .modal-backdrop .record-fields{grid-template-columns:1fr}
+  .modal-backdrop .record-fields input,.modal-backdrop .record-fields select,
+  .calendar-modal-body input,.calendar-modal-body select{min-height:52px}
+  .modal-backdrop .modal-actions .primary-btn,.modal-backdrop .modal-actions .outline-btn,
+  .calendar-modal-footer .primary-btn,.calendar-modal-footer .outline-btn{
+    flex:1 1 140px;min-height:52px;font-size:15px}
+  .workspace .table-tools{flex-direction:column;align-items:stretch}
+  .workspace .search-box{max-width:none}
+  .workspace .needs-attention,.workspace .start-here{padding:16px}
+  .workspace-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(max-width:520px){
+  .topbar-visit-full{display:none}
+  .topbar-visit-short{display:inline}
+  .workspace .topbar-visit,.workspace .topbar-signout{padding:0 8px;font-size:12px}
+  .workspace-top h1{font-size:14px}
+}
+@media(max-width:380px){
+  .workspace-main{padding-left:8px;padding-right:8px}
+  .workspace-top h1{font-size:13.5px}
+  .workspace .topbar-visit,.workspace .topbar-signout{padding:0 7px;font-size:11.5px;gap:4px}
+  .mobile-bottom-nav button{font-size:10.5px;min-height:56px}
+  .workspace .module-tab-group>div{grid-template-columns:1fr}
+  .workspace .needs-attention-grid{grid-template-columns:1fr}
+  .workspace .stats-grid,.workspace .owner-highlight,.workspace .quick-grid{grid-template-columns:1fr}
+  .website-editor .editor-save-status{flex-basis:100%}
+  .website-editor .editor-save-bar .primary-btn,.website-editor .editor-save-bar .outline-btn{flex:1 1 100%}
+  .workspace .table-wrap td,.workspace .table-wrap th{padding:10px}
+  .workspace .welcome-panel{padding:20px 16px}
+}

@@ -3,6 +3,7 @@ import "./globals.css";
 import "./workspace.css";
 import "./public.css";
 import "./features.css";
+import "./design-system.css";
 import { brand } from "@/lib/branding";
 import LanguageProvider from "@/components/LanguageProvider";
 import NavBehaviour from "@/components/NavBehaviour";

@@ -1,18 +1,85 @@
 @import "tailwindcss";
 
+/* ============================================================
+   DESIGN TOKENS — the one token set for the whole site.
+   Brand: red #C00000 / green #307030 / burgundy #600000 /
+   gold / cream. Every sheet (home, public, features,
+   design-system, workspace) reads these; do not redefine
+   brand values locally. CMS theme colours still override
+   --apple-red/--apple-green/--gold at runtime via SiteTheme.
+   ============================================================ */
 :root {
+  /* Colour */
   --apple-red: #C00000;
+  --apple-red-dark: #9F0000;
   --apple-green: #307030;
+  --apple-green-dark: #245A24;
   --apple-burgundy: #600000;
-  --ink: #171717;
+  --gold: #E69A00;
+  --gold-dark: #8A5A00; /* AA text/focus gold on cream & white */
+  --gold-soft: #FFF3D6;
+  --cream: #FFFAF1;
+  --cream-2: #FFF4E3;
   --ivory: #F7F4EF;
-  --muted: #6B7280;
+  --surface: #FFFFFF;
+  --surface-warm: #FFFDF8;
+  --ink: #171717;
+  --ink-soft: #3D3833;
+  --muted: #5F5A52; /* AA on white/cream (was #6B7280) */
+  --line: #F0DFC4; /* warm card border */
+  --line-soft: #F6E7CF;
   --background: #fff;
   --foreground: var(--ink);
+  --focus-ring: #8A5A00;
+  --focus-ring-on-dark: #FFD98A;
+  /* Type */
   --site-font: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --gold: #E69A00;
-  --cream: #FFFAF1;
-  --site-radius: 10px;
+  --font-display: Georgia, "Times New Roman", serif;
+  --text-xs: 12px;
+  --text-sm: 13.5px;
+  --text-base: 15.5px;
+  --text-lg: 18px;
+  --text-h3: clamp(20px, 2.4vw, 24px);
+  --text-h2: clamp(30px, 4.4vw, 44px);
+  --text-h1: clamp(36px, 5.6vw, 56px);
+  --text-hero: clamp(42px, 6.2vw, 76px);
+  --leading-body: 1.7;
+  --leading-heading: 1.12;
+  /* Spacing — 4/8 scale; component gaps use --gap-row (12px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --gap-row: 12px; /* every button/chip/action row */
+  --gap-grid: 24px; /* every card grid */
+  /* Radius — one spec: sm controls, md cards, lg panels */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+  --site-radius: var(--radius-sm);
+  /* Shadow */
+  --shadow-sm: 0 8px 20px rgba(96, 0, 0, .06);
+  --shadow-md: 0 12px 28px rgba(96, 0, 0, .10);
+  --shadow-lg: 0 24px 55px rgba(96, 0, 0, .16);
+  --shadow-soft: 0 18px 45px rgba(96, 0, 0, .10);
+  --shadow-lift: var(--shadow-lg);
+  --shadow-btn: 0 12px 26px rgba(192, 0, 0, .26);
+  /* Controls */
+  --btn-h: 48px;
+  --chip-h: 44px;
+  --input-h: 48px;
+  --tap-size: 44px;
+  --topbar-control-h: 46px;
+  /* Motion */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --dur: .18s;
   /* Uniform public spacing system (2026-12-28): one container,
      one gutter, one section rhythm for every public page. */
   --container: 1280px;
@@ -20,7 +87,7 @@
   --page-x: max(var(--gutter), calc((100% - var(--container)) / 2));
   --space-section: clamp(48px, 6vw, 72px);
   --space-heading: 36px;
-  --space-gap: 24px;
+  --space-gap: var(--gap-grid);
   --space-gap-lg: 40px;
   --space-card: 28px;
   --space-stack: 16px;
@@ -312,4 +379,16 @@ img,video,iframe,svg,canvas,embed,object{max-width:100%}
   html body .public-calendar-page{min-height:100dvh}
   html body .nav{max-height:calc(100dvh - 90px)}
   html body .lightbox-figure img{max-height:76dvh}
+}
+
+/* ===== Mobile: nothing hides on scroll/idle (2026-12-29) =====
+   Owner: "Don't hide anything while scrolling or staying idle on
+   mobile devices." The hook no longer hides <=820px; this is the
+   CSS safeguard for resize-into-mobile / stale hidden class, so the
+   public header (incl. Updates bell) and dashboard topbar always
+   stay visible on phones. Desktop auto-hide is unchanged. */
+@media(max-width:820px){
+  .header--hidden,.workspace-top.header--hidden{
+    transform:none!important;visibility:visible!important;pointer-events:auto!important;
+  }
 }

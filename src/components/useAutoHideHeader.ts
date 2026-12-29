@@ -9,6 +9,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
  *                            -> header hides (even at the top)
  *  - any mouse movement, touch, scroll-up or key press
  *                            -> header pops back instantly, idle timer resets
+ * Mobile (<=820px): NEVER hides — owner instruction 2026-12-29,
+ * "don't hide anything while scrolling or staying idle on mobile".
+ * Desktop behaviour below is unchanged.
  * Kept visible while: mobile menu open (lockedOpen), pointer hovering the
  * header, keyboard focus inside the header, a dropdown / Updates panel /
  * modal is open. Passive listeners + rAF-throttled scroll handling.
@@ -17,6 +20,9 @@ const IDLE_MS = 3000;
 const TOP_PX = 80;
 const DOWN_DELTA = 10;
 const UP_DELTA = 6;
+const MOBILE_QUERY = "(max-width: 820px)";
+const isMobileViewport = () =>
+  typeof window !== "undefined" && window.matchMedia(MOBILE_QUERY).matches;
 
 export function useAutoHideHeader(lockedOpen = false) {
   const [hidden, setHidden] = useState(false);
@@ -29,6 +35,8 @@ export function useAutoHideHeader(lockedOpen = false) {
   const anchorYRef = useRef(0);
 
   const set = useCallback((next: boolean) => {
+    // Mobile: header/topbar (incl. Updates bell) always stays visible.
+    if (next && isMobileViewport()) next = false;
     if (hiddenRef.current === next) return;
     hiddenRef.current = next;
     if (next) {
@@ -104,6 +112,9 @@ export function useAutoHideHeader(lockedOpen = false) {
       set(true);
     }, 400);
 
+    const mobileQuery = window.matchMedia(MOBILE_QUERY);
+    const onBreakpoint = () => { if (mobileQuery.matches) wake(); };
+    mobileQuery.addEventListener("change", onBreakpoint);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointermove", onActivity, { passive: true });
     window.addEventListener("touchstart", onActivity, { passive: true });
@@ -113,6 +124,7 @@ export function useAutoHideHeader(lockedOpen = false) {
     return () => {
       if (raf) window.cancelAnimationFrame(raf);
       window.clearInterval(idleCheck);
+      mobileQuery.removeEventListener("change", onBreakpoint);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onActivity);
       window.removeEventListener("touchstart", onActivity);

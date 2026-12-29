@@ -159,7 +159,7 @@ export default function PublicShell({
           <Menu aria-hidden="true" />
         </button>
         <NotificationCenter />
-        <nav id="main-navigation" aria-label="Main navigation" className={menuOpen ? "nav open" : "nav"}>
+        <nav id="main-navigation" aria-label="Main Navigation" className={menuOpen ? "nav open" : "nav"}>
           <a className="nav-home" onClick={close} href={sitePath("/")}>
             <Home size={15} aria-hidden="true" /> {copy("home.nav.home", "Home")}
           </a>

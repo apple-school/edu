@@ -44,11 +44,8 @@ footer{background:#171717;color:white;padding:55px clamp(18px,8vw,110px) 0}.foot
    soft shadows, gentle motion (reduced-motion respected in
    globals.css). CMS content and behaviour are unchanged.
    ============================================================ */
-:root{
-  --gold:#e69a00; --gold-soft:#fff3d6; --cream:#fffaf1; --cream-2:#fff4e3;
-  --ink-soft:#3d3833; --radius-lg:26px; --radius-md:18px;
-  --shadow-soft:0 18px 45px rgba(96,0,0,.10); --shadow-lift:0 24px 55px rgba(96,0,0,.16);
-}
+/* Tokens (--gold, --cream, --radius-*, --shadow-*, …) are defined
+   once in globals.css and harmonised by design-system.css. */
 main{background:var(--cream)}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
 .eyebrow{background:var(--gold-soft);color:#8a5a00!important;padding:7px 13px;border-radius:999px;letter-spacing:1.6px}

@@ -1708,3 +1708,15 @@ button.highlight-card:hover,a.highlight-card:hover{transform:translateY(-3px);bo
 .workspace ::placeholder{color:#6b5d4f;opacity:1}
 .workspace .primary-btn:disabled,.modal-backdrop .primary-btn:disabled{opacity:.72}
 .website-editor :is(input,textarea,select):disabled{opacity:.8;color:#3d3833}
+
+/* Calendar Selected Date panel fully static (owner, 2026-12-29):
+   no sticky, no internal scroll, natural height, all items visible. */
+.bs-calendar .calendar-layout{align-items:start}
+.bs-calendar .calendar-detail{
+  position:static;top:auto;align-self:start;
+  max-height:none;height:auto;overflow:visible;
+  overscroll-behavior:auto;scrollbar-width:auto;
+}
+.bs-calendar .calendar-month-summary ul{
+  max-height:none;overflow:visible;
+}

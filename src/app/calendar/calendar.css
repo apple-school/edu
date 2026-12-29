@@ -590,3 +590,17 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
 .public-calendar-page .bs-calendar .calendar-main .calendar-legend{
   justify-content:center;gap:8px;padding:14px;
 }
+
+/* ===== Selected Date panel fully static (owner, 2026-12-29) =====
+   No sticky, no internal scrolling: panel natural height, page
+   scrolls normally, all At A Glance items visible. Overrides
+   every earlier sticky/max-height/overflow rule at all widths. */
+.public-calendar-page .bs-calendar .calendar-layout{align-items:start}
+.public-calendar-page .bs-calendar .calendar-detail{
+  position:static;top:auto;align-self:start;
+  max-height:none;height:auto;overflow:visible;
+  overscroll-behavior:auto;scrollbar-width:auto;
+}
+.public-calendar-page .bs-calendar .calendar-month-summary ul{
+  max-height:none;overflow:visible;
+}

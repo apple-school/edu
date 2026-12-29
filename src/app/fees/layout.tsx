@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Fees",
-  description: "Fee structure for Apple Montessori School and Apple International School.",
+  description: "Fee structure for Apple Seeds (Playgroup–Class One) and Apple Stars (Class Two–Ten) at Apple International School.",
   alternates: { canonical: "./" },
 };
 

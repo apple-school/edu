@@ -10,7 +10,7 @@ const AVATAR_HUES = ["#C00000", "#307030", "#600000", "#B45309", "#1D4ED8", "#7C
 function groupFromDepartment(dept: string, position: string): StaffProfile["group"] {
   const s = `${dept} ${position}`.toLowerCase();
   if (/principal|coordinator|leadership|head/.test(s)) return "Leadership";
-  if (/montessori|playgroup|nursery|l\.?k\.?g|u\.?k\.?g|early/.test(s)) return "Montessori";
+  if (/apple seeds|montessori|playgroup|nursery|l\.?k\.?g|u\.?k\.?g|early|class (one|1)\b/.test(s)) return "Apple Seeds";
   if (/sport|eca|music|dance|art|taekwondo|coach/.test(s)) return "ECA & Sports";
   if (/admin|office|account|warden|support|front desk|reception/.test(s)) return "Admin & Support";
   if (/secondary|class (six|seven|eight|nine|ten|6|7|8|9|10)/.test(s)) return "Secondary";

@@ -21,10 +21,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: { default: "Apple International School | Kathmandu", template: "%s | Apple International School" },
-  description: "Apple International School and Apple Montessori School, Gairigaun, Tinkune, Kathmandu. Admissions, notices, BS calendar, fees and campus life. Learn, grow and discover.",
+  description: "Apple International School, Gairigaun, Tinkune, Kathmandu — Apple Seeds (Montessori, Playgroup–Class One) and Apple Stars (Class Two–Ten). Admissions, notices, BS calendar, fees and campus life.",
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "./" },
-  keywords: ["Apple International School", "Apple Montessori School", "school in Kathmandu", "school admissions Nepal", "Tinkune", "Gairigaun"],
+  keywords: ["Apple International School", "Apple Montessori School", "Apple Seeds", "Apple Stars", "school in Kathmandu", "school admissions Nepal", "Tinkune", "Gairigaun"],
   robots: { index: true, follow: true },
   icons: {
     icon: `${basePath}/images/apple-logo.webp`,

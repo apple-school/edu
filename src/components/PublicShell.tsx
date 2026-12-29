@@ -167,7 +167,8 @@ export default function PublicShell({
             <summary>{copy("home.nav.our_school", "Our School")}</summary>
             <div className="nav-dropdown">
               <a onClick={close} href={contentHref("home.nav.about", "/about")}>{copy("home.nav.about", "About")}</a>
-              <a onClick={close} href={sitePath("/#wings")}>{copy("home.nav.wings", "Our Wings")}</a>
+              <a onClick={close} href={sitePath("/wings/montessori")}>Apple Seeds (PG–1)</a>
+              <a onClick={close} href={sitePath("/wings/international")}>Apple Stars (2–10)</a>
               <a onClick={close} href={contentHref("home.nav.staff", "/staff")}>{copy("home.nav.staff", "Staff")}</a>
               <a onClick={close} href={contentHref("home.nav.facilities", "/facilities")}>{copy("home.nav.facilities", "Facilities")}</a>
               <a className="nav-hostel" onClick={close} href={sitePath("/hostel")}>{`${copy("home.nav.hostel", "Apple Hostel")} `}<span className="nav-badge">{hostelBadge}</span></a>

@@ -5,12 +5,14 @@ import {
   CLASS_LABELS,
   displayClassLabel,
   parseSeats,
+  wingForClass,
   seatRowFor,
 } from "@/lib/seats";
 
 export type ChipOption = {
   value: string;
   label: string;
+  sublabel?: string;
   badge?: string;
   badgeTone?: "red" | "gold" | "green";
   disabled?: boolean;
@@ -64,6 +66,7 @@ export function ChipPicker({
                 onChange={() => onChange(option.value)}
               />
               <span className="chip-option-label">{option.label}</span>
+              {option.sublabel ? <span className="chip-option-sublabel">{option.sublabel}</span> : null}
               {option.badge ? (
                 <span className={`chip-option-badge chip-badge-${option.badgeTone ?? "green"}`}>
                   {option.badge}
@@ -115,12 +118,14 @@ export function ClassPicker({
 
   const chipOptions: ChipOption[] = base.map((option) => {
     const row = seatRowFor(seatRows, option.label);
-    if (!row) return { value: option.value, label: displayClassLabel(option.label) };
+    const sublabel = wingForClass(option.label) ?? undefined;
+    if (!row) return { value: option.value, label: displayClassLabel(option.label), sublabel };
     const closed = row.closed || row.seats === 0;
     if (closed) {
       return {
         value: option.value,
         label: displayClassLabel(option.label),
+        sublabel,
         badge: "Closed",
         badgeTone: "red" as const,
         disabled: true,
@@ -130,6 +135,7 @@ export function ClassPicker({
       return {
         value: option.value,
         label: displayClassLabel(option.label),
+        sublabel,
         badge: `${row.seats} ${row.seats === 1 ? "Seat" : "Seats"} Left`,
         badgeTone: row.seats <= 5 ? ("gold" as const) : ("green" as const),
       };

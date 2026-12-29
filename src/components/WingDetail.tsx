@@ -1,4 +1,40 @@
 "use client";
 import PublicShell from "@/components/PublicShell";
-import {useEffect,useState} from "react";import {createClient} from "@/lib/supabase/client";import {sitePath} from "@/lib/paths";import {useSiteContent} from "@/lib/site-content";import {wings as fallbackWings} from "@/lib/branding";
-export default function WingDetail({slug}:{slug:string}){const {text:txt}=useSiteContent();const [wing,S]=useState<any>(null);const [grades,G]=useState<any[]>([]);useEffect(()=>{const sb=createClient();if(!sb)return;void sb.from("wings").select("*").eq("slug",slug).maybeSingle().then(async({data})=>{S(data);if(data){const {data:rows}=await sb.from("grades").select("*").eq("wing_id",data.id).order("sort_order");G(rows??[]);}});},[slug]);return <PublicShell crumb="Our Wings"><main id="main-content" tabIndex={-1} className="public-content"><span className="eyebrow">{txt("home.wings.eyebrow","Our Learning Pathways")}</span><h1>{wing?.name??(slug==="montessori"?"Apple Montessori School":"Apple International School")}</h1><p>{wing?.description??"A meaningful learning pathway for every stage of a child's journey."}</p><div className="grade-list public-grade-list">{(grades.length?grades:(fallbackWings.find(w=>w.id===slug)?.grades??[]).map(name=>({id:name,name,age_range:undefined}))).map(g=><b key={g.id}>{`${g.name}${g.age_range?" · "+g.age_range:""}`}</b>)}</div><p>{txt("wings.detail_text","Our curriculum, teaching approach and co-curricular programmes are designed to help each learner build confidence, capability and a lifelong love of learning.")}</p><a className="primary-btn" href={sitePath("/admissions")}>{`${txt("home.admission.button","Apply For Admission")} →`}</a></main></PublicShell>;}
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { sitePath } from "@/lib/paths";
+import { useSiteContent } from "@/lib/site-content";
+import { resolveWing, wingCopy } from "@/lib/branding";
+
+/**
+ * Wing detail page. Legacy slugs stay in the URL (/wings/montessori =
+ * Apple Seeds PG–1, /wings/international = Apple Stars 2–10) so existing
+ * links and database rows keep working; display names come from
+ * resolveWing(), which maps legacy stored names to Seeds/Stars.
+ */
+export default function WingDetail({ slug }: { slug: string }) {
+  const { text: txt } = useSiteContent();
+  const [record, setRecord] = useState<{ name?: string; description?: string } | null>(null);
+  useEffect(() => {
+    const sb = createClient();
+    if (!sb) return;
+    void sb.from("wings").select("name,description").eq("slug", slug).maybeSingle()
+      .then(({ data }) => setRecord(data), () => undefined);
+  }, [slug]);
+  const wing = resolveWing(slug, record);
+  return (
+    <PublicShell crumb={wing.name}>
+      <main id="main-content" tabIndex={-1} className="public-content">
+        <span className="eyebrow">{wingCopy(txt("home.wings.eyebrow", "Apple Seeds & Apple Stars"))}</span>
+        <h1>{wing.name}</h1>
+        <p className="wing-subtitle">{`${wing.subtitle} · ${wing.range}`}</p>
+        <p>{wing.description}</p>
+        <div className="grade-list public-grade-list">
+          {wing.grades.map((name) => <b key={name}>{name}</b>)}
+        </div>
+        <p>{txt("wings.detail_text", "Our curriculum, teaching approach and co-curricular programmes are designed to help each learner build confidence, capability and a lifelong love of learning.")}</p>
+        <a className="primary-btn" href={sitePath("/admissions")}>{`${txt("home.admission.button", "Apply For Admission")} →`}</a>
+      </main>
+    </PublicShell>
+  );
+}

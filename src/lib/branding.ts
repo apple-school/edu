@@ -25,7 +25,87 @@ export function mapsHref(cmsValue?: string | null): string {
   return /^https:\/\//i.test(value) ? value : brand.mapsUrl;
 }
 
+/**
+ * School structure (owner-confirmed 2026-12-29):
+ * Apple International School is the main school. Inside it,
+ * Apple Montessori School (Playgroup–Class One) is "Apple Seeds",
+ * and Class Two–Class Ten is "Apple Stars".
+ * The legacy slugs "montessori" / "international" are kept so existing
+ * URLs (/wings/montessori, /wings/international), database wing rows and
+ * grade assignments keep working — only the display names changed.
+ */
 export const wings = [
-  { id: "montessori", name: "Apple Montessori School", grades: ["PlayGroup", "Nursery", "LKG", "UKG", "Apple 1"], tone: "nurturing" },
-  { id: "international", name: "Apple International School", grades: Array.from({ length: 9 }, (_, i) => `Apple ${i + 2}`), tone: "academic" }
+  {
+    id: "montessori",
+    name: "Apple Seeds",
+    subtitle: "Apple Montessori School",
+    range: "Playgroup – Class One",
+    grades: ["Playgroup", "Nursery", "L.K.G", "U.K.G", "Class One"],
+    tone: "nurturing",
+    kicker: "A Gentle Start. A Strong Foundation.",
+    description:
+      "Apple Montessori School, inside Apple International School — a warm, playful and nurturing environment where young children learn through play, exploration and hands-on discovery.",
+  },
+  {
+    id: "international",
+    name: "Apple Stars",
+    subtitle: "Apple International School",
+    range: "Class Two – Class Ten",
+    grades: ["Class Two", "Class Three", "Class Four", "Class Five", "Class Six", "Class Seven", "Class Eight", "Class Nine", "Class Ten"],
+    tone: "academic",
+    kicker: "Think Big. Learn Deeply. Lead Forward.",
+    description:
+      "A structured, inspiring academic environment that develops knowledge, critical thinking, creativity, leadership and future-ready skills.",
+  },
 ] as const;
+
+export type WingSlug = (typeof wings)[number]["id"];
+
+/** Old display names that may still be stored in the CMS / wings table. */
+const LEGACY_WING_NAMES = new Set([
+  "apple montessori",
+  "apple montessori school",
+  "apple international",
+  "apple international school",
+  "montessori",
+  "international",
+]);
+
+/**
+ * Resolve a wing record (possibly from the database, with legacy names or
+ * grade assignments) to the current Seeds/Stars display values. A genuinely
+ * custom name/description set by the owner is respected; legacy names and
+ * empty descriptions fall back to the canonical wing copy, and the grade
+ * list always follows the owner-confirmed PG–1 / 2–10 split.
+ */
+export function resolveWing(
+  slug: string,
+  record?: { name?: string | null; description?: string | null } | null,
+) {
+  const base = wings.find((w) => w.id === slug) ?? wings[0];
+  const dbName = String(record?.name ?? "").trim();
+  const dbDescription = String(record?.description ?? "").trim();
+  return {
+    ...base,
+    slug: base.id,
+    name: dbName && !LEGACY_WING_NAMES.has(dbName.toLowerCase()) ? dbName : base.name,
+    description: dbDescription || base.description,
+    grades: [...base.grades],
+  };
+}
+
+/** Stale CMS copy guard: known pre-rename defaults render as the new copy. */
+const STALE_WING_COPY: Record<string, string> = {
+  "our learning pathways": "Apple Seeds & Apple Stars",
+  "one family. two unique wings.": "One Family. Two Wings To Grow In.",
+  "our wings": "Seeds & Stars",
+  "explore our wings": "Explore Seeds & Stars",
+  "apple montessori school": "Apple Seeds",
+  "apple montessori": "Apple Seeds",
+  "apple international school": "Apple Stars",
+  "apple international": "Apple Stars",
+};
+
+export function wingCopy(value: string): string {
+  return STALE_WING_COPY[value.trim().toLowerCase()] ?? value;
+}

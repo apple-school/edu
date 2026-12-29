@@ -6,7 +6,7 @@ import Image from "next/image";
 import PublicShell from "@/components/PublicShell";
 import { createClient } from "@/lib/supabase/client";
 import { sitePath } from "@/lib/paths";
-import { brand } from "@/lib/branding";
+import { brand, wingCopy } from "@/lib/branding";
 import "./about.css";
 
 /**
@@ -76,7 +76,7 @@ export default function About() {
               </a>
             </div>
             <div className="hero-proof about-proof">
-              <span><b>Two</b><small>Learning Pathways</small></span>
+              <span><b>Seeds &amp; Stars</b><small>Two Wings</small></span>
               <span><b>PG–10</b><small>Learning Journey</small></span>
               <span><b>One</b><small>Apple Family</small></span>
             </div>
@@ -90,7 +90,7 @@ export default function About() {
               fetchPriority="high"
               decoding="async"
             />
-            <figcaption>One Apple Family · Two Learning Pathways</figcaption>
+            <figcaption>One Apple Family · Apple Seeds &amp; Apple Stars</figcaption>
           </figure>
         </section>
 
@@ -133,23 +133,23 @@ export default function About() {
         </div>
 
         <div className="about-section-heading">
-          <span className="eyebrow">{txt("about.wings.eyebrow", "Our Learning Pathways")}</span>
-          <h2>{txt("about.wings.title", "One Family. Two Unique Wings.")}</h2>
+          <span className="eyebrow">{wingCopy(txt("about.wings.eyebrow", "Apple Seeds & Apple Stars"))}</span>
+          <h2>{wingCopy(txt("about.wings.title", "One Family. Two Wings To Grow In."))}</h2>
         </div>
         <div className="public-cards about-wings">
           <article>
             <Sprout aria-hidden="true" />
-            <h2>{txt("about.wings.montessori.title", "Apple Montessori School")}</h2>
-            <span className="about-grade-chip">Playgroup – U.K.G</span>
-            <p>{txt("about.wings.montessori.text", "A warm, playful and nurturing environment where young children build confidence through exploration, purposeful play and hands-on discovery.")}</p>
-            <a href={sitePath("/wings/montessori")}>Discover This Wing <ArrowRight size={15} aria-hidden="true" /></a>
+            <h2>{wingCopy(txt("about.wings.montessori.title", "Apple Seeds"))}</h2>
+            <span className="about-grade-chip">Apple Montessori School · Playgroup – Class One</span>
+            <p>{txt("about.wings.montessori.text", "Apple Montessori School, inside Apple International School — a warm, playful and nurturing environment where young children learn through play, exploration and hands-on discovery.")}</p>
+            <a href={sitePath("/wings/montessori")}>Discover Apple Seeds <ArrowRight size={15} aria-hidden="true" /></a>
           </article>
           <article>
             <GraduationCap aria-hidden="true" />
-            <h2>{txt("about.wings.international.title", "Apple International School")}</h2>
-            <span className="about-grade-chip">Class One – Class Ten</span>
+            <h2>{wingCopy(txt("about.wings.international.title", "Apple Stars"))}</h2>
+            <span className="about-grade-chip">Class Two – Class Ten</span>
             <p>{txt("about.wings.international.text", "A structured, inspiring academic environment that develops knowledge, critical thinking, creativity, leadership and future-ready skills.")}</p>
-            <a href={sitePath("/wings/international")}>Discover This Wing <ArrowRight size={15} aria-hidden="true" /></a>
+            <a href={sitePath("/wings/international")}>Discover Apple Stars <ArrowRight size={15} aria-hidden="true" /></a>
           </article>
         </div>
 

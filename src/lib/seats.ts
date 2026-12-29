@@ -57,6 +57,14 @@ export function canonicalClassKey(name: string): string {
   return bare;
 }
 
+/** Wing for a class: Apple Seeds = Playgroup–Class One, Apple Stars = Class Two–Ten. */
+export function wingForClass(name: string): "Apple Seeds" | "Apple Stars" | null {
+  const key = canonicalClassKey(name);
+  const index = CLASS_ORDER.findIndex((c) => canonicalClassKey(c) === key);
+  if (index === -1) return null;
+  return index <= 4 ? "Apple Seeds" : "Apple Stars";
+}
+
 /** Friendly display label: "PlayGroup" → "Playgroup", "LKG" → "L.K.G", "Apple 5" → "Class Five". */
 export function displayClassLabel(name: string): string {
   const key = canonicalClassKey(name);

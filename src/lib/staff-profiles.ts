@@ -1,6 +1,6 @@
-export type StaffGroup = "Leadership" | "Montessori" | "Primary" | "Secondary" | "ECA & Sports" | "Admin & Support";
+export type StaffGroup = "Leadership" | "Apple Seeds" | "Primary" | "Secondary" | "ECA & Sports" | "Admin & Support";
 export type StaffProfile = { name: string; role: string; group: StaffGroup; experience: number; photo?: string };
-export const STAFF_GROUPS: StaffGroup[] = ["Leadership", "Montessori", "Primary", "Secondary", "ECA & Sports", "Admin & Support"];
+export const STAFF_GROUPS: StaffGroup[] = ["Leadership", "Apple Seeds", "Primary", "Secondary", "ECA & Sports", "Admin & Support"];
 
 /** Starter profiles shown until real staff are added in Dashboard > Website > Faculty Directory.
  *  Principal and Coordinator are the real, owner-confirmed leadership; the other 38 are
@@ -8,16 +8,16 @@ export const STAFF_GROUPS: StaffGroup[] = ["Leadership", "Montessori", "Primary"
 export const STARTER_STAFF: StaffProfile[] = [
   { name: "Yam Nath Mainali", role: "Principal", group: "Leadership", experience: 20 },
   { name: "Dharma Raj Khatiwada", role: "Coordinator", group: "Leadership", experience: 16 },
-  { name: "Sunita Shrestha", role: "Montessori In-Charge", group: "Montessori", experience: 12 },
-  { name: "Anita Gurung", role: "Playgroup Teacher", group: "Montessori", experience: 6 },
-  { name: "Prerana Tamang", role: "Nursery Teacher", group: "Montessori", experience: 5 },
-  { name: "Kabita Rai", role: "L.K.G Teacher", group: "Montessori", experience: 7 },
-  { name: "Sarita Magar", role: "U.K.G Teacher", group: "Montessori", experience: 8 },
-  { name: "Nirmala Poudel", role: "Montessori Teacher", group: "Montessori", experience: 9 },
-  { name: "Asmita Karki", role: "Montessori Assistant Teacher", group: "Montessori", experience: 3 },
-  { name: "Rojina Shrestha", role: "Early Childhood Teacher", group: "Montessori", experience: 4 },
+  { name: "Sunita Shrestha", role: "Apple Seeds In-Charge", group: "Apple Seeds", experience: 12 },
+  { name: "Anita Gurung", role: "Playgroup Teacher", group: "Apple Seeds", experience: 6 },
+  { name: "Prerana Tamang", role: "Nursery Teacher", group: "Apple Seeds", experience: 5 },
+  { name: "Kabita Rai", role: "L.K.G Teacher", group: "Apple Seeds", experience: 7 },
+  { name: "Sarita Magar", role: "U.K.G Teacher", group: "Apple Seeds", experience: 8 },
+  { name: "Nirmala Poudel", role: "Apple Seeds Teacher", group: "Apple Seeds", experience: 9 },
+  { name: "Asmita Karki", role: "Apple Seeds Assistant Teacher", group: "Apple Seeds", experience: 3 },
+  { name: "Rojina Shrestha", role: "Early Childhood Teacher", group: "Apple Seeds", experience: 4 },
   { name: "Bishnu Prasad Sharma", role: "Primary In-Charge", group: "Primary", experience: 15 },
-  { name: "Gita Adhikari", role: "Class One Teacher", group: "Primary", experience: 10 },
+  { name: "Gita Adhikari", role: "Class One Teacher", group: "Apple Seeds", experience: 10 },
   { name: "Deepa Bhandari", role: "Class Two Teacher", group: "Primary", experience: 8 },
   { name: "Mina Thapa", role: "Class Three Teacher", group: "Primary", experience: 11 },
   { name: "Sangita KC", role: "Class Four Teacher", group: "Primary", experience: 7 },
@@ -58,7 +58,7 @@ export function parseStaffProfiles(raw: string): StaffProfile[] | null {
       .map((x: Record<string, unknown>) => ({
         name: String(x.name).trim(),
         role: String(x.role ?? x.position ?? "Teacher").trim(),
-        group: (STAFF_GROUPS.includes(x.group as StaffGroup) ? x.group : "Primary") as StaffGroup,
+        group: (x.group === "Montessori" ? "Apple Seeds" : STAFF_GROUPS.includes(x.group as StaffGroup) ? x.group : "Primary") as StaffGroup,
         experience: Math.max(0, Math.min(50, Number(x.experience) || 0)),
         photo: typeof x.photo === "string" && x.photo.startsWith("http") ? x.photo : undefined,
       }));

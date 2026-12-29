@@ -74,8 +74,8 @@ export default function SiteFooter({
   const exploreLinks: Array<[string, string]> = [
     [sitePath("/"), copy("home.nav.home", "Home")],
     [sitePath("/about"), copy("home.nav.about", "About")],
-    [sitePath("/wings/montessori"), "Apple Montessori"],
-    [sitePath("/wings/international"), "Apple International"],
+    [sitePath("/wings/montessori"), "Apple Seeds (PG–1)"],
+    [sitePath("/wings/international"), "Apple Stars (2–10)"],
     [sitePath("/staff"), copy("home.nav.staff", "Staff")],
     [sitePath("/facilities"), copy("home.nav.facilities", "Facilities")],
     [sitePath("/hostel"), copy("home.nav.hostel", "Apple Hostel")],

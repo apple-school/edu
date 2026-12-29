@@ -894,3 +894,8 @@ button.feat-chip,.feat-tab{min-height:44px}
   .staff-grid-new{gap:10px}
   .staff-photo{width:72px;height:72px}
 }
+
+/* Wing sublabel on class chips (Apple Seeds PG–1 / Apple Stars 2–10) */
+.chip-option-sublabel{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#8a7a63}
+.chip-option-selected .chip-option-sublabel{color:#ffd9a8}
+.wing-subtitle{font-weight:800;color:var(--apple-burgundy,#600000)}

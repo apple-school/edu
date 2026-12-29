@@ -169,16 +169,26 @@ export default function SiteFooter({
                 <a href={tel(phoneSecondary)}>{phoneSecondary}</a>
               </span>
             </li>
-            <li>
+            <li className="footer-contact-email">
               <Mail size={15} aria-hidden="true" />
-              <a href={`mailto:${email}`}>{email}</a>
+              <a className="footer-email" href={`mailto:${email}`}>
+                {email.includes("@") ? (
+                  <>
+                    {email.slice(0, email.indexOf("@") + 1)}
+                    <wbr />
+                    {email.slice(email.indexOf("@") + 1)}
+                  </>
+                ) : (
+                  email
+                )}
+              </a>
             </li>
             <li>
               <Clock size={15} aria-hidden="true" />
               <span>
                 <span className="footer-hours-label">{copy("school.hours_label", "School Hours")}</span>
                 <br />
-                {copy("school.hours", "Monday–Friday · 9:20 AM – 3:20 PM")}
+                <span className="footer-hours-text">{copy("school.hours", "Monday–Friday · 9:20 AM – 3:20 PM")}</span>
               </span>
             </li>
           </ul>

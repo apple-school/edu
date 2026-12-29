@@ -1014,3 +1014,39 @@ footer .footer-contact-list a{display:inline-flex;align-items:center;min-height:
   footer .footer-visit-actions{grid-template-columns:1fr}
   footer .footer-bottom{padding-right:0;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
+
+/* Footer Visit Us actions (owner feedback 2026-12-29): the two
+   buttons sat side by side in the narrow Visit panel, so labels
+   wrapped mid-word ("Directio ns"). They now stack in one column,
+   each full width on a single line, at every breakpoint. Email
+   breaks cleanly after "@" (see <wbr> in SiteFooter) instead of
+   splitting the domain, and school hours stay on one line where
+   the panel is wide enough, balancing over two lines where not. */
+footer .footer-visit-actions{grid-template-columns:1fr;gap:12px}
+footer .footer-visit-actions .footer-contact{
+  width:100%;min-height:48px;
+  justify-content:center;text-align:center;
+  padding:12px 18px;line-height:1.2;
+  white-space:nowrap;word-break:normal;overflow-wrap:normal;
+}
+footer .footer-visit-actions .footer-contact svg{flex:0 0 auto}
+footer .footer-contact-list li{min-width:0}
+footer .footer-contact-list li>span{min-width:0;text-wrap:balance}
+footer .footer-contact-list a.footer-email{
+  font-size:12.5px;letter-spacing:-.01em;
+  word-break:normal;overflow-wrap:normal;
+}
+footer .footer-hours-text{font-size:12.5px;letter-spacing:-.01em;white-space:nowrap}
+@media(max-width:1400px){
+  /* Narrower desktop panels: let hours balance over two lines
+     rather than orphaning "PM" or overflowing the panel. */
+  footer .footer-hours-text{white-space:normal;text-wrap:balance}
+}
+@media(max-width:400px){
+  /* Very narrow phones: allow a long CMS email to break anywhere
+     rather than overflow; the @ break still applies first. */
+  footer .footer-contact-list a.footer-email{overflow-wrap:anywhere}
+}
+/* Taller Visit panel (stacked buttons): pin brand social pills to
+   the panel bottom so brand dead space does not pool underneath. */
+footer .footer-col-brand .social-links{margin-top:auto}

@@ -544,3 +544,49 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
   .public-calendar-page .bs-calendar .weekday{font-size:10px;padding:8px 0}
   .public-calendar-page .calendar-sources{font-size:13px}
 }
+
+/* ===== Sticky event panel + screenshot fixes (2026-12-29) =====
+   Owner: "stick the event show left to the calendar, don't make it
+   movable when scrolling." The panel is taller than many viewports,
+   so sticky alone cut its bottom off; cap it to the viewport and
+   scroll inside the panel instead. Desktop only — mobile keeps
+   month bar, grid, legend, then panel, nothing hidden/sticky. */
+@media(min-width:901px){
+  .public-calendar-page .bs-calendar .calendar-layout{align-items:start}
+  .public-calendar-page .bs-calendar .calendar-detail{
+    position:sticky;top:118px;align-self:start;
+    max-height:calc(100dvh - 134px);
+    overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:#e8cf9f transparent;
+  }
+  /* One scroll region (the panel), not a nested At A Glance scroller */
+  .public-calendar-page .bs-calendar .calendar-month-summary ul{
+    max-height:none;overflow:visible;
+  }
+}
+@media(max-width:900px){
+  .public-calendar-page .bs-calendar .calendar-detail{
+    position:static;max-height:none;overflow:visible;
+  }
+}
+/* At A Glance titles wrap fully — never truncated with an ellipsis */
+.public-calendar-page .bs-calendar .summary-title{
+  white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:break-word;line-height:1.5;
+}
+/* Event chips in day cells: readable size, up to 3 lines */
+.public-calendar-page .bs-calendar .calendar-day,
+.public-calendar-page .bs-calendar .calendar-empty{min-height:112px}
+.public-calendar-page .bs-calendar .day-marker{
+  font-size:10.5px;line-height:1.4;padding:6px 8px;
+  -webkit-line-clamp:3;
+}
+@media(max-width:680px){
+  .public-calendar-page .bs-calendar .calendar-day,
+  .public-calendar-page .bs-calendar .calendar-empty{min-height:76px}
+  .public-calendar-page .bs-calendar .day-marker{font-size:8.5px;padding:4px 5px}
+}
+/* Legend: even spacing, centred rows */
+.public-calendar-page .bs-calendar .calendar-main .calendar-legend{
+  justify-content:center;gap:8px;padding:14px;
+}

@@ -709,3 +709,53 @@ body :is(.home-main,.public-shell) :is(.staff-filter span){opacity:1;color:#5c53
 body :is(.home-main,.public-shell) .staff-filter.active span{color:#ffe9b8}
 /* Placeholder + disabled text stays readable */
 body ::placeholder{color:#6b5d4f;opacity:1}
+
+/* ===== Screenshot fixes (2026-12-29): footer brand contrast,
+   footer wrapping, CTA button alignment ===== */
+/* Footer brand sits on burgundy: the generic .brand colours
+   (burgundy/green, for the cream header) made "Apple" invisible
+   and "International School" low-contrast in the footer. */
+body :is(.home-main, .public-shell) footer .footer-brand b {
+  color: #fff7e8;
+}
+body :is(.home-main, .public-shell) footer .footer-brand small {
+  color: #cfe8c6;
+}
+/* Explore/Admissions links stay on one line (Apple Seeds (PG–1)
+   wrapped at the chevron); slightly smaller to fit the panel. */
+body :is(.home-main, .public-shell) footer .footer-links a {
+  white-space: nowrap;
+  font-size: 13px;
+}
+/* School hours: day range and time each on their own line,
+   never orphaning "PM" (spans split in SiteFooter). */
+body :is(.home-main, .public-shell) footer .footer-hours-text {
+  display: block;
+  white-space: nowrap;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+body :is(.home-main, .public-shell) footer .footer-email {
+  text-transform: none;
+}
+/* Admissions CTA: equal-width, equal-height, centred buttons */
+body :is(.home-main, .public-shell) .admissions-cta-actions {
+  flex: 0 0 min(300px, 100%);
+  align-items: stretch;
+  gap: 12px;
+}
+body :is(.home-main, .public-shell) .admissions-cta-actions > a {
+  width: 100%;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  body :is(.home-main, .public-shell) .admissions-cta-actions {
+    flex-basis: 100%;
+  }
+}

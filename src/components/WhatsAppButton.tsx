@@ -72,14 +72,14 @@ export default function WhatsAppButton() {
         title="Chat With Us On WhatsApp"
         style={{
           position: "fixed",
-          right: "max(28px, env(safe-area-inset-right))",
-          bottom: "calc(28px + env(safe-area-inset-bottom))",
+          right: "max(20px, env(safe-area-inset-right))",
+          bottom: "calc(20px + env(safe-area-inset-bottom))",
           zIndex: 60,
           display: "inline-flex",
           alignItems: "center",
           gap: 9,
-          minHeight: 56,
-          padding: "0 18px 0 15px",
+          minHeight: 52,
+          padding: "0 16px 0 13px",
           borderRadius: 999,
           background: "#25d366",
           color: "#052e16",

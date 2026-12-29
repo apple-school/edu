@@ -43,7 +43,9 @@ export default function SiteFooter({
     .toUpperCase();
   const phonePrimary = settings?.phone_primary ?? brand.phones[0];
   const phoneSecondary = settings?.phone_secondary ?? brand.phones[1];
-  const email = settings?.email ?? brand.email;
+  const email = (settings?.email ?? brand.email).trim().toLowerCase();
+  const hours = copy("school.hours", "Monday–Friday · 9:20 AM – 3:20 PM");
+  const hoursParts = hours.split("·").map((part) => part.trim()).filter(Boolean);
   const tel = (value: string) => `tel:${String(value).replace(/[^+\d]/g, "")}`;
   const safeHref = (value: string) =>
     value.startsWith("/") && !value.startsWith("//")
@@ -171,7 +173,7 @@ export default function SiteFooter({
             </li>
             <li className="footer-contact-email">
               <Mail size={15} aria-hidden="true" />
-              <a className="footer-email" href={`mailto:${email}`}>
+              <a className="footer-email no-titlecase" href={`mailto:${email}`}>
                 {email.includes("@") ? (
                   <>
                     {email.slice(0, email.indexOf("@") + 1)}
@@ -188,7 +190,9 @@ export default function SiteFooter({
               <span>
                 <span className="footer-hours-label">{copy("school.hours_label", "School Hours")}</span>
                 <br />
-                <span className="footer-hours-text">{copy("school.hours", "Monday–Friday · 9:20 AM – 3:20 PM")}</span>
+                {hoursParts.map((part) => (
+                  <span key={part} className="footer-hours-text">{part}</span>
+                ))}
               </span>
             </li>
           </ul>

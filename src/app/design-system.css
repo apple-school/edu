@@ -1030,3 +1030,59 @@ body :is(.home-main,.public-shell) .header:not(.header--hidden){transform:none;o
 @media (min-width:1101px){
   .header .nav-cta{display:inline-flex;visibility:visible;opacity:1}
 }
+
+/* ===== Notices responsive fix (owner, 2026-12-29) =====
+   Why it felt unresponsive: cards were a centred flex row with a
+   320px basis + 400px cap (uneven widths, squeezed at tablet),
+   filter chips stretched full-width on phones, long notice text /
+   links could overflow, and the subscribe form could exceed its
+   column. Now: true responsive grid, natural chips, wrapping text. */
+body .public-shell .public-content.notices-page{
+  width:min(1120px,calc(100% - 2*var(--gutter,22px)));
+  box-sizing:border-box;min-width:0;margin-inline:auto;
+}
+body .public-shell .notices-page :is(h1,h2,p,a,span,button){overflow-wrap:break-word}
+body .public-shell .notices-page .filter-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;min-width:0}
+body .public-shell .notices-page .filter-row button{
+  flex:0 1 auto;min-height:44px;min-width:0;white-space:normal;line-height:1.25}
+body .public-shell .notices-page .public-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));
+  gap:24px;min-width:0}
+body .public-shell .notices-page .notice-card{min-width:0;max-width:none;width:auto}
+body .public-shell .notices-page .notice-card p{white-space:pre-wrap}
+body .public-shell .notices-page .notice-photo{display:block;width:100%;min-width:0}
+body .public-shell .notices-page .notice-photo img{
+  display:block;width:100%;max-width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+body .public-shell .notices-page .notice-attachment{
+  display:inline-flex;align-items:center;min-height:44px;max-width:100%}
+body .public-shell .notices-page .notice-subscribe-section,
+body .public-shell .notices-page .feat-alerts,
+body .public-shell .notices-page .feat-alerts-form{min-width:0;max-width:100%}
+body .public-shell .notices-page .feat-alerts-form{width:100%;box-sizing:border-box}
+body .public-shell .notices-page .feat-field,
+body .public-shell .notices-page .feat-field input{min-width:0;max-width:100%}
+/* Homepage notices strip: columns/rows always shrinkable */
+body .home-main .notices{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+body .home-main .notices-count-1{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body .home-main .notice{min-width:0}
+body .home-main .notice .notice-tag{flex:0 1 auto;min-width:0}
+body .home-main .notice b{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+body .home-main .notice>svg{flex:0 0 auto}
+@media(max-width:1024px){
+  body .home-main .notices,body .home-main .notices-count-1{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  body .public-shell .public-content.notices-page{
+    width:calc(100% - 2*var(--gutter,14px));padding:28px 18px 40px}
+  body .public-shell .notices-page h1{font-size:clamp(30px,9vw,40px)}
+  body .public-shell .notices-page .public-cards{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media(max-width:480px){
+  body .public-shell .notices-page .filter-row button{flex:1 1 42%}
+  body .public-shell .notices-page .notice-card{padding:18px}
+  body .public-shell .notices-page .feat-alerts-form .primary-btn{
+    width:100%;justify-content:center;white-space:normal;text-align:center}
+  body .home-main .notice{flex-wrap:wrap;row-gap:8px}
+  body .home-main .notice b{flex:1 1 calc(100% - 40px)}
+}

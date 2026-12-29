@@ -104,6 +104,9 @@ export function useAutoHideHeader(lockedOpen = false) {
     const idleCheck = window.setInterval(() => {
       if (hiddenRef.current) return;
       if (Date.now() - lastActivityRef.current < IDLE_MS) return;
+      // Never idle-hide at/near the top: the sticky header is in flow, so
+      // hiding it there leaves a blank cream band (live finding 2026-12-29).
+      if (window.scrollY <= TOP_PX) { set(false); return; }
       if (isLocked()) {
         // Stay visible while interacting; re-check shortly after.
         lastActivityRef.current = Date.now() - IDLE_MS + 1000;

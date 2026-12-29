@@ -72,9 +72,13 @@ export function readDraftPreview(): DraftPreview | null {
       clearDraftPreview();
       return null;
     }
+    const target =
+      draft.target && /^[a-z0-9][a-z0-9_-]*$/i.test(draft.target.anchor ?? "")
+        ? { anchor: draft.target.anchor, label: String(draft.target.label ?? "").slice(0, 80) }
+        : undefined;
     return {
       ts: draft.ts,
-      target: draft.target,
+      target,
       content: draft.content ?? {},
       settings: draft.settings ?? {},
       social: draft.social ?? {},
@@ -84,6 +88,16 @@ export function readDraftPreview(): DraftPreview | null {
     clearDraftPreview();
     return null;
   }
+}
+
+export function draftChangeCount(draft: DraftPreview | null): number {
+  if (!draft) return 0;
+  return (
+    Object.keys(draft.content).length +
+    Object.keys(draft.settings).length +
+    Object.keys(draft.social).length +
+    Object.keys(draft.sections).length
+  );
 }
 
 export function draftHasChanges(draft: DraftPreview | null): boolean {
@@ -209,10 +223,10 @@ export function previewAnchorFor(groupId: string, fieldKey?: string, previewPath
   if (key.startsWith("home.cta")) return "admissions-cta";
   if (key.startsWith("eca.") || groupId === "eca") return "eca";
   if (key.startsWith("results.") || groupId === "results") return "results";
-  if (key.startsWith("reviews.") || key.startsWith("testimonials.")) return "reviews";
-  if (key.startsWith("seats.")) return "seats";
+  if (key.startsWith("reviews.") || key.startsWith("testimonials.") || groupId === "parent-reviews") return "reviews";
+  if (key.startsWith("seats.") || groupId === "seat-availability") return "seats";
   if (key.startsWith("fees.payment") || groupId === "fee-payment") return "feat-fees-pay-heading";
   if (key.startsWith("bus.") || groupId === "bus-routes") return "feat-bus-heading";
-  if (key.startsWith("footer.") || key.startsWith("home.nav") || groupId === "nav-footer" || groupId === "branding") return "footer";
+  if (key.startsWith("footer.") || key.startsWith("home.nav") || key.startsWith("whatsapp.") || groupId === "nav-footer" || groupId === "branding" || groupId === "whatsapp") return "footer";
   return hash || GROUP_ANCHORS[groupId] || "main-content";
 }

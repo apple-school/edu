@@ -162,6 +162,7 @@ export default function PublicShell({
           <Menu aria-hidden="true" />
         </button>
         <NotificationCenter />
+        <a className="header-apply" href={contentHref("home.admission.button", "/admissions")}>{copy("home.admission.button", "Apply For Admission")} <ArrowRight size={15} aria-hidden="true" /></a>
         <nav id="main-navigation" aria-label="Main Navigation" className={menuOpen ? "nav open" : "nav"}>
           <a className="nav-home" onClick={close} href={sitePath("/")}>
             <Home size={15} aria-hidden="true" /> {copy("home.nav.home", "Home")}

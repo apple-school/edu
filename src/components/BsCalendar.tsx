@@ -33,6 +33,20 @@ const colourPresets = [
   { name: "Indigo", value: "#4f46e5" }, { name: "Grey", value: "#64748b" },
   { name: "Pink", value: "#db2777" }, { name: "Brown", value: "#92400e" },
 ];
+/** Black or white text, whichever contrasts more with an admin-chosen entry
+    colour — guarantees AA (≥4.5:1) on any colour, e.g. white on amber
+    #d97706 is only 3.2:1 while black on it is 6.6:1. */
+function readableText(hex:string):string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return "#fff";
+  const n = parseInt(m[1],16);
+  const [r,g,b] = [n>>16&255, n>>8&255, n&255].map(v => {
+    const c = v/255;
+    return c <= 0.04045 ? c/12.92 : ((c+0.055)/1.055)**2.4;
+  });
+  const lum = 0.2126*r + 0.7152*g + 0.0722*b;
+  return (lum+0.05)/0.05 >= 1.05/(lum+0.05) ? "#000" : "#fff";
+}
 const iso = (date:NepaliDate) => {
   const g=date.toGregorian();
   return new Date(Date.UTC(g.year,g.month-1,g.day)).toISOString().slice(0,10);
@@ -415,7 +429,7 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
       <aside className="calendar-detail">
         <span className="eyebrow">Selected Date</span><h3>{selectedBS}</h3><p className="ad-date">{selected}</p>
         {selectedEntries.length?selectedEntries.map(entry=><article className="calendar-entry" key={entry.source+entry.id}>
-          <span className="event-pill" style={{backgroundColor:entry.color,color:"#fff"}}>{resolveCalendarType(entryTypes,entry.day_type).label_en}</span>
+          <span className="event-pill" style={{backgroundColor:entry.color,color:readableText(entry.color)}}>{resolveCalendarType(entryTypes,entry.day_type).label_en}</span>
           <h4>{entry.title}</h4>{entry.description&&<p>{entry.description}</p>}{entry.location&&<p>{`📍 ${entry.location}`}</p>}
           {canManage&&entry.is_published===false&&<p className="unpublished-note">Not published — visitors cannot see this yet.</p>}
           {canManage&&<div className="entry-actions">{entry.is_published===false&&<button disabled={busy} onClick={()=>void publishEntries([entry])}>Publish</button>}<button disabled={busy} onClick={()=>openEdit(entry)}><Pencil size={13}/> Edit Entry</button><button disabled={busy} onClick={()=>void removeEntry(entry)}><Trash2 size={13}/> Remove</button></div>}
@@ -431,14 +445,14 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
         <div className="calendar-grid-wrap" tabIndex={0} role="group" aria-label={`${months[month-1]} ${year}. Swipe, or press the left and right arrow keys, to change month.`}
           onTouchStart={onGridTouchStart} onTouchMove={onGridTouchMove} onTouchEnd={onGridTouchEnd} onTouchCancel={onGridTouchEnd}
           onClickCapture={onGridClickCapture} onKeyDown={onGridKeyDown}>
-      <div ref={gridRef} key={`${year}-${month}`} className={"calendar-grid"+(slideDir>0?" slide-next":slideDir<0?" slide-prev":"")} role="grid" aria-label={`${months[month-1]} ${year}`}>
+      <div ref={gridRef} key={`${year}-${month}`} className={"calendar-grid"+(slideDir>0?" slide-next":slideDir<0?" slide-prev":"")}>
         {weekdays.map((d,i)=><div className={"weekday "+(i===6?"saturday":"")} key={d}>{d}</div>)}
         {cells.map((d,i)=>d===null?<div className="calendar-empty" key={"e"+i}/>:(()=>{
           const date=dateForDay(d);const dayEntries=byDay.get(date)??[];const isSaturday=new Date(date+"T12:00:00Z").getUTCDay()===6;
           return <button key={d} type="button" aria-pressed={selected===date} aria-label={`${months[month-1]} ${d}, ${year}${date===bsToday()?" (today)":""}${dayEntries.length?`: ${dayEntries.map(e=>e.title).join(", ")}`:""}`} className={"calendar-day "+(selected===date?"selected ":"")+(date===bsToday()?"today ":"")+(isSaturday?"weekend ":"")+(dayEntries.some(e=>e.is_holiday)?"holiday ":"")+(dayEntries.length?"has-entries":"")} onClick={()=>setSelected(date)}>
             <span className="day-top"><strong>{d}</strong>{date===bsToday()&&<span className="today-tag">Today</span>}</span><small>{new Date(date+"T12:00:00Z").getUTCDate()}</small>
             {isSaturday&&<span className="weekend-tag">शनिबार</span>}
-            {dayEntries.slice(0,2).map(entry=><span key={entry.source+entry.id} className="day-marker" style={{backgroundColor:entry.color,color:"#fff"}}>{entry.title}</span>)}
+            {dayEntries.slice(0,2).map(entry=><span key={entry.source+entry.id} className="day-marker" style={{backgroundColor:entry.color,color:readableText(entry.color)}}>{entry.title}</span>)}
             {dayEntries.length>2&&<span className="more-events">{`+${dayEntries.length-2} More`}</span>}
           </button>;
         })())}
@@ -502,8 +516,8 @@ export default function BsCalendar({ canManage=false }:{canManage?:boolean}) {
           <div className="calendar-preview" aria-label="Preview">
             <span>Preview On Calendar</span>
             <div>
-              <span className="event-pill" style={{backgroundColor:color,color:"#fff"}}>{activeType.label_en}</span>
-              <span className="day-marker calendar-preview-marker" style={{backgroundColor:color,color:"#fff"}}>{combinedTitle||"Your Entry Title"}</span>
+              <span className="event-pill" style={{backgroundColor:color,color:readableText(color)}}>{activeType.label_en}</span>
+              <span className="day-marker calendar-preview-marker" style={{backgroundColor:color,color:readableText(color)}}>{combinedTitle||"Your Entry Title"}</span>
             </div>
           </div>
           {error&&<p className="form-error" role="alert">{error}</p>}

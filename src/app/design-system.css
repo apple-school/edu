@@ -864,3 +864,169 @@ body :is(.home-main, .public-shell) .header .nav-cta {
     right: -5px;
   }
 }
+
+/* ===== Systematic polish pass (2026-12-29, owner: "make everything
+   look good and systematic") =====
+   Remaining defects after the earlier harmonising layers:
+   1. Mobile hides: topline last link (<=680px), brand second line
+      "International School" (<=359px) and footer-bottom motto
+      (<=640px) were display:none — nothing hides on mobile now;
+      they shrink/wrap instead. School name stays on two lines.
+   2. Overflow: primary/CTA buttons were nowrap + flex:0 0 auto, so
+      a long CMS label (e.g. hostel "Call The Office To Reserve:
+      +977…") could push past a phone screen. Buttons wrap and
+      stretch full-width in action rows on small screens; footer
+      link/hours/visit-action nowrap relaxes where panels narrow.
+   3. Title Case: last forced-uppercase labels (notice tags, hostel
+      stat labels, school-hours heading, class-chip sublabels —
+      Apple Seeds PG–1 / Apple Stars 2–10) render as written.
+   4. Contrast (AA): hostel stat/progress text #7a6a55 and chip
+      sublabel #8a7a63 (10px) were under 4.5:1 on cream/white.
+   5. Rhythm: homepage Staff preview had margin only, no page
+      gutter, so its grid ran edge-to-edge unlike every other
+      section; it now shares the container/section rhythm. */
+
+/* 1 — Nothing hides on mobile */
+@media (max-width: 680px) {
+  body :is(.home-main, .public-shell) .topline a:last-child {
+    display: flex;
+  }
+  body :is(.home-main, .public-shell) .topline {
+    row-gap: var(--space-1);
+  }
+}
+@media (max-width: 359px) {
+  body :is(.home-main, .public-shell) .header {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  body :is(.home-main, .public-shell) .brand {
+    gap: 6px;
+    min-width: 0;
+  }
+  body :is(.home-main, .public-shell) .brand small {
+    display: block;
+    font-size: 6.5px;
+    letter-spacing: .18px;
+    white-space: nowrap;
+  }
+  body :is(.home-main, .public-shell) .header .language-switch-desktop .language-switch {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 640px) {
+  body :is(.home-main, .public-shell) footer .footer-bottom-motto {
+    display: block;
+    flex: 1 1 100%;
+    order: 3;
+  }
+}
+
+/* 2 — Buttons/cards/chips: clean edges, never overflow */
+body :is(.home-main, .public-shell) :is(
+  .primary-btn, .outline-btn, .text-btn, .feat-btn,
+  .cta-call, .hostel-call, .hostel-page-link
+) {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+@media (max-width: 640px) {
+  body :is(.home-main, .public-shell) :is(
+    .primary-btn, .outline-btn, .text-btn, .feat-btn,
+    .cta-call, .hostel-call, .hostel-page-link
+  ) {
+    white-space: normal;
+    flex: 1 1 auto;
+  }
+  body :is(.home-main, .public-shell) :is(.hostel-actions, .feat-actions) > :is(a, button) {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  body :is(.home-main, .public-shell) .admissions-cta-actions > a {
+    white-space: normal;
+  }
+  body :is(.home-main, .public-shell) footer :is(.footer-links a, .footer-hours-text) {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 480px) {
+  body :is(.home-main, .public-shell) footer .footer-visit-actions .footer-contact {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+/* Card/chip rows: equal gap, children always shrinkable */
+body :is(.home-main, .public-shell) :is(
+  .staff-badges, .hostel-stats, .hero-proof, .grade-pills
+) {
+  gap: var(--gap-row);
+}
+body :is(.home-main, .public-shell) :is(.staff-badges, .hostel-stats) > * {
+  min-width: 0;
+}
+
+/* 3 + 4 — Title Case as written; AA label colours */
+body :is(.home-main, .public-shell) :is(
+  .notice-tag, .hostel-stats small, .school-hours-card h3,
+  .chip-option-sublabel, .public-content > .eyebrow
+) {
+  text-transform: none;
+  letter-spacing: .02em;
+}
+body :is(.home-main, .public-shell) :is(.hostel-stats small, .hostel-progress-text) {
+  color: #5c5348;
+}
+body :is(.home-main, .public-shell) .hostel-stats .hostel-remaining small {
+  color: #fff;
+}
+body :is(.home-main, .public-shell) .chip-option-sublabel {
+  font-size: 11px;
+  color: #6f6046;
+}
+body :is(.home-main, .public-shell) .chip-option-selected .chip-option-sublabel {
+  color: #ffe9b8;
+}
+body :is(.home-main, .public-shell) .school-hours-card h3 {
+  font-size: var(--text-sm);
+}
+
+/* 5 — Uniform section rhythm (Staff preview joins the system) */
+body .home-main .staff-preview {
+  margin: 0;
+  padding: var(--space-section) var(--page-x);
+}
+body .home-main .staff-preview .staff-grid-new {
+  max-width: var(--container);
+  margin-inline: auto;
+}
+body :is(.home-main, .public-shell) :is(.staff-preview-more, .feat-testimonials-more) {
+  margin-top: var(--space-8);
+}
+/* Footer balance: columns top-aligned, bottom bar centred wrap */
+body :is(.home-main, .public-shell) footer .footer-main {
+  align-items: stretch;
+}
+body :is(.home-main, .public-shell) footer .footer-bottom {
+  align-items: center;
+}
+@media (max-width: 640px) {
+  body :is(.home-main, .public-shell) footer .footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Live findings 2026-12-29: header fully returns at top (no blank band),
+   header Apply stays visible when nav collapses to menu (tablet range). */
+body :is(.home-main,.public-shell) .header{visibility:visible}
+body :is(.home-main,.public-shell) .header:not(.header--hidden){transform:none;opacity:1;pointer-events:auto}
+.header-apply{display:none}
+@media (max-width:1100px) and (min-width:681px){
+  .header-apply{display:inline-flex;align-items:center;gap:6px;order:2;flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,#d90404,#c00000 58%,#9e0000);color:#fff;font-weight:700;font-size:13px;white-space:nowrap;text-decoration:none;box-shadow:0 8px 18px rgba(192,0,0,.25)}
+  .header .notification-center{order:1}
+  .header .mobile-menu{order:3}
+}
+@media (min-width:1101px){
+  .header .nav-cta{display:inline-flex;visibility:visible;opacity:1}
+}

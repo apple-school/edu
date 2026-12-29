@@ -604,3 +604,182 @@ html[data-theme="dark"] .public-calendar-page .calendar-detail .muted{background
 .public-calendar-page .bs-calendar .calendar-month-summary ul{
   max-height:none;overflow:visible;
 }
+
+/* ===== Systematic responsive + contrast pass (2026-12-29) =====
+   Last block, public scope only. Fixes: chips never hidden or
+   truncated, AA text colours, sources strip aligned to the same
+   1180px container as intro/calendar, dark-mode readability. */
+
+/* Sources strip aligns with intro + calendar (was full-bleed) */
+.public-calendar-page .calendar-sources{
+  max-width:1180px;margin:22px auto 0;color:#4c4438;font-size:13.5px}
+.public-calendar-page .calendar-sources a{
+  color:#9f0000;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.public-calendar-page .calendar-sources a:hover{color:#600000}
+
+/* Intro pills: dark scrim so small white text stays AA on the
+   brightest part of the red gradient */
+.public-calendar-page .calendar-intro>span,
+.public-calendar-page .calendar-intro>div{
+  background:rgba(0,0,0,.24);border-color:rgba(255,255,255,.45)}
+
+/* Weekday + AD-date text darkened to AA on tinted backgrounds
+   (#7a6f61 on #fff3d6 was 4.46:1) */
+.public-calendar-page .bs-calendar .weekday{color:#6f6355}
+.public-calendar-page .bs-calendar .calendar-day small{color:#665a4c}
+.public-calendar-page .bs-calendar .calendar-swipe-hint{color:#6f6355}
+@media(min-width:901px){
+  /* Swipe is touch-only; do not advertise it on desktop */
+  .public-calendar-page .bs-calendar .calendar-swipe-hint{display:none}
+}
+
+/* Event chips: full title wraps, never line-clamped/ellipsised,
+   and visible at every width (were display:none at <=420px) */
+.public-calendar-page .bs-calendar .day-marker{
+  display:block;-webkit-line-clamp:unset;overflow:visible;
+  text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+.public-calendar-page .bs-calendar .more-events{display:block}
+@media(max-width:420px){
+  .public-calendar-page .bs-calendar .day-marker{
+    display:block;font-size:8px;line-height:1.35;padding:3px 4px;margin-top:3px}
+  .public-calendar-page .bs-calendar .more-events{display:block;font-size:8px}
+  .public-calendar-page .bs-calendar .calendar-day.has-entries:after{content:none}
+}
+
+/* Long admin-entered text can never push the layout sideways */
+.public-calendar-page .calendar-intro h1,
+.public-calendar-page .calendar-intro p,
+.public-calendar-page .bs-calendar .calendar-month-bar b,
+.public-calendar-page .bs-calendar .calendar-detail h3,
+.public-calendar-page .bs-calendar .calendar-entry h4,
+.public-calendar-page .bs-calendar .calendar-entry p,
+.public-calendar-page .bs-calendar .event-pill,
+.public-calendar-page .calendar-sources{overflow-wrap:anywhere}
+.public-calendar-page .bs-calendar .event-pill{max-width:100%}
+
+/* Visible keyboard focus on every interactive element */
+.public-calendar-page .bs-calendar .calendar-month-summary button:focus-visible,
+.public-calendar-page .bs-calendar .entry-actions button:focus-visible,
+.public-calendar-page .calendar-sources a:focus-visible{
+  outline:3px solid #8a5a00;outline-offset:2px}
+
+/* Notices styled in this file too (not only via workspace.css) */
+.public-calendar-page .calendar-types-notice{
+  margin:0 0 14px;padding:12px 16px;border:1.5px solid #bcd8b2;
+  border-radius:14px;background:#eef7e9;color:#1e4d1e;
+  font-size:13.5px;font-weight:750;line-height:1.6}
+.public-calendar-page .calendar-error .text-action{
+  border:0;background:none;color:#a00000;font:inherit;font-weight:850;
+  cursor:pointer;min-height:44px;padding:6px 10px;border-radius:999px;
+  text-decoration:underline;text-underline-offset:3px}
+
+/* ---- Dark mode: later light remake rules had overridden the
+   early dark rules, leaving e.g. #600000 month title and #3d3833
+   entry titles on dark panels (~1.1-1.3:1). All pairs AA. ---- */
+html[data-theme="dark"] .public-calendar-page{color:#e6eaef}
+html[data-theme="dark"] .public-calendar-page .bs-calendar{
+  background:linear-gradient(180deg,#1d232b,#181d24);border-color:#343c45;color:#e6eaef}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-head h2,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-detail h3,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-month-summary h4{color:#ffb3a7}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-head p,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-entry p{color:#c3c9d1}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-head .eyebrow,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-detail .eyebrow{
+  background:#262e38;color:#f0c987}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .bs-controls{
+  background:#20262d;border-color:#343c45}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .bs-controls button{
+  background:#262e38;color:#ffb3a7}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .bs-controls .today-btn{
+  background:linear-gradient(135deg,#d90404,#600000);color:#fff}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-month-bar b{color:#ffd9a8}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-legend{
+  background:#1d232b;border-color:#343c45}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-legend span{
+  background:#20262d;border-color:#343c45;color:#e6eaef}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .weekday{
+  background:#262e38;color:#c3c9d1}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .weekday.saturday{
+  background:#33201f;color:#ff9d8a}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-empty{
+  background:#20262d;border-color:#343c45;color:#e6eaef}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-empty{background:#1d232b}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day:hover{
+  background:#262e38;border-color:#4a545f}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day strong{color:#e6eaef}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day small{color:#aeb6c0}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day.weekend{background:#2b1d1d}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day.holiday{background:#331d1a}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day.weekend strong,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day.holiday strong{color:#ff9d8a}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day.today{
+  background:#33291a;border-color:#ff8a75}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day.selected{
+  background:#3a2f14;border-color:#f0c987}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day.today strong,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day.selected strong{color:#ffd9a8}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .weekend-tag{color:#ff9d8a}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .more-events{color:#f0c987}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-detail{
+  background:#1d232b;border-color:#343c45;color:#e6eaef}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-detail .ad-date{color:#aeb6c0}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-entry{
+  background:#20262d;border-color:#343c45}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-entry h4{color:#e6eaef}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-detail .muted{
+  background:#20262d;border-color:#343c45;color:#c3c9d1}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .saturday-note{
+  background:#33201f;color:#ff9d8a}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .unpublished-note{
+  background:#3a2f14;color:#f0c987}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .entry-actions button{
+  background:#262e38;border-color:#343c45;color:#e6eaef}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-month-summary button{
+  background:#20262d;border-color:#343c45;color:#e6eaef}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-month-summary button.active{
+  background:#3a2f14;border-color:#f0c987;color:#ffd9a8}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .summary-unpublished{color:#f0c987}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-error{
+  background:#331d1a;color:#ffb3a7}
+html[data-theme="dark"] .public-calendar-page .calendar-error .text-action{color:#ffb3a7}
+html[data-theme="dark"] .public-calendar-page .calendar-types-notice{
+  background:#1d2b1d;border-color:#2f4a2f;color:#b7e3b0}
+html[data-theme="dark"] .public-calendar-page .calendar-publish-note{
+  background:#2b2417;border-color:#4a3d1f;color:#f0d9a8}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-swipe-hint{color:#aeb6c0}
+html[data-theme="dark"] .public-calendar-page .calendar-sources{
+  background:#20262d;border-color:#343c45;color:#c3c9d1}
+html[data-theme="dark"] .public-calendar-page .calendar-sources a{color:#8fd0ff}
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-day:focus-visible,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-grid-wrap:focus-visible,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .bs-controls button:focus-visible,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .calendar-month-summary button:focus-visible,
+html[data-theme="dark"] .public-calendar-page .bs-calendar .entry-actions button:focus-visible,
+html[data-theme="dark"] .public-calendar-page .calendar-sources a:focus-visible{
+  outline:3px solid #f0c987;outline-offset:2px}
+@media print{
+  .public-calendar-page .bs-calendar .day-marker,
+  .public-calendar-page .bs-calendar .more-events{display:block}
+  .public-calendar-page .calendar-sources{max-width:none}
+}
+
+/* At A Glance: long holiday/event names wrap fully — no ellipsis,
+   no nowrap, no height cap, at any width (live finding 2026-12-29) */
+.public-calendar-page .bs-calendar .calendar-month-summary ul{
+  max-height:none;overflow:visible}
+.public-calendar-page .bs-calendar .calendar-month-summary li{
+  height:auto;max-height:none;overflow:visible}
+.public-calendar-page .bs-calendar .calendar-month-summary button{
+  height:auto;max-height:none;align-items:flex-start;overflow:visible;
+  white-space:normal}
+.public-calendar-page .bs-calendar .calendar-month-summary .summary-title{
+  flex:1 1 auto;min-width:0;display:block;height:auto;max-height:none;
+  white-space:normal;overflow:visible;text-overflow:clip;
+  -webkit-line-clamp:unset;overflow-wrap:anywhere;word-break:break-word;
+  line-height:1.5;text-align:left}
+.public-calendar-page .bs-calendar .calendar-month-summary .summary-day{
+  margin-top:1px}
+.public-calendar-page .bs-calendar .calendar-month-summary .summary-dot{
+  margin-top:6px}

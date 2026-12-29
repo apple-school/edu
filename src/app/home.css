@@ -215,7 +215,7 @@ html[data-theme="dark"] .header{background:rgba(32,38,45,.94)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 section[id]{scroll-margin-top:100px}
 .hero{
-  padding:42px max(clamp(18px,4vw,48px),calc((100vw - 1184px)/2)) 46px;
+  padding:42px max(clamp(18px,4vw,48px),calc((100% - 1184px)/2)) 46px;
   text-align:center;
 }
 .hero-copy{max-width:900px;margin:0 auto}
@@ -241,8 +241,8 @@ section[id]{scroll-margin-top:100px}
    edge to edge on very wide screens. */
 @media(min-width:1500px){
   .wing-section,.values,.notices,.campus,.home-events,.eca-section{
-    padding-left:max(7vw,calc((100vw - 1280px)/2));
-    padding-right:max(7vw,calc((100vw - 1280px)/2));
+    padding-left:max(7vw,calc((100% - 1280px)/2));
+    padding-right:max(7vw,calc((100% - 1280px)/2));
   }
   .campus-poster{max-width:860px;justify-self:end;width:100%}
 }
@@ -270,7 +270,7 @@ section[id]{scroll-margin-top:100px}
   .hero{
     display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
     gap:clamp(36px,4vw,56px);align-items:center;text-align:left;
-    padding:48px max(48px,calc((100vw - 1280px)/2)) 52px;
+    padding:48px max(48px,calc((100% - 1280px)/2)) 52px;
   }
   .hero-copy{margin:0;max-width:580px}
   .hero h1{font-size:clamp(52px,4.2vw,64px);margin-left:0;margin-right:0}

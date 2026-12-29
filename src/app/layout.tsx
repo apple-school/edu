@@ -16,6 +16,11 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  /* Cover the notch area so env(safe-area-inset-*) padding works and
+     landscape phones don't letterbox/shift. No maximumScale /
+     userScalable:false — pinch zoom stays available for accessibility;
+     stretch/zoom is prevented at the root in globals.css instead. */
+  viewportFit: "cover",
   themeColor: "#C00000",
 };
 
